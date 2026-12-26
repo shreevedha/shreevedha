@@ -1339,12 +1339,13 @@ app.get('/', async (req, res) => {
     }
 
     res.render('index.html', {
-      courses: COURSES_DATA.slice(0, 3),
+      courses: COURSES_DATA.slice(0, 6),
       testimonials: TESTIMONIALS_DATA,
       benefits: benefits,
       events: events,
       livetrackEvents: displayEvents,
       slides: slides,
+      trainers: loadJson('trainers.json'),
       maps_api_key: process.env.GOOGLE_MAPS_API_KEY || '',
       office_address_hyderabad: 'INNOV8 Pranava Business Park, Land Mark Residency, Kondapur, Kothaguda, Hyderabad, Telangana 500084',
       office_address_guntur: '6/9/27, Line 9/2, Arundalpet, Guntur 522003, Andhra Pradesh, India'
@@ -1352,10 +1353,11 @@ app.get('/', async (req, res) => {
   } catch (err) {
     console.error('Failed to load homepage data from Supabase:', err);
     res.render('index.html', {
-      courses: COURSES_DATA.slice(0, 3),
+      courses: COURSES_DATA.slice(0, 6),
       testimonials: TESTIMONIALS_DATA,
       benefits: benefits,
       events: [],
+      trainers: loadJson('trainers.json'),
       livetrackEvents: [
         {
           _id: 'default-1',
@@ -1395,14 +1397,21 @@ app.get('/', async (req, res) => {
 
 app.get('/about', async (req, res) => {
   try {
-    const result = await querySupabase('SELECT * FROM trainers ORDER BY created_at DESC');
-    const officeRes = await querySupabase('SELECT * FROM office_photos ORDER BY created_at DESC');
-    const trainers = result.rows.map(r => ({ ...r, _id: r.id }));
-    const officePhotos = officeRes.rows.map(r => r.image_url);
+    const localTrainers = loadJson('trainers.json');
+    let trainers = localTrainers && localTrainers.length > 0 ? localTrainers : [];
+    if (trainers.length === 0) {
+      const result = await querySupabase('SELECT * FROM trainers ORDER BY created_at DESC');
+      trainers = result.rows.map(r => ({ ...r, _id: r.id }));
+    }
+    let officePhotos: string[] = [];
+    try {
+      const officeRes = await querySupabase('SELECT * FROM office_photos ORDER BY created_at DESC');
+      officePhotos = officeRes.rows.map(r => r.image_url);
+    } catch (e) {}
     res.render('about.html', { trainers, office_photos: officePhotos });
   } catch (err) {
-    console.error('Failed to load trainers or office photos from Supabase:', err);
-    res.render('about.html', { trainers: [], office_photos: [] });
+    console.error('Failed to load trainers or office photos, using local fallback:', err);
+    res.render('about.html', { trainers: loadJson('trainers.json'), office_photos: [] });
   }
 });
 

@@ -5,9 +5,18 @@ dotenv.config();
 const supabaseUrl = process.env.SUPABASE_URL || '';
 const supabaseKey = process.env.SUPABASE_KEY || '';
 
-export const supabase = (supabaseUrl && supabaseKey) 
-  ? createClient(supabaseUrl, supabaseKey) 
-  : null;
+let _supabaseClient = null;
+try {
+  if (supabaseUrl && supabaseKey) {
+    _supabaseClient = createClient(supabaseUrl, supabaseKey, {
+      auth: { persistSession: false }
+    });
+  }
+} catch (e) {
+  console.warn('Supabase client initialization warning:', (e as any)?.message || e);
+}
+
+export const supabase = _supabaseClient;
 
 export async function uploadToSupabase(fileBuffer: Buffer, folder: string, filename: string, mimeType: string): Promise<string | null> {
   if (!supabase) {

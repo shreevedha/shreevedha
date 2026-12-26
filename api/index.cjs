@@ -76489,7 +76489,17 @@ var import_dotenv2 = __toESM(require_main(), 1);
 import_dotenv2.default.config();
 var supabaseUrl = process.env.SUPABASE_URL || "";
 var supabaseKey = process.env.SUPABASE_KEY || "";
-var supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;
+var _supabaseClient = null;
+try {
+  if (supabaseUrl && supabaseKey) {
+    _supabaseClient = createClient(supabaseUrl, supabaseKey, {
+      auth: { persistSession: false }
+    });
+  }
+} catch (e) {
+  console.warn("Supabase client initialization warning:", e?.message || e);
+}
+var supabase = _supabaseClient;
 async function uploadToSupabase(fileBuffer, folder, filename, mimeType) {
   if (!supabase) {
     console.warn("Supabase credentials not configured. Skipping upload.");
@@ -77891,12 +77901,13 @@ app.get("/", async (req, res) => {
       displayEvents = displayEvents.slice(0, 3);
     }
     res.render("index.html", {
-      courses: COURSES_DATA.slice(0, 3),
+      courses: COURSES_DATA.slice(0, 6),
       testimonials: TESTIMONIALS_DATA,
       benefits,
       events,
       livetrackEvents: displayEvents,
       slides,
+      trainers: loadJson("trainers.json"),
       maps_api_key: process.env.GOOGLE_MAPS_API_KEY || "",
       office_address_hyderabad: "INNOV8 Pranava Business Park, Land Mark Residency, Kondapur, Kothaguda, Hyderabad, Telangana 500084",
       office_address_guntur: "6/9/27, Line 9/2, Arundalpet, Guntur 522003, Andhra Pradesh, India"
@@ -77904,10 +77915,11 @@ app.get("/", async (req, res) => {
   } catch (err) {
     console.error("Failed to load homepage data from Supabase:", err);
     res.render("index.html", {
-      courses: COURSES_DATA.slice(0, 3),
+      courses: COURSES_DATA.slice(0, 6),
       testimonials: TESTIMONIALS_DATA,
       benefits,
       events: [],
+      trainers: loadJson("trainers.json"),
       livetrackEvents: [
         {
           _id: "default-1",
@@ -77946,14 +77958,22 @@ app.get("/", async (req, res) => {
 });
 app.get("/about", async (req, res) => {
   try {
-    const result = await querySupabase("SELECT * FROM trainers ORDER BY created_at DESC");
-    const officeRes = await querySupabase("SELECT * FROM office_photos ORDER BY created_at DESC");
-    const trainers = result.rows.map((r) => ({ ...r, _id: r.id }));
-    const officePhotos = officeRes.rows.map((r) => r.image_url);
+    const localTrainers = loadJson("trainers.json");
+    let trainers = localTrainers && localTrainers.length > 0 ? localTrainers : [];
+    if (trainers.length === 0) {
+      const result = await querySupabase("SELECT * FROM trainers ORDER BY created_at DESC");
+      trainers = result.rows.map((r) => ({ ...r, _id: r.id }));
+    }
+    let officePhotos = [];
+    try {
+      const officeRes = await querySupabase("SELECT * FROM office_photos ORDER BY created_at DESC");
+      officePhotos = officeRes.rows.map((r) => r.image_url);
+    } catch (e) {
+    }
     res.render("about.html", { trainers, office_photos: officePhotos });
   } catch (err) {
-    console.error("Failed to load trainers or office photos from Supabase:", err);
-    res.render("about.html", { trainers: [], office_photos: [] });
+    console.error("Failed to load trainers or office photos, using local fallback:", err);
+    res.render("about.html", { trainers: loadJson("trainers.json"), office_photos: [] });
   }
 });
 app.get("/terms", (req, res) => {

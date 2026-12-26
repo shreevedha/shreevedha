@@ -1,911 +1,1097 @@
 {% extends "base.html" %}
 
-{% block title %}Shreevedha Solutions | Industry-Ready Tech Training{% endblock %}
+{% block title %}Shreevedha Solutions | Industry-Ready Tech Training & Placement Hub{% endblock %}
 
 {% block extra_css %}
 <style>
-    /* Hero Section - Black gradient, optimized compact padding */
-    .hero {
-        background: linear-gradient(135deg, #0A0A0A 0%, #1A1A2E 100%);
+    /* ═══════════════════════════════════════════════════════════════════════
+       PREMIUM LUXURY HOME PAGE STYLING (SHREEVEDHA SOLUTIONS)
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    :root {
+        --sv-navy: #0A2647;
+        --sv-navy-dark: #030B17;
+        --sv-navy-light: #143D6D;
+        --sv-gold: #F5C518;
+        --sv-gold-light: #FFD95A;
+        --sv-gold-glow: rgba(245, 197, 24, 0.25);
+        --sv-slate: #64748B;
+        --sv-border: #E2E8F0;
+        --sv-card-bg: #FFFFFF;
+    }
+
+    /* ── Hero Section ── */
+    .sv-hero {
+        background: radial-gradient(circle at 85% 15%, rgba(245, 197, 24, 0.08) 0%, transparent 45%),
+                    radial-gradient(circle at 15% 85%, rgba(20, 61, 109, 0.35) 0%, transparent 55%),
+                    linear-gradient(135deg, #030B17 0%, #0A2647 60%, #081B33 100%);
         color: white;
-        padding: 2.25rem 0;
+        padding: 3.5rem 0 4rem;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 2px solid rgba(245, 197, 24, 0.3);
     }
-    .hero .container {
+    .sv-hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 40px 40px;
+        pointer-events: none;
+    }
+    .sv-hero-grid {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 2rem;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 3rem;
         align-items: center;
+        position: relative;
+        z-index: 2;
     }
-    .hero h1 {
-        font-size: 2.8rem;
-        font-weight: 800;
-        line-height: 1.2;
-        margin-bottom: 0.75rem;
-    }
-    .hero h1 span {
-        color: var(--primary-gold);
-    }
-    .tagline {
-        font-size: 1.25rem;
-        font-weight: 600;
-        color: var(--primary-gold);
-        margin: 0.75rem 0 1.25rem 0;
-        letter-spacing: 0.5px;
-    }
-    .hero p {
-        font-size: 1rem;
-        margin-bottom: 1.5rem;
-        opacity: 0.9;
-        line-height: 1.5;
-    }
-    .hero-image img {
-        width: 100%;
-        max-height: 380px;
-        object-fit: cover;
-        border-radius: 1rem;
-        box-shadow: 0 15px 25px rgba(0,0,0,0.3);
-    }
-    .btn-gold {
-        background: var(--primary-gold);
-        color: #000;
-        padding: 0.8rem 2rem;
-        border-radius: 2rem;
-        font-weight: 700;
+
+    .sv-trust-badge {
         display: inline-flex;
         align-items: center;
         gap: 0.5rem;
-        transition: 0.3s;
-    }
-    .btn-gold:hover {
-        background: var(--primary-gold-light);
-        transform: translateY(-3px);
-    }
-
-    /* Live Events 3-Column Grid */
-    .live-events-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.75rem;
-    }
-    @media (max-width: 992px) {
-        .live-events-grid {
-            grid-template-columns: repeat(2, 1fr);
-        }
-    }
-    @media (max-width: 640px) {
-        .live-events-grid {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    /* Stats Section - Labels now visible */
-    .stats {
-        background: var(--primary-blue);
-        padding: 3rem 0;
-    }
-    .stats-grid {
-        display: flex;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 2rem;
-        text-align: center;
-    }
-    .stat-item {
-        flex: 1;
-        min-width: 150px;
-        color: white;  /* ensures all text inside is white */
-    }
-    .stat-number {
-        font-size: 2.8rem;
-        font-weight: 800;
-        color: var(--primary-gold);
-        margin-bottom: 0.5rem;
-    }
-    .stat-item div:last-child {
-        font-size: 1rem;
-        font-weight: 500;
-        color: white;  /* explicitly white */
-    }
-
-    /* Section Titles */
-    .section-title {
-        text-align: center;
-        font-size: 2.2rem;
-        margin-bottom: 2.5rem;
-        position: relative;
-        padding-bottom: 1rem;
-    }
-    .section-title::after {
-        content: '';
-        position: absolute;
-        bottom: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 80px;
-        height: 4px;
-        background: var(--primary-gold);
-        border-radius: 2px;
-    }
-
-    /* Course Cards */
-    .course-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 2rem;
-        margin: 3rem 0;
-    }
-    .course-card {
-        background: white;
-        border-radius: 1rem;
-        overflow: hidden;
-        transition: 0.3s;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-    }
-    .course-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 15px 30px rgba(0,0,0,0.12);
-    }
-    .course-card img {
-        width: 100%;
-        height: 180px;
-        object-fit: cover;
-    }
-    .course-card .content {
-        padding: 1.5rem;
-    }
-    .course-card h3 {
-        font-size: 1.3rem;
-        color: var(--primary-blue);
-        margin-bottom: 0.5rem;
-    }
-    .course-card p {
-        color: #64748b;
-        margin-bottom: 1rem;
-        line-height: 1.5;
-    }
-    .course-meta {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-top: 1rem;
-    }
-    .badge {
-        background: #e2e8f0;
-        padding: 0.2rem 0.8rem;
+        padding: 0.45rem 1.1rem;
         border-radius: 2rem;
+        background: rgba(245, 197, 24, 0.12);
+        border: 1px solid rgba(245, 197, 24, 0.45);
+        color: var(--sv-gold);
         font-size: 0.8rem;
-        font-weight: 500;
-    }
-    .btn-outline {
-        border: 2px solid var(--primary-gold);
-        background: transparent;
-        padding: 0.3rem 1rem;
-        border-radius: 2rem;
-        font-weight: 600;
-        transition: 0.3s;
-        color: var(--primary-blue);
-    }
-    .btn-outline:hover {
-        background: var(--primary-gold);
-        color: #000;
+        font-weight: 800;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        margin-bottom: 1.25rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
     }
 
-    /* Benefits Grid */
-    .benefits-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 2rem;
-        margin: 3rem 0;
-    }
-    .benefit-card {
-        background: white;
-        padding: 1.8rem;
-        border-radius: 1rem;
-        text-align: center;
-        transition: 0.3s;
-        border-bottom: 3px solid var(--primary-gold);
-        box-shadow: 0 5px 12px rgba(0,0,0,0.05);
-    }
-    .benefit-card i {
-        color: var(--primary-gold);
-        margin-bottom: 1rem;
-    }
-    .benefit-card h3 {
-        font-size: 1.2rem;
-        margin-bottom: 0.5rem;
-    }
-
-    /* Testimonials */
-    .testimonial-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 2rem;
-        margin: 3rem 0;
-    }
-    .testimonial-card {
-        background: white;
-        padding: 1.8rem;
-        border-radius: 1rem;
-        box-shadow: 0 5px 12px rgba(0,0,0,0.05);
-        border-left: 4px solid var(--primary-gold);
-    }
-    .rating {
-        color: var(--primary-gold);
-        margin-top: 0.8rem;
-    }
-
-    /* CTA */
-    .cta {
-        background: #0A0A0A;
-        color: white;
-        text-align: center;
-        padding: 4rem 0;
-    }
-    .cta h2 {
-        color: var(--primary-gold);
-        font-size: 2rem;
-        margin-bottom: 1rem;
-    }
-    .cta p {
-        margin-bottom: 2rem;
-        font-size: 1.1rem;
-    }
-
-    /* Hero Carousel */
-    .hero-carousel {
-        position: relative;
-        width: 100%;
-        height: 520px;
-        overflow: hidden;
-        background: var(--dark);
-    }
-    .hero-carousel .slide {
-        position: absolute;
-        top: 0; left: 0;
-        width: 100%; height: 100%;
-        opacity: 0;
-        transition: opacity 0.8s ease-in-out;
-        z-index: 1;
-    }
-    .hero-carousel .slide.active {
-        opacity: 1;
-        z-index: 2;
-    }
-    .hero-carousel .slide-bg {
-        position: absolute;
-        top: 0; left: 0;
-        width: 100%; height: 100%;
-        background-size: cover;
-        background-position: center;
-    }
-    .hero-carousel .slide-overlay {
-        position: absolute;
-        top: 0; left: 0;
-        width: 100%; height: 100%;
-        background: linear-gradient(90deg, rgba(10,38,71,0.92) 0%, rgba(10,38,71,0.6) 60%, rgba(10,38,71,0.3) 100%);
-    }
-    .hero-carousel .slide-content {
-        position: relative;
-        z-index: 3;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        max-width: 1280px;
-        margin: 0 auto;
-        padding: 0 2rem;
-        color: white;
-    }
-    .hero-carousel .slide-text {
-        max-width: 600px;
-    }
-    .hero-carousel .slide-text h2 {
-        font-size: 2.8rem;
+    .sv-hero h1 {
+        font-size: 3rem;
         font-weight: 800;
         line-height: 1.15;
-        margin-bottom: 1rem;
+        letter-spacing: -0.5px;
+        margin-bottom: 1.2rem;
+        color: #FFFFFF;
     }
-    .hero-carousel .slide-text h2 span {
-        color: var(--primary-gold);
+    .sv-hero h1 span.gold {
+        background: linear-gradient(135deg, #FFFFFF 0%, #FFE699 30%, #F5C518 70%, #E5A800 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
     }
-    .hero-carousel .slide-text p {
+
+    .sv-hero-tagline {
         font-size: 1.15rem;
-        opacity: 0.9;
-        margin-bottom: 1.75rem;
-        line-height: 1.6;
-    }
-    .hero-carousel .carousel-btn {
-        background: var(--primary-gold);
-        color: #000;
-        padding: 0.8rem 2rem;
-        border-radius: 2rem;
         font-weight: 700;
+        color: var(--sv-gold-light);
+        margin-bottom: 1rem;
+        letter-spacing: 0.3px;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .sv-hero p.lead {
+        font-size: 1.05rem;
+        color: #CBD5E1;
+        line-height: 1.65;
+        margin-bottom: 2rem;
+        max-width: 580px;
+    }
+
+    .sv-hero-actions {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 2.25rem;
+    }
+
+    .btn-sv-gold {
+        background: linear-gradient(135deg, #F5C518 0%, #D4A000 100%);
+        color: #030B17;
+        padding: 0.85rem 2rem;
+        border-radius: 2rem;
+        font-weight: 800;
+        font-size: 0.98rem;
         text-decoration: none;
         display: inline-flex;
         align-items: center;
         gap: 0.5rem;
-        transition: 0.3s;
+        box-shadow: 0 10px 25px rgba(245, 197, 24, 0.35);
+        transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+        border: none;
+        cursor: pointer;
     }
-    .hero-carousel .carousel-btn:hover {
-        background: var(--primary-gold-light);
+    .btn-sv-gold:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px rgba(245, 197, 24, 0.5);
+        color: #000;
+    }
+
+    .btn-sv-outline {
+        background: rgba(255, 255, 255, 0.05);
+        color: #FFFFFF;
+        border: 1.5px solid rgba(245, 197, 24, 0.5);
+        padding: 0.85rem 1.75rem;
+        border-radius: 2rem;
+        font-weight: 700;
+        font-size: 0.98rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        backdrop-filter: blur(8px);
+        transition: all 0.3s ease;
+    }
+    .btn-sv-outline:hover {
+        background: rgba(245, 197, 24, 0.15);
+        border-color: var(--sv-gold);
+        color: var(--sv-gold);
         transform: translateY(-3px);
     }
-    .hero-carousel .carousel-arrow {
+
+    .sv-hero-meta {
+        display: flex;
+        align-items: center;
+        gap: 1.75rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        flex-wrap: wrap;
+    }
+    .sv-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.88rem;
+        color: #E2E8F0;
+        font-weight: 600;
+    }
+    .sv-meta-item i {
+        color: var(--sv-gold);
+    }
+
+    /* Hero Visual Card */
+    .sv-hero-visual {
+        position: relative;
+    }
+    .sv-visual-card {
+        background: rgba(10, 38, 71, 0.65);
+        border: 1.5px solid rgba(245, 197, 24, 0.35);
+        border-radius: 1.5rem;
+        padding: 1rem;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(12px);
+        position: relative;
+    }
+    .sv-visual-card img {
+        width: 100%;
+        height: 380px;
+        object-fit: cover;
+        border-radius: 1rem;
+        display: block;
+    }
+    .sv-float-tag {
         position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        z-index: 10;
-        width: 48px; height: 48px;
-        background: rgba(255,255,255,0.15);
-        border: none;
-        border-radius: 50%;
-        color: white;
-        cursor: pointer;
+        background: #FFFFFF;
+        color: var(--sv-navy);
+        padding: 0.65rem 1.1rem;
+        border-radius: 0.85rem;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-weight: 800;
+        font-size: 0.85rem;
+        border-left: 4px solid var(--sv-gold);
+        z-index: 3;
+    }
+    .sv-float-top {
+        top: -15px;
+        right: -15px;
+        animation: floatUpDown 4s ease-in-out infinite;
+    }
+    .sv-float-bottom {
+        bottom: -20px;
+        left: -15px;
+        animation: floatUpDown 4s ease-in-out infinite 2s;
+    }
+    @keyframes floatUpDown {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+
+    /* ── Accreditations & Collaborations Trust Bar (MSME / AICTE / MOE) ── */
+    .sv-collab-bar {
+        background: #FFFFFF;
+        border-bottom: 1.5px solid #E2E8F0;
+        padding: 1.5rem 0;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    }
+    .sv-collab-header {
+        text-align: center;
+        font-size: 0.82rem;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        color: var(--sv-slate);
+        margin-bottom: 1.1rem;
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: 0.3s;
-        backdrop-filter: blur(4px);
-    }
-    .hero-carousel .carousel-arrow:hover {
-        background: var(--primary-gold);
-        color: black;
-    }
-    .hero-carousel .arrow-prev { left: 1.5rem; }
-    .hero-carousel .arrow-next { right: 1.5rem; }
-    .hero-carousel .carousel-dots {
-        position: absolute;
-        bottom: 1.5rem;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 10;
-        display: flex;
         gap: 0.6rem;
     }
-    .hero-carousel .carousel-dot {
-        width: 12px; height: 12px;
-        border-radius: 50%;
-        background: rgba(255,255,255,0.4);
-        border: none;
-        cursor: pointer;
-        transition: 0.3s;
+    .sv-collab-flex {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+        flex-wrap: wrap;
     }
-    .hero-carousel .carousel-dot.active {
-        background: var(--primary-gold);
-        width: 32px;
-        border-radius: 6px;
+    .sv-collab-item {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.4rem 0.9rem;
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        border-radius: 0.6rem;
+        transition: all 0.25s ease;
+    }
+    .sv-collab-item:hover {
+        border-color: var(--sv-gold);
+        box-shadow: 0 5px 15px rgba(245, 197, 24, 0.15);
+        transform: translateY(-2px);
+    }
+    .sv-collab-item img {
+        height: 38px;
+        width: auto;
+        object-fit: contain;
+    }
+    .sv-collab-item span {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--sv-navy);
     }
 
-    /* Executive Leadership Section */
-    .leadership-grid {
+    /* ── High-Impact Stats Section ── */
+    .sv-stats-section {
+        background: linear-gradient(135deg, #0A2647 0%, #153E70 100%);
+        color: white;
+        padding: 2.75rem 0;
+        border-bottom: 1px solid rgba(245, 197, 24, 0.25);
+    }
+    .sv-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        text-align: center;
+    }
+    .sv-stat-card {
+        padding: 0.5rem 1rem;
+        position: relative;
+    }
+    .sv-stat-card:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: 20%;
+        height: 60%;
+        width: 1px;
+        background: rgba(255, 255, 255, 0.15);
+    }
+    .sv-stat-num {
+        font-size: 2.8rem;
+        font-weight: 800;
+        color: var(--sv-gold);
+        line-height: 1;
+        margin-bottom: 0.4rem;
+        letter-spacing: -0.5px;
+    }
+    .sv-stat-label {
+        font-size: 0.95rem;
+        color: #E2E8F0;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+    }
+
+    /* ── Section Title Standard ── */
+    .sv-section {
+        padding: 4.5rem 0;
+    }
+    .sv-header-center {
+        text-align: center;
+        max-width: 720px;
+        margin: 0 auto 3rem;
+    }
+    .sv-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.35rem 1rem;
+        border-radius: 2rem;
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 0.75rem;
+    }
+    .sv-pill-blue {
+        background: rgba(10, 38, 71, 0.08);
+        border: 1px solid rgba(10, 38, 71, 0.2);
+        color: var(--sv-navy);
+    }
+    .sv-pill-gold {
+        background: rgba(245, 197, 24, 0.12);
+        border: 1px solid rgba(245, 197, 24, 0.5);
+        color: #B48800;
+    }
+    .sv-title {
+        font-size: 2.3rem;
+        font-weight: 800;
+        color: var(--sv-navy);
+        letter-spacing: -0.5px;
+        margin-bottom: 0.6rem;
+    }
+    .sv-subtitle {
+        font-size: 1.02rem;
+        color: var(--sv-slate);
+        line-height: 1.6;
+    }
+
+    /* ── Course Cards Grid ── */
+    .sv-course-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 2rem;
-        margin-top: 2rem;
     }
-    .leadership-card {
+    .sv-course-card {
         background: white;
         border-radius: 1.25rem;
         overflow: hidden;
-        box-shadow: 0 10px 30px rgba(10, 38, 71, 0.08);
-        border: 1.5px solid rgba(245, 166, 35, 0.3);
+        border: 1.5px solid #E2E8F0;
+        box-shadow: 0 8px 25px rgba(10, 38, 71, 0.06);
+        transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+        display: flex;
+        flex-direction: column;
+    }
+    .sv-course-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(10, 38, 71, 0.14);
+        border-color: var(--sv-gold);
+    }
+    .sv-course-img-wrap {
+        position: relative;
+        height: 200px;
+        overflow: hidden;
+    }
+    .sv-course-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    .sv-course-card:hover .sv-course-img-wrap img {
+        transform: scale(1.08);
+    }
+    .sv-course-badge {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: rgba(10, 38, 71, 0.88);
+        color: var(--sv-gold);
+        border: 1px solid rgba(245, 197, 24, 0.5);
+        padding: 0.25rem 0.85rem;
+        border-radius: 2rem;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        backdrop-filter: blur(4px);
+    }
+    .sv-course-body {
+        padding: 1.5rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .sv-course-rating {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.82rem;
+        color: #D97706;
+        font-weight: 700;
+        margin-bottom: 0.4rem;
+    }
+    .sv-course-title {
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: var(--sv-navy);
+        margin-bottom: 0.6rem;
+        line-height: 1.3;
+    }
+    .sv-course-desc {
+        font-size: 0.9rem;
+        color: #64748B;
+        line-height: 1.55;
+        margin-bottom: 1.25rem;
+    }
+    .sv-course-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 1rem;
+        border-top: 1px solid #F1F5F9;
+    }
+    .sv-course-duration {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--sv-slate);
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+    }
+    .sv-course-btn {
+        background: var(--sv-navy);
+        color: white;
+        padding: 0.55rem 1.25rem;
+        border-radius: 2rem;
+        font-size: 0.88rem;
+        font-weight: 800;
+        text-decoration: none;
+        transition: all 0.25s ease;
+    }
+    .sv-course-btn:hover {
+        background: var(--sv-gold);
+        color: #030B17;
+    }
+
+    /* ── Expert Faculty & Leadership Section ── */
+    .sv-trainer-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 1.5rem;
+    }
+    .sv-trainer-card {
+        background: white;
+        border-radius: 1.25rem;
+        overflow: hidden;
+        border: 1.5px solid #E2E8F0;
+        box-shadow: 0 8px 20px rgba(10, 38, 71, 0.05);
         transition: all 0.35s ease;
         text-align: center;
         display: flex;
         flex-direction: column;
     }
-    .leadership-card:hover {
+    .sv-trainer-card:hover {
         transform: translateY(-8px);
-        box-shadow: 0 20px 45px rgba(10, 38, 71, 0.16);
-        border-color: var(--primary-gold);
+        box-shadow: 0 18px 35px rgba(10, 38, 71, 0.12);
+        border-color: var(--sv-gold);
     }
-    .leadership-img-box {
-        position: relative;
+    .sv-trainer-img-wrap {
         width: 100%;
-        aspect-ratio: 1 / 1;
+        height: 240px;
         overflow: hidden;
-        background: #061329;
+        background: #0A2647;
+        position: relative;
     }
-    .leadership-img-box img {
+    .sv-trainer-img-wrap img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: center top;
+        object-position: center 15%;
         transition: transform 0.5s ease;
     }
-    .leadership-card:hover .leadership-img-box img {
+    .sv-trainer-card:hover .sv-trainer-img-wrap img {
         transform: scale(1.06);
     }
-    .leadership-role-badge {
-        position: absolute;
-        bottom: 0.75rem;
-        left: 50%;
-        transform: translateX(-50%);
-        background: linear-gradient(135deg, #0A2647 0%, #153E70 100%);
-        color: var(--primary-gold);
-        border: 1px solid rgba(245, 166, 35, 0.6);
-        padding: 0.35rem 1rem;
-        border-radius: 2rem;
-        font-size: 0.72rem;
-        font-weight: 800;
-        letter-spacing: 0.8px;
-        text-transform: uppercase;
-        white-space: nowrap;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-    }
-    .leadership-content {
-        padding: 1.5rem 1.25rem 1.75rem;
+    .sv-trainer-info {
+        padding: 1.25rem 1rem 1.4rem;
         flex: 1;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
     }
-    .leadership-name {
-        font-size: 1.25rem;
+    .sv-trainer-name {
+        font-size: 1.15rem;
         font-weight: 800;
-        color: var(--primary-blue);
+        color: var(--sv-navy);
         margin-bottom: 0.3rem;
     }
-    .leadership-subrole {
-        font-size: 0.85rem;
-        font-weight: 700;
-        color: var(--primary-gold);
-        margin-bottom: 0.8rem;
+    .sv-trainer-role {
+        font-size: 0.78rem;
+        font-weight: 800;
+        color: #B48800;
         text-transform: uppercase;
         letter-spacing: 0.5px;
+        margin-bottom: 0.65rem;
+        min-height: 2.2em;
     }
-    .leadership-desc {
-        font-size: 0.88rem;
+    .sv-trainer-bio {
+        font-size: 0.82rem;
         color: #64748B;
-        line-height: 1.55;
-        margin-bottom: 1rem;
-    }
-    .leadership-company {
-        font-size: 0.78rem;
-        font-weight: 700;
-        color: #0A2647;
-        background: #F1F5F9;
-        padding: 0.4rem 0.8rem;
-        border-radius: 0.5rem;
-        display: inline-block;
-    }
-    @media (max-width: 992px) {
-        .leadership-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 640px) {
-        .leadership-grid { grid-template-columns: 1fr; }
+        line-height: 1.5;
+        margin-bottom: 0.75rem;
     }
 
+    /* ── Why Shreevedha Grid ── */
+    .sv-why-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+    }
+    .sv-why-card {
+        background: white;
+        padding: 1.75rem 1.25rem;
+        border-radius: 1rem;
+        border: 1px solid #E2E8F0;
+        border-bottom: 3.5px solid var(--sv-gold);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+    .sv-why-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 28px rgba(10, 38, 71, 0.1);
+        border-color: var(--sv-gold);
+    }
+    .sv-why-icon-box {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: rgba(245, 197, 24, 0.15);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+        color: var(--sv-navy);
+    }
+    .sv-why-card h3 {
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: var(--sv-navy);
+        margin-bottom: 0.35rem;
+    }
+    .sv-why-card p {
+        font-size: 0.88rem;
+        color: #64748B;
+        line-height: 1.45;
+        margin: 0;
+    }
+
+    /* ── Responsive Rules ── */
+    @media (max-width: 1200px) {
+        .sv-trainer-grid { grid-template-columns: repeat(3, 1fr); }
+        .sv-course-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 992px) {
+        .sv-hero-grid { grid-template-columns: 1fr; }
+        .sv-hero-visual { max-width: 540px; margin: 0 auto; }
+        .sv-stats-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+        .sv-stat-card:not(:last-child)::after { display: none; }
+        .sv-why-grid { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 768px) {
-        .hero .container {
-            grid-template-columns: 1fr;
-            text-align: center;
-        }
-        .hero h1 { font-size: 2.2rem; }
-        .stats-grid { flex-direction: column; align-items: center; }
-        .stat-item { width: 100%; }
-        .section-title { font-size: 1.8rem; }
-        .hero-carousel { height: 420px; }
-        .hero-carousel .slide-content { padding: 0 3rem; }
-        .hero-carousel .slide-text h2 { font-size: 1.8rem; }
-        .hero-carousel .slide-text p { font-size: 0.95rem; }
-        .hero-carousel .carousel-arrow { width: 36px; height: 36px; }
-        .hero-carousel .arrow-prev { left: 0.5rem; }
-        .hero-carousel .arrow-next { right: 0.5rem; }
+        .sv-hero { padding: 2.5rem 0 3rem; }
+        .sv-hero h1 { font-size: 2.2rem; }
+        .sv-hero p.lead { font-size: 0.95rem; }
+        .sv-trainer-grid { grid-template-columns: repeat(2, 1fr); }
+        .sv-course-grid { grid-template-columns: 1fr; }
+        .sv-collab-flex { gap: 1rem; }
+    }
+    @media (max-width: 520px) {
+        .sv-trainer-grid { grid-template-columns: 1fr; }
+        .sv-why-grid { grid-template-columns: 1fr; }
+        .sv-stats-grid { grid-template-columns: 1fr; }
+        .sv-hero-actions { flex-direction: column; }
+        .sv-hero-actions a { width: 100%; justify-content: center; }
     }
 </style>
 {% endblock %}
 
 {% block content %}
 
-<!-- Hero Carousel / Slider -->
-{% if slides %}
-<section class="hero-carousel" id="heroCarousel">
-    {% for slide in slides %}
-    <div class="slide {% if loop.first %}active{% endif %}" data-index="{{ loop.index0 }}">
-        <div class="slide-bg" style="background-image: url('{{ url_for('static', filename='uploads/slides/' + slide.image_filename) }}');"></div>
-        <div class="slide-overlay"></div>
-        <div class="slide-content">
-            <div class="slide-text">
-                <h2>{{ slide.title }}</h2>
-                {% if slide.subtitle %}<p>{{ slide.subtitle }}</p>{% endif %}
-                {% if slide.link %}
-                <a href="{{ slide.link }}" class="carousel-btn">{{ slide.link_text or 'Learn More' }} →</a>
-                {% endif %}
-            </div>
-        </div>
-    </div>
-    {% endfor %}
-    <button class="carousel-arrow arrow-prev" onclick="prevSlide()"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-    <button class="carousel-arrow arrow-next" onclick="nextSlide()"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
-    <div class="carousel-dots">
-        {% for slide in slides %}
-        <button class="carousel-dot {% if loop.first %}active{% endif %}" onclick="goToSlide({{ loop.index0 }})"></button>
-        {% endfor %}
-    </div>
-</section>
-{% endif %}
-
-<!-- Hero Section -->
-<section class="hero">
+<!-- ═══════════════════════════════════════════════════════════════════════
+     HERO SECTION WITH REPUTATION BADGES & MODERN LAYOUT
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section class="sv-hero">
     <div class="container">
-        <div>
-            <h1>Transforming <span>Talent</span> into <span>Industry-Ready Professionals</span></h1>
-            <div class="tagline">“Learn Today. Build Tomorrow. Lead the Future.”</div>
-            <p>Empower your career with industry-aligned courses, real-time projects, and guaranteed placement support. Join 8000+ successful students.</p>
-            <a href="{{ url_for('registration') }}" class="btn-gold"><i data-lucide="rocket"></i> Register Now</a>
-        </div>
-        <div class="hero-image">
-            <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=2074&auto=format&fit=crop" alt="Students learning tech">
-        </div>
-    </div>
-</section>
+        <div class="sv-hero-grid">
+            <div>
+                <div class="sv-trust-badge">
+                    <i data-lucide="shield-check" style="width: 16px; height: 16px;"></i>
+                    ISO 9001:2015 & Govt. MSME Recognized Hub
+                </div>
+                <h1>Transform Your Future with <span class="gold">Industry-Driven</span> Tech Mastery</h1>
+                <div class="sv-hero-tagline">
+                    <i data-lucide="sparkles" style="width: 18px; height: 18px; color: var(--sv-gold);"></i>
+                    “Learn Today. Build Tomorrow. Lead the Tech Horizon.”
+                </div>
+                <p class="lead">
+                    Fast-track your IT career with live corporate mentors, production-grade cloud architectures, AI capstones, and dedicated 100% placement support across top MNCs and high-growth startups.
+                </p>
 
-<!-- Stats Section -->
-<section class="stats">
-    <div class="container">
-        <div class="stats-grid">
-            <div class="stat-item"><div class="stat-number" data-target="8000+">8000+</div><div>Students Trained</div></div>
-            <div class="stat-item"><div class="stat-number" data-target="250+">250+</div><div>Corporate Partners</div></div>
-            <div class="stat-item"><div class="stat-number" data-target="50+">50+</div><div>Expert Trainers</div></div>
-            <div class="stat-item"><div class="stat-number" data-target="98%">98%</div><div>Placement Rate</div></div>
-        </div>
-    </div>
-</section>
+                <div class="sv-hero-actions">
+                    <a href="{{ url_for('courses') }}" class="btn-sv-gold">
+                        <i data-lucide="compass" style="width: 18px; height: 18px;"></i>
+                        Explore Trending Courses
+                    </a>
+                    <a href="{{ url_for('public_verify_certificate') }}" class="btn-sv-outline">
+                        <i data-lucide="key-round" style="width: 18px; height: 18px;"></i>
+                        Verify Certificate
+                    </a>
+                    <a href="{{ url_for('registration') }}" class="btn-sv-outline" style="border-color: rgba(255,255,255,0.3);">
+                        <i data-lucide="user-check" style="width: 18px; height: 18px;"></i>
+                        Register Now
+                    </a>
+                </div>
 
-<!-- Popular Courses -->
-<section class="section">
-    <div class="container">
-        <h2 class="section-title">Popular Courses</h2>
-        <div class="course-grid">
-            <!-- Python Course -->
-            <div class="course-card">
-                <img src="https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Python Programming">
-                <div class="content">
-                    <h3>Python Programming</h3>
-                    <p>Master Python from basics to advanced concepts including OOP, file handling, and modules.</p>
-                    <div class="course-meta">
-                        <span class="badge">60 Days</span>
-                        <a href="{{ url_for('course_detail', course_id='python-programming') }}" class="btn-outline">View →</a>
+                <div class="sv-hero-meta">
+                    <div class="sv-meta-item">
+                        <i data-lucide="check-circle-2" style="width: 18px; height: 18px;"></i>
+                        100% Placement Support
+                    </div>
+                    <div class="sv-meta-item">
+                        <i data-lucide="laptop" style="width: 18px; height: 18px;"></i>
+                        Live Hands-On Lab Work
+                    </div>
+                    <div class="sv-meta-item">
+                        <i data-lucide="award" style="width: 18px; height: 18px;"></i>
+                        Government Accreditations
                     </div>
                 </div>
             </div>
-            <!-- Full Stack Course -->
-            <div class="course-card">
-                <img src="https://images.pexels.com/photos/11035539/pexels-photo-11035539.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Full Stack Development">
-                <div class="content">
-                    <h3>Full Stack Development</h3>
-                    <p>Become a complete web developer with MERN stack, responsive design, and deployment.</p>
-                    <div class="course-meta">
-                        <span class="badge">60 Days</span>
-                        <a href="{{ url_for('course_detail', course_id='full-stack-web') }}" class="btn-outline">View →</a>
-                    </div>
-                </div>
-            </div>
-            <!-- Data Science Course -->
-            <div class="course-card">
-                <img src="https://images.pexels.com/photos/669615/pexels-photo-669615.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Data Science">
-                <div class="content">
-                    <h3>Data Science & Analytics</h3>
-                    <p>Learn data analysis, visualization, statistics, and machine learning fundamentals.</p>
-                    <div class="course-meta">
-                        <span class="badge">60 Days</span>
-                        <a href="{{ url_for('course_detail', course_id='data-science') }}" class="btn-outline">View →</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div style="text-align: center;">
-            <a href="{{ url_for('courses') }}" class="btn-gold" style="background: var(--primary-blue); color: white;">Explore All Courses →</a>
-        </div>
-    </div>
-</section>
 
-<!-- Upcoming & Current Programs / Events -->
-{% if livetrackEvents %}
-<section class="section" style="background: #F8FAFC;">
-    <div class="container">
-        <h2 class="section-title">Upcoming & Current Programs</h2>
-        <p style="text-align: center; margin-top: -1.5rem; margin-bottom: 2.5rem; color: #64748b;">Join our latest workshops, hackathons, events, and placement drives</p>
-        <div class="live-events-grid">
-            {% for evt in livetrackEvents %}
-            <div class="course-card" style="display: flex; flex-direction: column; justify-content: space-between; border-radius: 1rem; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
-                <div>
-                    <div style="position: relative;">
-                        {% if evt.image_filename %}
-                        <img src="{{ url_for('static', filename='uploads/livetrack/' + evt.image_filename) }}" alt="{{ evt.title }}" style="height: 190px; width: 100%; object-fit: cover;">
-                        {% elif evt.image_url %}
-                        <img src="{{ evt.image_url }}" alt="{{ evt.title }}" style="height: 190px; width: 100%; object-fit: cover;">
-                        {% else %}
-                        <div style="height: 190px; background: var(--primary-blue); display: flex; align-items: center; justify-content: center; color: var(--primary-gold); font-size: 2rem;"><i data-lucide="calendar"></i></div>
-                        {% endif %}
-                        <span style="position: absolute; top: 12px; right: 12px; background: var(--primary-blue); color: var(--primary-gold); padding: 0.25rem 0.85rem; border-radius: 1rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
-                            {{ evt.update_type or evt.category or 'Program' }}
-                        </span>
-                    </div>
-                    <div class="content" style="padding: 1.3rem;">
-                        <div style="font-size: 0.85rem; color: #64748b; margin-bottom: 0.5rem; font-weight: 600;">
-                            📅 <span>{{ evt.event_date or 'Upcoming' }}</span>
+            <!-- Right Visual Interactive Showcase Card -->
+            <div class="sv-hero-visual">
+                <div class="sv-visual-card">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop" alt="Shreevedha Students Collaboration">
+                    
+                    <!-- Floating Top Badge -->
+                    <div class="sv-float-tag sv-float-top">
+                        <i data-lucide="trending-up" style="width: 20px; height: 20px; color: #10B981;"></i>
+                        <div>
+                            <div style="font-size: 0.95rem; font-weight: 800; color: #0A2647;">98% Placement Rate</div>
+                            <div style="font-size: 0.72rem; color: #64748B;">Over 250+ Hiring Partners</div>
                         </div>
-                        <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--primary-blue); font-weight: 700;">{{ evt.title }}</h3>
-                        <p style="font-size: 0.9rem; color: #475569; line-height: 1.5; margin-bottom: 1rem;">{{ evt.description | truncateWords(20) }}</p>
+                    </div>
+
+                    <!-- Floating Bottom Badge -->
+                    <div class="sv-float-tag sv-float-bottom">
+                        <i data-lucide="award" style="width: 20px; height: 20px; color: var(--sv-gold);"></i>
+                        <div>
+                            <div style="font-size: 0.95rem; font-weight: 800; color: #0A2647;">10,000+ Alumni</div>
+                            <div style="font-size: 0.72rem; color: #64748B;">Across India & Global Tech</div>
+                        </div>
                     </div>
                 </div>
-                <div style="padding: 0 1.3rem 1.3rem 1.3rem;">
-                    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-                        <a href="/event/{{ evt._id or evt.id }}" class="btn-gold" style="flex: 1; text-align: center; font-size: 0.9rem; padding: 0.65rem 0.8rem; text-decoration: none; border-radius: 2rem; font-weight: 700;">
-                            Know More →
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     OFFICIAL ACCREDITATIONS & GOVERNMENT COLLABORATIONS (FEATURING MSME)
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section class="sv-collab-bar">
+    <div class="container">
+        <div class="sv-collab-header">
+            <i data-lucide="badge-check" style="width: 17px; height: 17px; color: #10B981;"></i>
+            Recognized & Associated With Premier Government & Industry Bodies
+        </div>
+        <div class="sv-collab-flex">
+            <!-- MSME Govt of India -->
+            <div class="sv-collab-item" title="Ministry of MSME, Govt. of India">
+                <img src="{{ url_for('static', filename='images/msme.jpeg') }}" alt="Ministry of MSME, Govt. of India" style="max-height: 42px;">
+                <span>Ministry of MSME, Govt. of India</span>
+            </div>
+
+            <!-- AICTE -->
+            <div class="sv-collab-item" title="All India Council for Technical Education">
+                <img src="{{ url_for('static', filename='uploads/All_India_Council_for_Technical_Education_logo.png') }}" alt="AICTE" style="max-height: 40px;">
+                <span>AICTE Approved Collaboration</span>
+            </div>
+
+            <!-- Ministry of Education -->
+            <div class="sv-collab-item" title="Ministry of Education">
+                <img src="{{ url_for('static', filename='uploads/MOE.png') }}" alt="Ministry of Education" style="max-height: 40px;">
+                <span>Ministry of Education (MOE)</span>
+            </div>
+
+            <!-- ISO 9001:2015 -->
+            <div class="sv-collab-item" title="ISO 9001:2015 Certified">
+                <i data-lucide="shield-check" style="width: 28px; height: 28px; color: #2563EB;"></i>
+                <span>ISO 9001:2015 Certified</span>
+            </div>
+
+            <!-- NSDC -->
+            <div class="sv-collab-item" title="NSDC Skill Partner">
+                <i data-lucide="briefcase" style="width: 26px; height: 26px; color: var(--sv-navy);"></i>
+                <span>NSDC Partner • 25+ College MOUs</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     HIGH-IMPACT STATS BANNER
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section class="sv-stats-section">
+    <div class="container">
+        <div class="sv-stats-grid">
+            <div class="sv-stat-card">
+                <div class="sv-stat-num" data-target="10000+">10,000+</div>
+                <div class="sv-stat-label">Students & Engineers Trained</div>
+            </div>
+            <div class="sv-stat-card">
+                <div class="sv-stat-num" data-target="250+">250+</div>
+                <div class="sv-stat-label">Corporate Hiring Partners</div>
+            </div>
+            <div class="sv-stat-card">
+                <div class="sv-stat-num" data-target="500+">500+</div>
+                <div class="sv-stat-label">Live Production Capstones</div>
+            </div>
+            <div class="sv-stat-card">
+                <div class="sv-stat-num" data-target="98%">98%</div>
+                <div class="sv-stat-label">Verified Placement Track Record</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     POPULAR INDUSTRY COURSES
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section class="sv-section" style="background: #F8FAFC;">
+    <div class="container">
+        <div class="sv-header-center">
+            <div class="sv-pill sv-pill-gold">
+                <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
+                Industry-Ready Curriculums
+            </div>
+            <h2 class="sv-title">Trending Tech Certification Programs</h2>
+            <p class="sv-subtitle">Engineered with corporate leaders to deliver real-time coding, systems architecture, and portfolio-worthy project experience.</p>
+        </div>
+
+        <div class="sv-course-grid">
+            {% for c in courses %}
+            <div class="sv-course-card">
+                <div class="sv-course-img-wrap">
+                    <img src="{{ c.image or c.thumbnail or 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&auto=format&fit=crop' }}" alt="{{ c.title or c.name }}">
+                    <span class="sv-course-badge">{{ c.category or 'Certification' }}</span>
+                </div>
+                <div class="sv-course-body">
+                    <div>
+                        <div class="sv-course-rating">
+                            <span>★★★★★</span>
+                            <span>4.9 (420+ reviews)</span>
+                        </div>
+                        <h3 class="sv-course-title">{{ c.title or c.name }}</h3>
+                        <p class="sv-course-desc">{{ c.description | truncateWords(18) }}</p>
+                    </div>
+                    <div class="sv-course-footer">
+                        <span class="sv-course-duration">
+                            <i data-lucide="clock" style="width: 14px; height: 14px; color: var(--sv-gold);"></i>
+                            {{ c.duration or '60 Days' }}
+                        </span>
+                        <a href="{{ url_for('course_detail', course_id=c.id) }}" class="sv-course-btn">
+                            View Syllabus →
                         </a>
-                        {% if evt.link_url %}
-                        <a href="{{ evt.link_url }}" class="btn-outline" style="flex: 1; text-align: center; font-size: 0.9rem; padding: 0.65rem 0.8rem; text-decoration: none; border-radius: 2rem; font-weight: 700;">
-                            {{ evt.link_text or 'Pay / Visit' }}
-                        </a>
-                        {% else %}
-                        <a href="{{ url_for('registration') }}" class="btn-outline" style="flex: 1; text-align: center; font-size: 0.9rem; padding: 0.65rem 0.8rem; text-decoration: none; border-radius: 2rem; font-weight: 700;">
-                            Register
-                        </a>
-                        {% endif %}
                     </div>
                 </div>
             </div>
             {% endfor %}
         </div>
-        <div style="text-align: center; margin-top: 2.5rem;">
-            <a href="{{ url_for('livetrack') }}" class="btn-outline" style="padding: 0.7rem 1.8rem; font-size: 1rem;">View All Live Updates & Events →</a>
-        </div>
-    </div>
-</section>
-{% endif %}
 
-<!-- Executive Leadership Section -->
-<section class="section" style="background: white;">
-    <div class="container">
-        <h2 class="section-title">Executive Leadership Team</h2>
-        <p style="text-align: center; color: var(--text-light, #666); max-width: 650px; margin: -1.5rem auto 2.5rem;">Guiding Shreevedha Solutions towards global excellence in tech education, institutional partnerships, and student transformation.</p>
-        
-        <div class="leadership-grid">
-            <!-- CEO Card -->
-            <div class="leadership-card">
-                <div class="leadership-img-box">
-                    <img src="{{ url_for('static', filename='images/leadership/ceo.png') }}" alt="Chief Executive Officer (CEO)">
-                    <div class="leadership-role-badge">Chief Executive Officer</div>
-                </div>
-                <div class="leadership-content">
-                    <div>
-                        <div class="leadership-name">CEO</div>
-                        <div class="leadership-subrole">Chief Executive Officer</div>
-                        <div class="leadership-desc">Driving strategic vision, corporate expansion, and global technology partnerships to empower learners with industry-ready capabilities.</div>
-                    </div>
-                    <div>
-                        <span class="leadership-company">Shreevedha Solutions India Pvt Ltd</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Managing Director Card -->
-            <div class="leadership-card">
-                <div class="leadership-img-box">
-                    <img src="{{ url_for('static', filename='images/leadership/managing_director.png') }}" alt="Managing Director">
-                    <div class="leadership-role-badge">Managing Director</div>
-                </div>
-                <div class="leadership-content">
-                    <div>
-                        <div class="leadership-name">Managing Director</div>
-                        <div class="leadership-subrole">Managing Director</div>
-                        <div class="leadership-desc">Leading operational excellence, university MOUs, and 100% placement execution to ensure student career success across all programs.</div>
-                    </div>
-                    <div>
-                        <span class="leadership-company">Shreevedha Solutions India Pvt Ltd</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Director Card -->
-            <div class="leadership-card">
-                <div class="leadership-img-box">
-                    <img src="{{ url_for('static', filename='images/leadership/director.png') }}" alt="Director">
-                    <div class="leadership-role-badge">Director</div>
-                </div>
-                <div class="leadership-content">
-                    <div>
-                        <div class="leadership-name">Director</div>
-                        <div class="leadership-subrole">Director</div>
-                        <div class="leadership-desc">Overseeing curriculum innovation, technology tracks, and practical mentoring to bridge the gap between academia and industry expectations.</div>
-                    </div>
-                    <div>
-                        <span class="leadership-company">Shreevedha Solutions India Pvt Ltd</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Featured Student Projects & Media Section -->
-<section class="section" style="background: #030A14; color: white;">
-    <div class="container">
-        <div style="text-align: center;">
-            <div style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 1.1rem; border-radius: 2rem; background: rgba(245, 166, 35, 0.15); border: 1px solid rgba(245, 166, 35, 0.5); color: var(--primary-gold); font-size: 0.78rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.8rem;">
-                <i data-lucide="rocket" style="width: 15px; height: 15px;"></i>
-                Student Showcase & Capstone Demos
-            </div>
-            <h2 class="section-title" style="color: white; margin-bottom: 0.5rem;">Featured Student Projects & Innovations</h2>
-            <p style="color: #94A3B8; max-width: 650px; margin: 0 auto 2.5rem;">Discover real-world AI neural models, Mobile & IoT systems, and ServiceNow enterprise automation built by Shreevedha engineering students.</p>
-        </div>
-
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
-            <!-- Card 1 -->
-            <div style="background: #0A2647; border-radius: 1.25rem; overflow: hidden; border: 1px solid rgba(245, 166, 35, 0.3); box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
-                <div style="height: 200px; overflow: hidden; position: relative;">
-                    <img src="{{ url_for('static', filename='projects_media/thumbs/WhatsApp_Video_2026-09-12_at_10.38.37_PM_thumb.jpg') }}" alt="AI Vision Model" style="width: 100%; height: 100%; object-fit: cover;">
-                    <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;">
-                        <i data-lucide="play-circle" style="width: 48px; height: 48px; color: var(--primary-gold);"></i>
-                    </div>
-                </div>
-                <div style="padding: 1.5rem;">
-                    <span style="color: var(--primary-gold); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.8px;">AI & MACHINE LEARNING</span>
-                    <h3 style="color: white; font-size: 1.25rem; font-weight: 800; margin: 0.4rem 0 0.6rem;">AI Computer Vision System</h3>
-                    <p style="color: #94A3B8; font-size: 0.88rem; line-height: 1.5; margin-bottom: 1.2rem;">Real-time computer vision detection and neural network classification API built with Python & PyTorch.</p>
-                    <a href="{{ url_for('projects') }}" style="display: inline-flex; align-items: center; gap: 0.4rem; color: var(--primary-gold); font-weight: 800; font-size: 0.9rem; text-decoration: none;">Watch Media & Demo →</a>
-                </div>
-            </div>
-
-            <!-- Card 2 -->
-            <div style="background: #0A2647; border-radius: 1.25rem; overflow: hidden; border: 1px solid rgba(245, 166, 35, 0.3); box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
-                <div style="height: 200px; overflow: hidden; position: relative;">
-                    <img src="{{ url_for('static', filename='projects_media/thumbs/WhatsApp_Video_2026-09-12_at_10.38.54_PM_thumb.jpg') }}" alt="Smart Campus Mobile & IoT System" style="width: 100%; height: 100%; object-fit: cover;">
-                    <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;">
-                        <i data-lucide="play-circle" style="width: 48px; height: 48px; color: var(--primary-gold);"></i>
-                    </div>
-                </div>
-                <div style="padding: 1.5rem;">
-                    <span style="color: var(--primary-gold); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.8px;">MOBILE & IOT</span>
-                    <h3 style="color: white; font-size: 1.25rem; font-weight: 800; margin: 0.4rem 0 0.6rem;">Smart Campus & IoT System</h3>
-                    <p style="color: #94A3B8; font-size: 0.88rem; line-height: 1.5; margin-bottom: 1.2rem;">Flutter mobile application synchronized with micro-controller IoT hardware sensors and biometrics.</p>
-                    <a href="{{ url_for('projects') }}" style="display: inline-flex; align-items: center; gap: 0.4rem; color: var(--primary-gold); font-weight: 800; font-size: 0.9rem; text-decoration: none;">Watch Media & Demo →</a>
-                </div>
-            </div>
-
-            <!-- Card 3 -->
-            <div style="background: #0A2647; border-radius: 1.25rem; overflow: hidden; border: 1px solid rgba(245, 166, 35, 0.3); box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
-                <div style="height: 200px; overflow: hidden; position: relative;">
-                    <img src="{{ url_for('static', filename='projects_media/thumbs/WhatsApp_Video_2026-09-12_at_10.38.56_PM_thumb.jpg') }}" alt="ServiceNow Workflow" style="width: 100%; height: 100%; object-fit: cover;">
-                    <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;">
-                        <i data-lucide="play-circle" style="width: 48px; height: 48px; color: var(--primary-gold);"></i>
-                    </div>
-                </div>
-                <div style="padding: 1.5rem;">
-                    <span style="color: var(--primary-gold); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.8px;">SERVICENOW & AUTOMATION</span>
-                    <h3 style="color: white; font-size: 1.25rem; font-weight: 800; margin: 0.4rem 0 0.6rem;">ServiceNow ITSM Automation</h3>
-                    <p style="color: #94A3B8; font-size: 0.88rem; line-height: 1.5; margin-bottom: 1.2rem;">Enterprise ServiceNow workflow design, automated incident dispatching, and REST integrations.</p>
-                    <a href="{{ url_for('projects') }}" style="display: inline-flex; align-items: center; gap: 0.4rem; color: var(--primary-gold); font-weight: 800; font-size: 0.9rem; text-decoration: none;">Watch Media & Demo →</a>
-                </div>
-            </div>
-        </div>
-
-        <div style="text-align: center; margin-top: 2.5rem;">
-            <a href="{{ url_for('projects') }}" class="btn-gold" style="background: var(--primary-gold); color: #000; font-size: 1rem; padding: 0.85rem 2.2rem; border-radius: 2rem; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
-                Explore All Student Projects & Media Gallery →
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="{{ url_for('courses') }}" class="btn-sv-gold" style="background: var(--sv-navy); color: white; box-shadow: 0 8px 20px rgba(10,38,71,0.25);">
+                <i data-lucide="layers" style="width: 18px; height: 18px; color: var(--sv-gold);"></i>
+                Browse All 15+ Advanced Courses →
             </a>
         </div>
     </div>
 </section>
 
-<!-- Why Shreevedha -->
-<section class="section" style="background: #F8FAFC;">
+<!-- ═══════════════════════════════════════════════════════════════════════
+     EXPERT TRAINERS & MENTORS (UPDATED CLIENT SPECIFICATION)
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section class="sv-section" style="background: white;">
     <div class="container">
-        <h2 class="section-title">Why Shreevedha?</h2>
-        <div class="benefits-grid">
-            <div class="benefit-card"><i data-lucide="users"></i><h3>Industry Trainers</h3><p>4+ years corporate experience</p></div>
-            <div class="benefit-card"><i data-lucide="eye"></i><h3>Live Monitoring</h3><p>Daily progress tracking</p></div>
-            <div class="benefit-card"><i data-lucide="file-text"></i><h3>Daily Assignments</h3><p>Topic‑wise practice</p></div>
-            <div class="benefit-card"><i data-lucide="calendar"></i><h3>Weekly Exams</h3><p>Regular assessments</p></div>
-            <div class="benefit-card"><i data-lucide="briefcase"></i><h3>Industrial Projects</h3><p>SIH & SDG collaborations</p></div>
-            <div class="benefit-card"><i data-lucide="award"></i><h3>Certifications</h3><p>Internship + Merit + College</p></div>
-            <div class="benefit-card"><i data-lucide="linkedin"></i><h3>Personal Branding</h3><p>LinkedIn, GitHub, Portfolio</p></div>
-            <div class="benefit-card"><i data-lucide="briefcase"></i><h3>100% Job Assistance</h3><p>Placement support</p></div>
+        <div class="sv-header-center">
+            <div class="sv-pill sv-pill-blue">
+                <i data-lucide="users" style="width: 14px; height: 14px;"></i>
+                Elite Faculty & Leadership
+            </div>
+            <h2 class="sv-title">Learn from Industry Specialists</h2>
+            <p class="sv-subtitle">Our instructors bring deep corporate experience across AI/ML, Cloud Infrastructure, Core Engineering, and Academic Operations.</p>
+        </div>
+
+        <div class="sv-trainer-grid">
+            {% for t in trainers %}
+            <div class="sv-trainer-card">
+                <div class="sv-trainer-img-wrap">
+                    <img src="{{ t.image_url }}" alt="{{ t.name }}">
+                </div>
+                <div class="sv-trainer-info">
+                    <div>
+                        <h3 class="sv-trainer-name">{{ t.name }}</h3>
+                        <div class="sv-trainer-role">{{ t.role }}</div>
+                        <p class="sv-trainer-bio">{{ t.bio | truncateWords(15) }}</p>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.75rem; font-weight: 800; color: #0A2647; background: #F1F5F9; padding: 0.25rem 0.65rem; border-radius: 4px; display: inline-block;">
+                            Shreevedha Solutions
+                        </span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div style="text-align: center; margin-top: 2.75rem;">
+            <a href="{{ url_for('about') }}" class="btn-sv-outline" style="color: var(--sv-navy); border-color: #CBD5E1;">
+                Meet Our Complete Faculty & Leadership Team →
+            </a>
         </div>
     </div>
 </section>
 
-<!-- Testimonials -->
-<section class="section" id="testimonials">
+<!-- ═══════════════════════════════════════════════════════════════════════
+     FEATURED STUDENT INNOVATIONS & CAPSTONES
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section class="sv-section" style="background: #030B17; color: white;">
     <div class="container">
-        <h2 class="section-title">What Our Students Say</h2>
-        <div class="testimonial-grid">
+        <div class="sv-header-center">
+            <div class="sv-pill sv-pill-gold" style="background: rgba(245,197,24,0.15); border-color: rgba(245,197,24,0.5); color: var(--sv-gold);">
+                <i data-lucide="rocket" style="width: 14px; height: 14px;"></i>
+                Capstone Projects & Demos
+            </div>
+            <h2 class="sv-title" style="color: white;">Featured Student Innovations</h2>
+            <p class="sv-subtitle" style="color: #94A3B8;">Real-world AI computer vision systems, Smart Mobile IoT hardware, and ServiceNow enterprise workflows created by Shreevedha students.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+            <!-- Card 1 -->
+            <div style="background: #0A2647; border-radius: 1.25rem; overflow: hidden; border: 1px solid rgba(245, 166, 35, 0.35); box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
+                <div style="height: 200px; overflow: hidden; position: relative;">
+                    <img src="{{ url_for('static', filename='projects_media/thumbs/WhatsApp_Video_2026-09-12_at_10.38.37_PM_thumb.jpg') }}" alt="AI Vision Model" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;">
+                        <i data-lucide="play-circle" style="width: 48px; height: 48px; color: var(--sv-gold);"></i>
+                    </div>
+                </div>
+                <div style="padding: 1.5rem;">
+                    <span style="color: var(--sv-gold); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.8px;">AI & MACHINE LEARNING</span>
+                    <h3 style="color: white; font-size: 1.25rem; font-weight: 800; margin: 0.4rem 0 0.6rem;">AI Computer Vision System</h3>
+                    <p style="color: #94A3B8; font-size: 0.88rem; line-height: 1.5; margin-bottom: 1.2rem;">Real-time computer vision detection and neural network classification API built with Python & PyTorch.</p>
+                    <a href="{{ url_for('projects') }}" style="display: inline-flex; align-items: center; gap: 0.4rem; color: var(--sv-gold); font-weight: 800; font-size: 0.9rem; text-decoration: none;">Watch Media & Demo →</a>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div style="background: #0A2647; border-radius: 1.25rem; overflow: hidden; border: 1px solid rgba(245, 166, 35, 0.35); box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
+                <div style="height: 200px; overflow: hidden; position: relative;">
+                    <img src="{{ url_for('static', filename='projects_media/thumbs/WhatsApp_Video_2026-09-12_at_10.38.54_PM_thumb.jpg') }}" alt="Smart Campus Mobile & IoT System" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;">
+                        <i data-lucide="play-circle" style="width: 48px; height: 48px; color: var(--sv-gold);"></i>
+                    </div>
+                </div>
+                <div style="padding: 1.5rem;">
+                    <span style="color: var(--sv-gold); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.8px;">MOBILE & IOT</span>
+                    <h3 style="color: white; font-size: 1.25rem; font-weight: 800; margin: 0.4rem 0 0.6rem;">Smart Campus & IoT System</h3>
+                    <p style="color: #94A3B8; font-size: 0.88rem; line-height: 1.5; margin-bottom: 1.2rem;">Flutter mobile application synchronized with micro-controller IoT hardware sensors and biometrics.</p>
+                    <a href="{{ url_for('projects') }}" style="display: inline-flex; align-items: center; gap: 0.4rem; color: var(--sv-gold); font-weight: 800; font-size: 0.9rem; text-decoration: none;">Watch Media & Demo →</a>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div style="background: #0A2647; border-radius: 1.25rem; overflow: hidden; border: 1px solid rgba(245, 166, 35, 0.35); box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
+                <div style="height: 200px; overflow: hidden; position: relative;">
+                    <img src="{{ url_for('static', filename='projects_media/thumbs/WhatsApp_Video_2026-09-12_at_10.38.56_PM_thumb.jpg') }}" alt="ServiceNow Workflow" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;">
+                        <i data-lucide="play-circle" style="width: 48px; height: 48px; color: var(--sv-gold);"></i>
+                    </div>
+                </div>
+                <div style="padding: 1.5rem;">
+                    <span style="color: var(--sv-gold); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.8px;">SERVICENOW & AUTOMATION</span>
+                    <h3 style="color: white; font-size: 1.25rem; font-weight: 800; margin: 0.4rem 0 0.6rem;">ServiceNow ITSM Automation</h3>
+                    <p style="color: #94A3B8; font-size: 0.88rem; line-height: 1.5; margin-bottom: 1.2rem;">Enterprise ServiceNow workflow design, automated incident dispatching, and REST integrations.</p>
+                    <a href="{{ url_for('projects') }}" style="display: inline-flex; align-items: center; gap: 0.4rem; color: var(--sv-gold); font-weight: 800; font-size: 0.9rem; text-decoration: none;">Watch Media & Demo →</a>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 2.75rem;">
+            <a href="{{ url_for('projects') }}" class="btn-sv-gold">
+                View Complete Projects & Media Showcase →
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     THE SHREEVEDHA ADVANTAGE (WHY CHOOSE US)
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section class="sv-section" style="background: #F8FAFC;">
+    <div class="container">
+        <div class="sv-header-center">
+            <div class="sv-pill sv-pill-blue">
+                <i data-lucide="check-circle" style="width: 14px; height: 14px;"></i>
+                Proven Methodology
+            </div>
+            <h2 class="sv-title">Why Shreevedha Solutions?</h2>
+            <p class="sv-subtitle">We bridge the gap between classroom theory and corporate expectations through a rigorous 8-pillar learning model.</p>
+        </div>
+
+        <div class="sv-why-grid">
+            <div class="sv-why-card">
+                <div class="sv-why-icon-box"><i data-lucide="users" style="width: 26px; height: 26px; color: #0A2647;"></i></div>
+                <h3>Industry Trainers</h3>
+                <p>4+ years corporate expertise at top IT enterprises.</p>
+            </div>
+            <div class="sv-why-card">
+                <div class="sv-why-icon-box"><i data-lucide="eye" style="width: 26px; height: 26px; color: #0A2647;"></i></div>
+                <h3>Live Monitoring</h3>
+                <p>Real-time attendance & progress evaluation.</p>
+            </div>
+            <div class="sv-why-card">
+                <div class="sv-why-icon-box"><i data-lucide="code" style="width: 26px; height: 26px; color: #0A2647;"></i></div>
+                <h3>Daily Assignments</h3>
+                <p>Topic-wise practical coding problem sets.</p>
+            </div>
+            <div class="sv-why-card">
+                <div class="sv-why-icon-box"><i data-lucide="calendar" style="width: 26px; height: 26px; color: #0A2647;"></i></div>
+                <h3>Weekly Exams</h3>
+                <p>Continuous mock interviews and benchmark exams.</p>
+            </div>
+            <div class="sv-why-card">
+                <div class="sv-why-icon-box"><i data-lucide="cpu" style="width: 26px; height: 26px; color: #0A2647;"></i></div>
+                <h3>Industrial Capstones</h3>
+                <p>SIH, MSME & SDG aligned real-time projects.</p>
+            </div>
+            <div class="sv-why-card">
+                <div class="sv-why-icon-box"><i data-lucide="award" style="width: 26px; height: 26px; color: #0A2647;"></i></div>
+                <h3>Govt. Credentials</h3>
+                <p>Online verifiable certificates with QR verification.</p>
+            </div>
+            <div class="sv-why-card">
+                <div class="sv-why-icon-box"><i data-lucide="share-2" style="width: 26px; height: 26px; color: #0A2647;"></i></div>
+                <h3>Personal Branding</h3>
+                <p>LinkedIn, GitHub & portfolio optimization support.</p>
+            </div>
+            <div class="sv-why-card">
+                <div class="sv-why-icon-box"><i data-lucide="briefcase" style="width: 26px; height: 26px; color: #0A2647;"></i></div>
+                <h3>100% Job Assistance</h3>
+                <p>Dedicated corporate placement drives & referrals.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     STUDENT REVIEWS & TESTIMONIALS
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section class="sv-section" style="background: white;" id="testimonials">
+    <div class="container">
+        <div class="sv-header-center">
+            <div class="sv-pill sv-pill-gold">
+                <i data-lucide="star" style="width: 14px; height: 14px;"></i>
+                Student Experiences
+            </div>
+            <h2 class="sv-title">What Our Alumni Say</h2>
+            <p class="sv-subtitle">Real feedback from students and professionals who advanced their careers with Shreevedha Solutions.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
             {% for t in testimonials %}
-            <div class="testimonial-card">
-                <i data-lucide="quote" style="color: var(--primary-gold);"></i>
-                <p>"{{ t.content }}"</p>
-                <div><strong>{{ t.name }}</strong> ({{ t.role }})</div>
-                <div class="rating">★ {{ t.rating }}</div>
+            <div style="background: #F8FAFC; padding: 2rem; border-radius: 1.25rem; border: 1px solid #E2E8F0; border-left: 4px solid var(--sv-gold); box-shadow: 0 4px 15px rgba(0,0,0,0.03); display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <div style="color: var(--sv-gold); font-size: 1.1rem; margin-bottom: 0.75rem;">
+                        ★★★★★
+                    </div>
+                    <p style="font-size: 0.95rem; color: #334155; line-height: 1.6; margin-bottom: 1.25rem; font-style: italic;">
+                        "{{ t.content }}"
+                    </p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.75rem; border-top: 1px solid #E2E8F0; padding-top: 0.9rem;">
+                    <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--sv-navy); color: var(--sv-gold); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem;">
+                        {{ t.name[0] }}
+                    </div>
+                    <div>
+                        <div style="font-size: 0.95rem; font-weight: 800; color: var(--sv-navy);">{{ t.name }}</div>
+                        <div style="font-size: 0.78rem; color: #64748B; font-weight: 600;">{{ t.role }}</div>
+                    </div>
+                </div>
             </div>
             {% endfor %}
         </div>
     </div>
 </section>
 
-<!-- Call to Action -->
-<section class="cta">
-    <div class="container">
-        <h2>Ready to Upskill?</h2>
-        <p>Join the next batch and transform your career with hands-on training.</p>
-        <a href="{{ url_for('registration') }}" class="btn-gold" style="background: var(--primary-gold); color: #000;">Register Now →</a>
+<!-- ═══════════════════════════════════════════════════════════════════════
+     CALL TO ACTION (CTA)
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section style="background: radial-gradient(circle at 50% 0%, #153E70 0%, #030B17 100%); color: white; padding: 5rem 0; text-align: center; border-top: 2px solid rgba(245, 197, 24, 0.3);">
+    <div class="container" style="max-width: 760px;">
+        <div class="sv-pill sv-pill-gold" style="background: rgba(245,197,24,0.15); border-color: rgba(245,197,24,0.5); color: var(--sv-gold);">
+            <i data-lucide="zap" style="width: 14px; height: 14px;"></i>
+            Admissions Open 2026-2027
+        </div>
+        <h2 style="font-size: 2.6rem; font-weight: 800; margin-bottom: 1rem; color: white;">
+            Ready to Launch Your High-Growth Tech Career?
+        </h2>
+        <p style="font-size: 1.1rem; color: #CBD5E1; line-height: 1.6; margin-bottom: 2.25rem;">
+            Join the upcoming cohort at Shreevedha Solutions. Get hands-on training, build industry projects, and achieve 100% placement execution.
+        </p>
+        <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+            <a href="{{ url_for('registration') }}" class="btn-sv-gold">
+                <i data-lucide="user-plus" style="width: 18px; height: 18px;"></i>
+                Register for Next Batch
+            </a>
+            <a href="{{ url_for('contact') }}" class="btn-sv-outline">
+                <i data-lucide="phone-call" style="width: 18px; height: 18px;"></i>
+                Contact Academic Advisors
+            </a>
+        </div>
     </div>
 </section>
+
 {% endblock %}
 
 {% block extra_js %}
 <script>
-    // Animate stats
-    function animateStats() {
-        document.querySelectorAll('.stat-number').forEach(stat => {
-            const target = parseInt(stat.dataset.target);
-            if (target && !stat.hasAttribute('animated')) {
-                let current = 0;
-                const increment = target / 60;
-                const update = () => {
-                    current += increment;
-                    if (current < target) {
-                        stat.textContent = Math.ceil(current);
-                        requestAnimationFrame(update);
-                    } else {
-                        stat.textContent = target;
-                        stat.setAttribute('animated', 'true');
+    // Numbers Counter Animation
+    document.addEventListener('DOMContentLoaded', () => {
+        if (window.lucide) window.lucide.createIcons();
+
+        const stats = document.querySelectorAll('.sv-stat-num');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const text = el.getAttribute('data-target') || el.innerText;
+                    const numMatch = text.match(/\d+/);
+                    if (numMatch) {
+                        const target = parseInt(numMatch[0]);
+                        const suffix = text.replace(numMatch[0], '');
+                        let current = 0;
+                        const step = Math.max(1, Math.floor(target / 40));
+                        const timer = setInterval(() => {
+                            current += step;
+                            if (current >= target) {
+                                el.innerText = target + suffix;
+                                clearInterval(timer);
+                            } else {
+                                el.innerText = current + suffix;
+                            }
+                        }, 30);
                     }
-                };
-                update();
-            }
-        });
-    }
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => { if (entry.isIntersecting) { animateStats(); observer.unobserve(entry.target); } });
-    }, { threshold: 0.5 });
-    const statsContainer = document.querySelector('.stats');
-    if (statsContainer) observer.observe(statsContainer);
+                    observer.unobserve(el);
+                }
+            });
+        }, { threshold: 0.4 });
 
-    // Hero Carousel
-    (function() {
-        const carousel = document.getElementById('heroCarousel');
-        if (!carousel) return;
-        const slides = carousel.querySelectorAll('.slide');
-        const dots = carousel.querySelectorAll('.carousel-dot');
-        let current = 0;
-        let interval;
-
-        function showSlide(index) {
-            slides.forEach((s, i) => s.classList.toggle('active', i === index));
-            dots.forEach((d, i) => d.classList.toggle('active', i === index));
-            current = index;
-        }
-
-        window.nextSlide = function() {
-            showSlide((current + 1) % slides.length);
-        };
-        window.prevSlide = function() {
-            showSlide((current - 1 + slides.length) % slides.length);
-        };
-        window.goToSlide = function(index) {
-            showSlide(index);
-            resetTimer();
-        };
-
-        function resetTimer() {
-            clearInterval(interval);
-            interval = setInterval(window.nextSlide, 5000);
-        }
-
-        // Touch / swipe support
-        let startX = 0;
-        carousel.addEventListener('touchstart', e => { startX = e.touches[0].clientX; });
-        carousel.addEventListener('touchend', e => {
-            const diff = startX - e.changedTouches[0].clientX;
-            if (Math.abs(diff) > 50) {
-                diff > 0 ? window.nextSlide() : window.prevSlide();
-                resetTimer();
-            }
-        });
-
-        resetTimer();
-    })();
+        stats.forEach(s => observer.observe(s));
+    });
 </script>
 {% endblock %}

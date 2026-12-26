@@ -36,11 +36,11 @@ Thumbs.db
 
 .vercel
 .env*
+website_screenshots/
+website_screenshots.zip
+capture_all_screenshots.mjs
 node_modules/
 scratch/
 *.log
 *.csv
 !static/
-
-.vercel
-.env*

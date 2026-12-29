@@ -84,9 +84,9 @@
   <div class="head reveal"><h2>Executive Leadership Team</h2><p>Guiding Shreevedha towards excellence in tech education, institutional partnerships and career transformation.</p></div>
   <div class="grid">
     {% for file, role, desc in [
-      ('ceo','Chief Executive Officer','Driving strategic vision, corporate expansion and global technology partnerships to empower learners with industry-ready capabilities.'),
-      ('managing_director','Managing Director','Leading operational excellence, university MOUs and 100% placement execution to ensure student career success across all programs.'),
-      ('director','Director','Overseeing curriculum innovation, technology tracks and practical mentoring to bridge academia and industry expectations.')] %}
+      ['ceo','Chief Executive Officer','Driving strategic vision, corporate expansion and global technology partnerships to empower learners with industry-ready capabilities.'],
+      ['managing_director','Managing Director','Leading operational excellence, university MOUs and 100% placement execution to ensure student career success across all programs.'],
+      ['director','Director','Overseeing curriculum innovation, technology tracks and practical mentoring to bridge academia and industry expectations.']] %}
     <article class="card reveal">
       <img class="photo" src="{{ url_for('static', filename='images/leadership/' ~ file ~ '.png') }}" alt="{{ role }}">
       <div class="body pad"><h3>{{ role }}</h3><p>{{ desc }}</p></div>
@@ -125,12 +125,12 @@
   <div class="head reveal"><h2>Certifications We Provide</h2><p>Industry-recognised certificates that boost your resume and career.</p></div>
   <div class="grid">
     {% for icon, title, desc in [
-      ('award','Course Completion','For every course (Python, Full Stack, Data Science, AI/ML and more), verified by Shreevedha.'),
-      ('briefcase','Internship','After successful completion of a 1–3 month internship with real-time project evaluation.'),
-      ('settings','Workshop Participation','For attending 3-day, 5-day or 32-hour workshops and hackathons.'),
-      ('handshake','Industrial Training','Recognised by industry partners, adding weight to your placement profile.'),
-      ('globe','ServiceNow Specialist','For completing our ServiceNow training and support program.'),
-      ('bar-chart-3','Project Completion Badge','A shareable digital badge for each major or minor project.')] %}
+      ['award','Course Completion','For every course (Python, Full Stack, Data Science, AI/ML and more), verified by Shreevedha.'],
+      ['briefcase','Internship','After successful completion of a 1–3 month internship with real-time project evaluation.'],
+      ['settings','Workshop Participation','For attending 3-day, 5-day or 32-hour workshops and hackathons.'],
+      ['handshake','Industrial Training','Recognised by industry partners, adding weight to your placement profile.'],
+      ['globe','ServiceNow Specialist','For completing our ServiceNow training and support program.'],
+      ['bar-chart-3','Project Completion Badge','A shareable digital badge for each major or minor project.']] %}
     <article class="card reveal"><div class="pad"><i data-lucide="{{ icon }}"></i><h3>{{ title }}</h3><p>{{ desc }}</p></div></article>
     {% endfor %}
   </div>
@@ -158,7 +158,7 @@
 <section class="dark"><div class="container">
   <div class="head reveal"><h2>Why Choose Shreevedha?</h2></div>
   <div class="stats">
-    {% for num, suffix, label in [(10000,'+','Students Trained'),(95,'%','Placement Rate'),(500,'+','Live Projects'),(200,'+','Hiring Partners'),(6,'+','Certification Types')] %}
+    {% for num, suffix, label in [[10000,'+','Students Trained'],[95,'%','Placement Rate'],[500,'+','Live Projects'],[200,'+','Hiring Partners'],[6,'+','Certification Types']] %}
     <div class="reveal"><b data-count="{{ num }}" data-suffix="{{ suffix }}">{{ num }}{{ suffix }}</b>{{ label }}</div>
     {% endfor %}
   </div>

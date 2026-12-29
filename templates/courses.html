@@ -56,13 +56,6 @@
   @media(max-width:900px){.cp .grid{grid-template-columns:1fr 1fr}.cp .combo,.cp .certs{grid-template-columns:1fr}.cp .filters{top:76px}}
   @media(max-width:600px){.cp .grid{grid-template-columns:1fr}.cp .combo{padding:1.5rem}}
   @media(prefers-reduced-motion:reduce){.cp *{animation:none!important;transition:none!important}}
-  /* Card alignment */
-  .cp .card>img{height:auto;aspect-ratio:15/8}
-  .cp .body h3,.cp .body p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-  .cp .body h3{min-height:2.5em}
-  .cp .body p{-webkit-line-clamp:3;min-height:4.8em;flex:none}
-  .cp .chips{align-content:flex-start}
-  .cp .meta{margin-top:auto}
 </style>
 {% endblock %}
 
@@ -88,13 +81,8 @@
 <!-- Courses -->
 <section class="block"><div class="container grid">
   {% for c in courses %}
-  {% set key = (c.category or '') ~ ' ' ~ c.title %}{% set key = key|lower %}
-  {% set ns = namespace(art='general') %}
-  {% for name, words in [('genai',['generative','prompt','agentic']),('security',['cyber','security']),('cloud',['cloud','devops','aws']),('datascience',['data science','analytics']),('aiml',['ai & ml','machine','artificial']),('fullstack',['full stack','web']),('dsa',['dsa','data structure']),('crt',['crt','aptitude']),('programming',['programming','python','java'])] %}
-    {% for w in words %}{% if ns.art == 'general' and w in key %}{% set ns.art = name %}{% endif %}{% endfor %}
-  {% endfor %}
   <article class="card course" data-category="{{ c.category or 'General' }}">
-    <img src="{{ url_for('static', filename='images/courses/' ~ ns.art ~ '.svg') }}" alt="{{ c.title }}" loading="lazy">
+    <img src="{{ c.image or 'https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=600&auto=format&fit=crop' }}" alt="{{ c.title }}">
     <div class="body">
       <span class="tag">{{ c.category or 'Course' }} · 50% OFF</span>
       <h3>{{ c.title }}</h3>

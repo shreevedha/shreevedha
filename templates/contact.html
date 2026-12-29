@@ -1,335 +1,198 @@
 {% extends "base.html" %}
-
-{% block title %}Contact | Shreevedha Solutions{% endblock %}
+{% block title %}All Courses | Shreevedha Solutions{% endblock %}
 
 {% block extra_css %}
 <style>
-    .contact-hero {
-        background: linear-gradient(135deg, #0A0A0A 0%, #0A2647 100%);
-        color: white;
-        padding: 3rem 0;
-        text-align: center;
-    }
-    .contact-hero h1 {
-        font-size: 2.5rem;
-        color: var(--primary-gold);
-    }
-    .contact-section {
-        padding: 3rem 0;
-    }
-    .contact-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 2rem;
-    }
-    .info-card {
-        background: white;
-        border-radius: 1rem;
-        padding: 2rem;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-        height: 100%;
-    }
-    .info-item {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        margin-bottom: 1.5rem;
-        padding-bottom: 1rem;
-        border-bottom: 1px solid #e2e8f0;
-    }
-    .info-icon {
-        width: 45px;
-        height: 45px;
-        background: var(--primary-blue, #0a2647);
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--primary-gold, #f5c518);
-        flex-shrink: 0;
-    }
-    .info-icon svg {
-        width: 20px;
-        height: 20px;
-        stroke-dasharray: none;
-        color: var(--primary-gold, #f5c518);
-    }
-    .info-text h4 {
-        margin: 0 0 0.2rem 0;
-        font-size: 1.1rem;
-        color: var(--primary-blue);
-    }
-    .info-text p {
-        margin: 0;
-        color: var(--gray);
-    }
-    .working-hours {
-        margin: 1.5rem 0;
-    }
-    .hours-row {
-        display: flex;
-        justify-content: space-between;
-        padding: 0.5rem 0;
-        border-bottom: 1px dashed #e2e8f0;
-    }
-    .map-container {
-        border-radius: 1rem;
-        overflow: hidden;
-        margin-top: 1.5rem;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    }
-    .form-card {
-        background: white;
-        border-radius: 1rem;
-        padding: 2rem;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-    }
-    .form-group {
-        margin-bottom: 1.2rem;
-    }
-    .form-group label {
-        display: block;
-        font-weight: 600;
-        margin-bottom: 0.3rem;
-        color: var(--primary-blue);
-    }
-    .form-group input, .form-group textarea {
-        width: 100%;
-        padding: 0.7rem;
-        border: 1px solid #ccc;
-        border-radius: 0.5rem;
-        transition: 0.3s;
-    }
-    .form-group input:focus, .form-group textarea:focus {
-        outline: none;
-        border-color: var(--primary-gold);
-        box-shadow: 0 0 0 3px rgba(245,197,24,0.2);
-    }
-    .btn-send {
-        background: var(--primary-blue);
-        color: white;
-        border: none;
-        padding: 0.8rem 1.5rem;
-        border-radius: 2rem;
-        cursor: pointer;
-        width: 100%;
-        font-weight: 600;
-        transition: 0.3s;
-    }
-    .btn-send:hover {
-        background: var(--primary-gold);
-        color: black;
-    }
-    .alert {
-        margin-top: 1rem;
-        padding: 0.8rem;
-        border-radius: 0.5rem;
-        text-align: center;
-    }
-    .alert-success {
-        background: #d4edda;
-        color: #155724;
-    }
-    .alert-error {
-        background: #f8d7da;
-        color: #721c24;
-    }
-    .social-icons {
-        display: flex;
-        gap: 1rem;
-        margin-top: 1.5rem;
-    }
-    .social-icons a {
-        width: 40px;
-        height: 40px;
-        background: #f1f5f9;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--primary-blue);
-        transition: 0.3s;
-    }
-    .social-icons a:hover {
-        background: var(--primary-gold);
-        color: white;
-        transform: translateY(-3px);
-    }
-    @media (max-width: 768px) {
-        .contact-grid { grid-template-columns: 1fr; }
-        .contact-hero h1 { font-size: 2rem; }
-    }
+  /* Page */
+  .cp{--n:#0A2647;--g:#F5C518;--t:#56657C;--l:#E3E8F0;--m:#F5F7FB}
+  .cp h1,.cp h2,.cp h3{line-height:1.25;text-wrap:balance}
+  .cp .hero{padding:5rem 0;text-align:center;color:#fff;background:linear-gradient(135deg,#061a33,var(--n),#1F4E86)}
+  .cp .hero h1{font-size:clamp(2.1rem,5vw,3.2rem);animation:up .7s both}
+  .cp .hero p{color:#D5DFEE;margin-top:.8rem;animation:up .7s .15s both}
+  .cp .stats{display:flex;flex-wrap:wrap;justify-content:center;gap:3rem;margin-top:2rem}
+  .cp .stats b{display:block;font-size:2rem;color:var(--g)}
+  /* Filters */
+  .cp .filters{position:sticky;top:114px;z-index:100;background:#fff;border-bottom:1px solid var(--l);padding:.8rem 0}
+  .cp .filters .container{display:flex;gap:.5rem;overflow-x:auto}
+  .cp .filter{flex:none;padding:.4rem 1rem;border:1px solid var(--l);border-radius:2rem;background:#fff;cursor:pointer;font-weight:600;font-size:.85rem}
+  .cp .filter.active{background:var(--n);border-color:var(--n);color:#fff}
+  /* Sections and cards */
+  .cp section.block{padding:4rem 0}
+  .cp .tint{background:var(--m)}
+  .cp .head{text-align:center;margin-bottom:2.5rem}
+  .cp .head h2{font-size:2rem;color:var(--n)}
+  .cp .head p{color:var(--t)}
+  .cp .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem}
+  .cp .card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--l);border-radius:1.1rem;overflow:hidden;transition:.3s;animation:up .6s both}
+  .cp .card:hover{transform:translateY(-6px);box-shadow:0 22px 40px -22px rgb(10 38 71/.4)}
+  .cp .card>img{width:100%;height:180px;object-fit:cover}
+  .cp .body{display:flex;flex-direction:column;flex:1;gap:.8rem;padding:1.3rem}
+  .cp .body h3{color:var(--n);font-size:1.15rem}
+  .cp .body p{color:var(--t);font-size:.9rem;flex:1}
+  .cp .tag{align-self:flex-start;font-size:.75rem;font-weight:700;background:#FFF5CC;padding:.2rem .7rem;border-radius:2rem}
+  .cp .price{background:var(--m);border-radius:.6rem;padding:.6rem .8rem;font-size:.85rem}
+  .cp .price div{display:flex;justify-content:space-between}
+  .cp del{opacity:.6;font-size:.8em;margin-left:.3rem}
+  .cp .chips{display:flex;flex-wrap:wrap;gap:.4rem}
+  .cp .chips span{border:1px solid var(--l);border-radius:.35rem;padding:.1rem .55rem;font-size:.75rem}
+  .cp .meta{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--l);padding-top:.8rem;font-size:.85rem;font-weight:700}
+  .cp .meta a{color:var(--n)}
+  /* Combo */
+  .cp .combo{display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem;padding:2.5rem;border-radius:1.25rem;background:var(--n);color:#fff;border-top:6px solid var(--g)}
+  .cp .combo h3{font-size:1.7rem;color:var(--g);margin-bottom:.6rem}
+  .cp .combo .chips{margin:1.2rem 0 1.5rem}
+  .cp .row{display:flex;justify-content:space-between;padding:1.1rem 0;border-bottom:1px solid rgb(255 255 255/.15)}
+  /* Certificates */
+  .cp .certs{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  .cp .cert{padding:0;text-align:left;cursor:zoom-in;font:inherit;color:inherit}
+  .cp .cert img{width:100%;aspect-ratio:3/2;object-fit:contain;background:#fff}
+  .cp .cert span{display:block;padding:1rem 1.3rem;font-weight:700;color:var(--n)}
+  .cp dialog{margin:auto;border:0;padding:0;border-radius:.75rem;max-width:min(1100px,94vw)}
+  .cp dialog::backdrop{background:rgb(5 15 30/.85)}
+  .cp dialog img{display:block;max-width:100%;max-height:82vh}
+  .cp dialog button{display:block;width:100%;padding:.7rem;border:0;background:var(--n);color:#fff;cursor:pointer}
+  .cp .cta{text-align:center}
+  @keyframes up{from{opacity:0;transform:translateY(20px)}}
+  @media(max-width:900px){.cp .grid{grid-template-columns:1fr 1fr}.cp .combo,.cp .certs{grid-template-columns:1fr}.cp .filters{top:76px}}
+  @media(max-width:600px){.cp .grid{grid-template-columns:1fr}.cp .combo{padding:1.5rem}}
+  @media(prefers-reduced-motion:reduce){.cp *{animation:none!important;transition:none!important}}
+  /* Card alignment */
+  .cp .card>img{height:auto;aspect-ratio:15/8}
+  .cp .body h3,.cp .body p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .cp .body h3{min-height:2.5em}
+  .cp .body p{-webkit-line-clamp:3;min-height:4.8em;flex:none}
+  .cp .chips{align-content:flex-start}
+  .cp .meta{margin-top:auto}
+  /* Animations */
+  .cp .hero{background-size:250% 250%;animation:flow 12s ease infinite}
+  @keyframes flow{50%{background-position:100% 100%}}
+  .cp .card>img{transition:scale .5s}
+  .cp .card:hover>img{scale:1.06}
+  .cp.js .course,.cp.js .combo,.cp.js .cert,.cp.js .head{animation:none;opacity:0;translate:0 32px;transition:opacity .6s,translate .6s,transform .3s,box-shadow .3s}
+  .cp.js .show.show{opacity:1;translate:0 0}
+  .cp .filter{transition:.25s}
+  .cp .filter:hover{translate:0 -2px}
+  @media(prefers-reduced-motion:reduce){.cp .hero{animation:none}}
 </style>
 {% endblock %}
 
 {% block content %}
-<section class="contact-hero">
-    <div class="container">
-        <h1>Get In Touch</h1>
-        <p>We're here to help and answer any questions you might have.</p>
+<div class="cp">
+
+<!-- Hero -->
+<section class="hero"><div class="container">
+  <h1>Our Industry Courses</h1>
+  <p>Learn Online, Offline or Hybrid, with 50% discount offers.</p>
+  <div class="stats">
+    <div><b>10+</b>Programs</div><div><b>60</b>Days Duration</div><div><b>3</b>Learning Modes</div><div><b>100%</b>Placement Support</div>
+  </div>
+</div></section>
+
+<!-- Filters -->
+<div class="filters"><div class="container">
+  {% for cat in ['All','Programming','DSA','Full Stack','Data Science','AI & ML','Generative AI','Cloud & DevOps','Cyber Security','CRT'] %}
+  <button type="button" class="filter {% if loop.first %}active{% endif %}" data-cat="{{ cat }}">{{ cat }}</button>
+  {% endfor %}
+</div></div>
+
+<!-- Courses -->
+<section class="block"><div class="container grid">
+  {% for c in courses %}
+  {% set key = (c.category or '') ~ ' ' ~ c.title %}{% set key = key|lower %}
+  {% set ns = namespace(art='general') %}
+  {% for name, words in [('genai',['generative','prompt','agentic']),('security',['cyber','security']),('cloud',['cloud','devops','aws']),('datascience',['data science','analytics']),('aiml',['ai & ml','machine','artificial']),('fullstack',['full stack','web']),('dsa',['dsa','data structure']),('crt',['crt','aptitude']),('programming',['programming','python','java'])] %}
+    {% for w in words %}{% if ns.art == 'general' and w in key %}{% set ns.art = name %}{% endif %}{% endfor %}
+  {% endfor %}
+  <article class="card course" data-category="{{ c.category or 'General' }}">
+    <img src="{{ url_for('static', filename='images/courses/' ~ ns.art ~ '.svg') }}" alt="{{ c.title }}" loading="lazy">
+    <div class="body">
+      <span class="tag">{{ c.category or 'Course' }} · 50% OFF</span>
+      <h3>{{ c.title }}</h3>
+      {% set text = c.description or '' %}
+      <p>{{ text[:110] }}{% if text|length > 110 %}...{% endif %}</p>
+      <div class="price">
+        <div>Online <span><b>{{ c.price_online or '₹2,999' }}</b><del>{{ c.price_online_original or '₹5,999' }}</del></span></div>
+        <div>Offline <span><b>{{ c.price_offline or '₹9,999' }}</b><del>{{ c.price_offline_original or '₹19,999' }}</del></span></div>
+      </div>
+      <div class="chips">
+        {% set tools = c.tools.split(',') if c.tools is string else (c.tools or []) %}
+        {% for tool in tools %}<span>{{ tool|trim }}</span>{% endfor %}
+      </div>
+      <div class="meta"><span>{{ c.duration or '60 Days' }}</span><a href="/course/{{ c.id }}">View Details →</a></div>
     </div>
-</section>
+  </article>
+  {% endfor %}
+</div></section>
 
-<section class="contact-section">
-    <div class="container">
-        <div class="contact-grid">
-            <!-- Left Column: Contact Info + Map -->
-            <div class="info-card">
-                <h3 style="color: var(--primary-blue); margin-bottom: 1.5rem;">📍 Our Locations</h3>
-                <div class="info-item">
-                    <div class="info-icon">
-                        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                            <circle cx="12" cy="10" r="3"></circle>
-                        </svg>
-                    </div>
-                    <div class="info-text">
-                        <h4>Hyderabad HQ</h4>
-                        <p>INNOV8 Pranava Business Park, Land Mark Residency, Kondapur, Kothaguda, Hyderabad, Telangana 500084</p>
-                    </div>
-                </div>
-                <div class="info-item">
-                    <div class="info-icon">
-                        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                            <circle cx="12" cy="10" r="3"></circle>
-                        </svg>
-                    </div>
-                    <div class="info-text">
-                        <h4>Guntur Branch</h4>
-                        <p>6/9/27, Line 9/2, Arundalpet, Guntur 522003, Andhra Pradesh</p>
-                    </div>
-                </div>
-                <div class="info-item">
-                    <div class="info-icon">
-                        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                        </svg>
-                    </div>
-                    <div class="info-text">
-                        <h4>Phone</h4>
-                        <p>+91 73969 25602</p>
-                    </div>
-                </div>
-                <div class="info-item">
-                    <div class="info-icon">
-                        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                            <polyline points="22,6 12,13 2,6"></polyline>
-                        </svg>
-                    </div>
-                    <div class="info-text">
-                        <h4>Email</h4>
-                        <p>connect@shreevedha.co.in</p>
-                    </div>
-                </div>
-
-                <div class="working-hours">
-                    <h4 style="color: var(--primary-blue);">⏰ Working Hours</h4>
-                    <div class="hours-row"><span>Monday - Friday</span><span>9:00 AM – 7:00 PM</span></div>
-                    <div class="hours-row"><span>Saturday</span><span>10:00 AM – 5:00 PM</span></div>
-                    <div class="hours-row"><span>Sunday</span><span>Closed</span></div>
-                </div>
-
-                <!-- Google Maps Tab Switcher (Hyderabad HQ & Guntur Branch) -->
-                <div class="maps-section" style="margin-top: 1.5rem;">
-                    <div style="display: flex; gap: 0.5rem; margin-bottom: 0.85rem;">
-                        <button type="button" class="btn btn-gold btn-sm map-tab-btn" onclick="switchMapTab('hydMap')" id="btnHydMap" style="flex:1; border-radius: 0.5rem; font-size: 0.82rem; padding: 0.5rem; font-weight: 700; cursor: pointer;">
-                            📍 Hyderabad Map
-                        </button>
-                        <button type="button" class="btn btn-outline btn-sm map-tab-btn" onclick="switchMapTab('gunturMap')" id="btnGunturMap" style="flex:1; border-radius: 0.5rem; font-size: 0.82rem; padding: 0.5rem; font-weight: 700; cursor: pointer;">
-                            📍 Guntur Map
-                        </button>
-                    </div>
-
-                    <!-- Hyderabad HQ Map Container -->
-                    <div id="hydMapContainer" class="map-container" style="display: block; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 0.85rem;">
-                        <div style="font-size: 0.85rem; font-weight: 700; color: var(--primary-blue); margin-bottom: 0.4rem; display: flex; justify-content: space-between; align-items: center;">
-                            <span>📍 Hyderabad HQ Google Map:</span>
-                            <a href="https://maps.app.goo.gl/LUnhNiASuoMjBFQ76" target="_blank" style="font-size: 0.75rem; color: var(--primary-blue); font-weight: 600; text-decoration: underline;">Open in Maps ↗</a>
-                        </div>
-                        <iframe 
-                            src="https://www.google.com/maps/embed?pb=!3m2!1sen!2sin!4v1784914475656!5m2!1sen!2sin!6m8!1m7!1slKTbCwraynzfZCozfzV9jg!2m2!1d17.46156227138606!2d78.36713755267392!3f104.56340599702062!4f9.361399791334804!5f0.7820865974627469" 
-                            width="100%" 
-                            height="240" 
-                            style="border:0; border-radius:0.5rem;" 
-                            allowfullscreen="" 
-                            loading="lazy"
-                            referrerpolicy="strict-origin-when-cross-origin">
-                        </iframe>
-                    </div>
-
-                    <!-- Guntur Branch Map Container -->
-                    <div id="gunturMapContainer" class="map-container" style="display: none; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 0.85rem;">
-                        <div style="font-size: 0.85rem; font-weight: 700; color: var(--primary-blue); margin-bottom: 0.4rem; display: flex; justify-content: space-between; align-items: center;">
-                            <span>📍 Guntur Branch Google Map:</span>
-                            <a href="https://maps.google.com/?q=6/9/27,+Line+9/2,+Arundalpet,+Guntur+522003" target="_blank" style="font-size: 0.75rem; color: var(--primary-blue); font-weight: 600; text-decoration: underline;">Open in Maps ↗</a>
-                        </div>
-                        <iframe 
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3829.356491745228!2d80.4362143!3d16.3050186!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a4a755d4d3d82f7%3A0x6b6c0b9b3e1b1b1b!2sArundalpet%2C%20Guntur%2C%20Andhra%20Pradesh%20522003!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
-                            width="100%" 
-                            height="240" 
-                            style="border:0; border-radius:0.5rem;" 
-                            allowfullscreen="" 
-                            loading="lazy"
-                            referrerpolicy="strict-origin-when-cross-origin">
-                        </iframe>
-                    </div>
-                </div>
-
-                <script>
-                    function switchMapTab(target) {
-                        const hydMap = document.getElementById('hydMapContainer');
-                        const gunturMap = document.getElementById('gunturMapContainer');
-                        const btnHyd = document.getElementById('btnHydMap');
-                        const btnGuntur = document.getElementById('btnGunturMap');
-                        if (target === 'hydMap') {
-                            hydMap.style.display = 'block';
-                            gunturMap.style.display = 'none';
-                            btnHyd.className = 'btn btn-gold btn-sm map-tab-btn';
-                            btnGuntur.className = 'btn btn-outline btn-sm map-tab-btn';
-                        } else {
-                            hydMap.style.display = 'none';
-                            gunturMap.style.display = 'block';
-                            btnHyd.className = 'btn btn-outline btn-sm map-tab-btn';
-                            btnGuntur.className = 'btn btn-gold btn-sm map-tab-btn';
-                        }
-                    }
-                </script>
-            </div>
-
-            <!-- Right Column: Contact Form -->
-            <div class="form-card">
-                <h3 style="color: var(--primary-blue); margin-bottom: 1.5rem;">Send a Message</h3>
-                <form method="POST" action="{{ url_for('contact') }}">
-                    <div class="form-group">
-                        <label>Full Name *</label>
-                        <input type="text" name="name" required placeholder="John Doe">
-                    </div>
-                    <div class="form-group">
-                        <label>Email Address *</label>
-                        <input type="email" name="email" required placeholder="john@example.com">
-                    </div>
-                    <div class="form-group">
-                        <label>Phone Number *</label>
-                        <input type="tel" name="phone" required placeholder="+91 XXXXX XXXXX">
-                    </div>
-                    <div class="form-group">
-                        <label>Message</label>
-                        <textarea name="message" rows="5" placeholder="How can we help you?"></textarea>
-                    </div>
-                    <button type="submit" class="btn-send">Send Message <i data-lucide="send"></i></button>
-                </form>
-
-                {% set messages = get_flashed_messages({ with_categories: true }) %}
-                    {% if messages %}
-                        {% for category, message in messages %}
-                            <div class="alert alert-{{ category }}">{{ message }}</div>
-                        {% endfor %}
-                    {% endif %}
-                
-            </div>
-        </div>
+<!-- Combo package -->
+<section class="block tint"><div class="container">
+  <div class="head"><h2>Special Combo Package</h2></div>
+  <div class="combo">
+    <div>
+      <h3>AI Automation Master Program</h3>
+      <p>Industries need engineers who automate workflows using AI. This program prepares you to be one.</p>
+      <div class="chips">
+        {% for s in ['Python','Data Science','Machine Learning','Deep Learning','Artificial Intelligence','Agentic AI','Prompt Engineering'] %}<span>{{ s }}</span>{% endfor %}
+      </div>
+      <a class="btn btn-primary" style="background:#F5C518;color:#0F172A" href="/registration">Enroll Now</a>
     </div>
-</section>
+    <div>
+      {% for mode, now, was in [('Online','₹7,999','₹15,999'),('Offline (Campus)','₹14,999','₹29,999'),('Hybrid','₹11,999','₹23,999')] %}
+      <div class="row"><span>{{ mode }}</span><span><b>{{ now }}</b><del>{{ was }}</del></span></div>
+      {% endfor %}
+    </div>
+  </div>
+</div></section>
+
+<!-- Certificates -->
+<section class="block"><div class="container">
+  <div class="head"><h2>Sample Certificates</h2><p>Select a certificate to view it full size.</p></div>
+  <div class="certs">
+    {% for file, label in [('certificate-aws-devops.png','AWS & DevOps Training: Certificate of Completion'),('certificate-ai-workshop.png','AI Development Workshop with Santhiram Engineering College')] %}
+    <button type="button" class="card cert">
+      <img src="{{ url_for('static', filename='images/certificates/' ~ file) }}" alt="{{ label }}" loading="lazy">
+      <span>{{ label }}</span>
+    </button>
+    {% endfor %}
+  </div>
+  <dialog id="viewer"><img id="viewerImg" alt=""><form method="dialog"><button>Close</button></form></dialog>
+</div></section>
+
+<!-- Call to action -->
+<section class="block tint cta"><div class="container">
+  <div class="head"><h2>Need help picking a program?</h2><p>Book a free 1-on-1 session with our counsellors.</p></div>
+  <a class="btn btn-primary" href="/contact">Talk to Counsellor</a>
+  <a class="btn btn-primary" href="/registration">Register Now</a>
+</div></section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Course filter
+  document.querySelectorAll('.cp .filter').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.cp .filter').forEach(b => b.classList.toggle('active', b === btn));
+    const cat = btn.dataset.cat.toLowerCase();
+    document.querySelectorAll('.cp .course').forEach(card => {
+      const show = cat === 'all' || card.dataset.category.toLowerCase().includes(cat);
+      card.style.display = show ? '' : 'none';
+    });
+  }));
+
+  // Certificate viewer
+  const viewer = document.getElementById('viewer');
+  document.querySelectorAll('.cp .cert').forEach(btn => btn.addEventListener('click', () => {
+    const img = btn.querySelector('img');
+    Object.assign(document.getElementById('viewerImg'), { src: img.src, alt: img.alt });
+    viewer.showModal();
+  }));
+  // Reveal on scroll
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelector('.cp').classList.add('js');
+    const io = new IntersectionObserver(list => list.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+    }), { threshold: 0.1 });
+    document.querySelectorAll('.cp .course, .cp .combo, .cp .cert, .cp .head').forEach(el => io.observe(el));
+  }
+</script>
 {% endblock %}

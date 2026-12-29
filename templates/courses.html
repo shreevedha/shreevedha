@@ -1,376 +1,180 @@
 {% extends "base.html" %}
-
 {% block title %}All Courses | Shreevedha Solutions{% endblock %}
 
 {% block extra_css %}
 <style>
-    /* ── Hero ── */
-    .courses-hero {
-        background: linear-gradient(135deg, #0A0A0A 0%, #1A1A2E 100%);
-        color: white;
-        padding: 4rem 0;
-        text-align: center;
-        position: relative;
-        overflow: hidden;
-    }
-    .courses-hero::before {
-        content: '';
-        position: absolute;
-        top: -50%; left: -50%;
-        width: 200%; height: 200%;
-        background: radial-gradient(circle at 60% 40%, rgba(245,197,24,0.08) 0%, transparent 60%);
-        pointer-events: none;
-    }
-    .courses-hero h1 { font-size: 2.8rem; color: var(--primary-gold); font-weight: 800; margin-bottom: 0.75rem; }
-    .courses-hero p  { font-size: 1.1rem; opacity: 0.85; max-width: 600px; margin: 0 auto; }
-    .hero-stats { display: flex; justify-content: center; gap: 3rem; margin-top: 2rem; flex-wrap: wrap; }
-    .hero-stat strong { display: block; font-size: 1.8rem; color: var(--primary-gold); font-weight: 800; }
-    .hero-stat span   { font-size: 0.85rem; opacity: 0.7; }
-
-    /* ── Filter Bar ── */
-    .filter-bar {
-        background: #f8fafc;
-        border-bottom: 1px solid #e2e8f0;
-        padding: 1rem 0;
-        position: sticky;
-        top: 70px;
-        z-index: 100;
-    }
-    .filter-bar .container { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
-    .filter-btn {
-        padding: 0.38rem 0.9rem;
-        border-radius: 2rem;
-        border: 2px solid #e2e8f0;
-        background: white;
-        color: var(--dark);
-        font-weight: 500;
-        font-size: 0.8rem;
-        cursor: pointer;
-        transition: 0.2s;
-        font-family: 'Outfit', sans-serif;
-    }
-    .filter-btn:hover, .filter-btn.active {
-        background: var(--primary-blue);
-        color: white;
-        border-color: var(--primary-blue);
-    }
-
-    /* ── Main ── */
-    .courses-main { padding: 2.5rem 0 4rem; }
-
-    /* ── 3-per-row grid for higher readability ── */
-    .all-courses-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.75rem;
-        align-items: stretch;
-    }
-
-    /* ── Card ── */
-    .course-card {
-        background: white;
-        border-radius: 1.25rem;
-        overflow: hidden;
-        transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-        box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-        display: flex;
-        flex-direction: column;
-        border: 1px solid #e2e8f0;
-        position: relative;
-    }
-    .course-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 20px 40px rgba(10,38,71,0.15);
-        border-color: var(--primary-gold);
-    }
-    .course-img-wrap { position: relative; overflow: hidden; flex-shrink: 0; }
-    .course-img-wrap img {
-        width: 100%; height: 180px;
-        object-fit: cover;
-        transition: transform 0.4s ease;
-        display: block;
-    }
-    .course-card:hover .course-img-wrap img { transform: scale(1.06); }
-    .category-tag {
-        position: absolute; top: 0.85rem; left: 0.85rem;
-        background: rgba(10, 38, 71, 0.9); backdrop-filter: blur(4px);
-        color: var(--primary-gold); border: 1px solid var(--primary-gold);
-        padding: 0.25rem 0.75rem; border-radius: 2rem;
-        font-size: 0.72rem; font-weight: 700;
-    }
-    .discount-badge {
-        position: absolute; top: 0.85rem; right: 0.85rem;
-        background: #ef4444; color: white;
-        padding: 0.25rem 0.65rem; border-radius: 2rem;
-        font-size: 0.72rem; font-weight: 800;
-        box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
-    }
-
-    /* Pricing block on image */
-    .price-block {
-        position: absolute; bottom: 0; left: 0; right: 0;
-        background: linear-gradient(to top, rgba(10,38,71,0.95), transparent);
-        padding: 1.5rem 0.85rem 0.65rem;
-        display: flex;
-        gap: 0.4rem;
-        flex-wrap: wrap;
-    }
-    .price-pill {
-        font-size: 0.7rem;
-        font-weight: 700;
-        padding: 0.2rem 0.55rem;
-        border-radius: 0.35rem;
-        white-space: nowrap;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.25rem;
-    }
-    .price-pill del {
-        opacity: 0.65;
-        font-size: 0.65rem;
-        font-weight: 500;
-    }
-    .price-online  { background: #dbeafe; color: #1e3a8a; }
-    .price-offline { background: #fce7f3; color: #9d174d; }
-    .price-hybrid  { background: #d1fae5; color: #064e3b; }
-
-    .course-content {
-        padding: 1.35rem;
-        display: flex; flex-direction: column; flex: 1;
-    }
-    .course-content h3 {
-        font-size: 1.1rem; color: var(--primary-blue);
-        font-weight: 700; margin-bottom: 0.5rem; line-height: 1.35;
-    }
-    .course-content p {
-        color: #64748b; font-size: 0.86rem;
-        line-height: 1.55; margin-bottom: 0.9rem; flex: 1;
-    }
-    .course-tools { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1rem; }
-    .tool-chip {
-        background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0;
-        padding: 0.15rem 0.55rem; border-radius: 0.3rem;
-        font-size: 0.72rem; font-weight: 600;
-    }
-    .course-meta {
-        display: flex; justify-content: space-between; align-items: center;
-        padding-top: 0.85rem; border-top: 1px solid #f1f5f9; margin-top: auto;
-    }
-    .duration-badge {
-        background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0;
-        padding: 0.25rem 0.65rem; border-radius: 2rem;
-        font-size: 0.75rem; font-weight: 700;
-    }
-    .btn-outline-gold {
-        border: 2px solid var(--primary-gold); background: transparent;
-        padding: 0.35rem 1rem; border-radius: 2rem;
-        font-weight: 700; transition: 0.25s;
-        color: var(--primary-blue); text-decoration: none;
-        font-size: 0.82rem; white-space: nowrap;
-        font-family: 'Outfit', sans-serif;
-    }
-    .btn-outline-gold:hover { background: var(--primary-gold); color: #0A2647; }
-
-    /* ══ COMBO CARD ══ */
-    .combo-section { margin-top: 3.5rem; }
-    .combo-section-label { text-align: center; margin-bottom: 1.5rem; }
-    .combo-section-label h2 {
-        font-size: 1.6rem; color: var(--primary-blue); font-weight: 800;
-        display: inline-flex; align-items: center; gap: 0.6rem;
-    }
-    .combo-card {
-        background: linear-gradient(135deg, #0A2647 0%, #1B3A5C 60%, #0A2647 100%);
-        border-radius: 1.5rem; overflow: hidden;
-        border: 2px solid var(--primary-gold);
-        box-shadow: 0 12px 45px rgba(10,38,71,0.25);
-        display: grid; grid-template-columns: 1fr 1fr;
-        position: relative; transition: all 0.3s;
-    }
-    .combo-badge {
-        position: absolute; top: 1.2rem; right: 1.2rem;
-        background: #ef4444; color: white;
-        font-size: 0.75rem; font-weight: 800;
-        padding: 0.35rem 1rem; border-radius: 2rem;
-        letter-spacing: 0.05em; z-index: 2;
-    }
-    .combo-left { padding: 2.5rem; display: flex; flex-direction: column; justify-content: center; }
-    .combo-left h3 { font-size: 1.6rem; color: var(--primary-gold); font-weight: 800; margin-bottom: 0.6rem; }
-    .combo-tagline { color: rgba(255,255,255,0.88); font-size: 0.92rem; margin-bottom: 1.2rem; line-height: 1.6; }
-    .combo-topics { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
-    .combo-topic {
-        background: rgba(245,197,24,0.15); border: 1px solid rgba(245,197,24,0.35);
-        color: var(--primary-gold); padding: 0.28rem 0.75rem; border-radius: 2rem;
-        font-size: 0.78rem; font-weight: 600;
-    }
-    .btn-combo {
-        display: inline-flex; align-items: center; gap: 0.5rem;
-        background: var(--primary-gold); color: #0A2647;
-        padding: 0.8rem 2.2rem; border-radius: 2rem;
-        font-weight: 800; font-size: 1rem; text-decoration: none;
-        transition: 0.3s; width: fit-content; font-family: 'Outfit', sans-serif;
-    }
-    .combo-right { padding: 2.5rem; display: flex; flex-direction: column; justify-content: center; gap: 1rem; }
-    .combo-price-row {
-        background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
-        border-radius: 0.85rem; padding: 1.1rem 1.35rem;
-        display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    }
-    .combo-price-row.highlight { background: rgba(245,197,24,0.12); border-color: rgba(245,197,24,0.4); }
-
-    /* ── CTA Banner ── */
-    .cta-banner { background: linear-gradient(135deg, var(--primary-blue), #1B3A5C); border-radius: 1.5rem; padding: 3rem 2rem; text-align: center; margin-top: 3.5rem; color: #ffffff; }
-    .cta-banner h2 { color: var(--primary-gold); font-size: 1.9rem; margin-bottom: 0.75rem; font-weight: 800; }
-    .cta-banner p { color: #ffffff !important; font-size: 1.1rem; opacity: 0.95; font-weight: 500; margin-bottom: 1.5rem; }
-
-    @media (max-width: 1024px) { .all-courses-grid { grid-template-columns: repeat(2, 1fr); } .combo-card { grid-template-columns: 1fr; } }
-    @media (max-width: 640px)  { .all-courses-grid { grid-template-columns: 1fr; } }
+  /* Page */
+  .cp{--n:#0A2647;--g:#F5C518;--t:#56657C;--l:#E3E8F0;--m:#F5F7FB}
+  .cp h1,.cp h2,.cp h3{line-height:1.25;text-wrap:balance}
+  .cp .hero{padding:5rem 0;text-align:center;color:#fff;background:linear-gradient(135deg,#061a33,var(--n),#1F4E86)}
+  .cp .hero h1{font-size:clamp(2.1rem,5vw,3.2rem);animation:up .7s both}
+  .cp .hero p{color:#D5DFEE;margin-top:.8rem;animation:up .7s .15s both}
+  .cp .stats{display:flex;flex-wrap:wrap;justify-content:center;gap:3rem;margin-top:2rem}
+  .cp .stats b{display:block;font-size:2rem;color:var(--g)}
+  /* Filters */
+  .cp .filters{position:sticky;top:114px;z-index:100;background:#fff;border-bottom:1px solid var(--l);padding:.8rem 0}
+  .cp .filters .container{display:flex;gap:.5rem;overflow-x:auto}
+  .cp .filter{flex:none;padding:.4rem 1rem;border:1px solid var(--l);border-radius:2rem;background:#fff;cursor:pointer;font-weight:600;font-size:.85rem}
+  .cp .filter.active{background:var(--n);border-color:var(--n);color:#fff}
+  /* Sections and cards */
+  .cp section.block{padding:4rem 0}
+  .cp .tint{background:var(--m)}
+  .cp .head{text-align:center;margin-bottom:2.5rem}
+  .cp .head h2{font-size:2rem;color:var(--n)}
+  .cp .head p{color:var(--t)}
+  .cp .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem}
+  .cp .card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--l);border-radius:1.1rem;overflow:hidden;transition:.3s;animation:up .6s both}
+  .cp .card:hover{transform:translateY(-6px);box-shadow:0 22px 40px -22px rgb(10 38 71/.4)}
+  .cp .card>img{width:100%;height:180px;object-fit:cover}
+  .cp .body{display:flex;flex-direction:column;flex:1;gap:.8rem;padding:1.3rem}
+  .cp .body h3{color:var(--n);font-size:1.15rem}
+  .cp .body p{color:var(--t);font-size:.9rem;flex:1}
+  .cp .tag{align-self:flex-start;font-size:.75rem;font-weight:700;background:#FFF5CC;padding:.2rem .7rem;border-radius:2rem}
+  .cp .price{background:var(--m);border-radius:.6rem;padding:.6rem .8rem;font-size:.85rem}
+  .cp .price div{display:flex;justify-content:space-between}
+  .cp del{opacity:.6;font-size:.8em;margin-left:.3rem}
+  .cp .chips{display:flex;flex-wrap:wrap;gap:.4rem}
+  .cp .chips span{border:1px solid var(--l);border-radius:.35rem;padding:.1rem .55rem;font-size:.75rem}
+  .cp .meta{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--l);padding-top:.8rem;font-size:.85rem;font-weight:700}
+  .cp .meta a{color:var(--n)}
+  /* Combo */
+  .cp .combo{display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem;padding:2.5rem;border-radius:1.25rem;background:var(--n);color:#fff;border-top:6px solid var(--g)}
+  .cp .combo h3{font-size:1.7rem;color:var(--g);margin-bottom:.6rem}
+  .cp .combo .chips{margin:1.2rem 0 1.5rem}
+  .cp .row{display:flex;justify-content:space-between;padding:1.1rem 0;border-bottom:1px solid rgb(255 255 255/.15)}
+  /* Certificates */
+  .cp .certs{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  .cp .cert{padding:0;text-align:left;cursor:zoom-in;font:inherit;color:inherit}
+  .cp .cert img{width:100%;aspect-ratio:3/2;object-fit:contain;background:#fff}
+  .cp .cert span{display:block;padding:1rem 1.3rem;font-weight:700;color:var(--n)}
+  .cp dialog{margin:auto;border:0;padding:0;border-radius:.75rem;max-width:min(1100px,94vw)}
+  .cp dialog::backdrop{background:rgb(5 15 30/.85)}
+  .cp dialog img{display:block;max-width:100%;max-height:82vh}
+  .cp dialog button{display:block;width:100%;padding:.7rem;border:0;background:var(--n);color:#fff;cursor:pointer}
+  .cp .cta{text-align:center}
+  @keyframes up{from{opacity:0;transform:translateY(20px)}}
+  @media(max-width:900px){.cp .grid{grid-template-columns:1fr 1fr}.cp .combo,.cp .certs{grid-template-columns:1fr}.cp .filters{top:76px}}
+  @media(max-width:600px){.cp .grid{grid-template-columns:1fr}.cp .combo{padding:1.5rem}}
+  @media(prefers-reduced-motion:reduce){.cp *{animation:none!important;transition:none!important}}
+  /* Card alignment */
+  .cp .card>img{height:auto;aspect-ratio:15/8}
+  .cp .body h3,.cp .body p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .cp .body h3{min-height:2.5em}
+  .cp .body p{-webkit-line-clamp:3;min-height:4.8em;flex:none}
+  .cp .chips{align-content:flex-start}
+  .cp .meta{margin-top:auto}
 </style>
 {% endblock %}
 
 {% block content %}
+<div class="cp">
 
 <!-- Hero -->
-<section class="courses-hero">
-    <div class="container">
-        <h1>Our Industry Courses</h1>
-        <p>Choose your preferred learning path – Online, Offline, or Hybrid. Gain practical skills with 50% discount offers!</p>
-        <div class="hero-stats">
-            <div class="hero-stat"><strong>10+</strong><span>Programs</span></div>
-            <div class="hero-stat"><strong>60</strong><span>Days Duration</span></div>
-            <div class="hero-stat"><strong>3</strong><span>Learning Modes</span></div>
-            <div class="hero-stat"><strong>100%</strong><span>Placement Support</span></div>
-        </div>
-    </div>
-</section>
+<section class="hero"><div class="container">
+  <h1>Our Industry Courses</h1>
+  <p>Learn Online, Offline or Hybrid, with 50% discount offers.</p>
+  <div class="stats">
+    <div><b>10+</b>Programs</div><div><b>60</b>Days Duration</div><div><b>3</b>Learning Modes</div><div><b>100%</b>Placement Support</div>
+  </div>
+</div></section>
 
-<!-- Filter Bar -->
-<div class="filter-bar">
-    <div class="container">
-        <button class="filter-btn active" onclick="filterCat('all',this)">All Courses</button>
-        <button class="filter-btn" onclick="filterCat('Programming',this)">Programming</button>
-        <button class="filter-btn" onclick="filterCat('DSA',this)">DSA</button>
-        <button class="filter-btn" onclick="filterCat('Full Stack',this)">Full Stack</button>
-        <button class="filter-btn" onclick="filterCat('Data Science',this)">Data Science</button>
-        <button class="filter-btn" onclick="filterCat('AI & ML',this)">AI & ML</button>
-        <button class="filter-btn" onclick="filterCat('Generative AI',this)">Generative AI</button>
-        <button class="filter-btn" onclick="filterCat('Cloud & DevOps',this)">Cloud & DevOps</button>
-        <button class="filter-btn" onclick="filterCat('Cyber Security',this)">Cyber Security</button>
-        <button class="filter-btn" onclick="filterCat('CRT',this)">CRT</button>
+<!-- Filters -->
+<div class="filters"><div class="container">
+  {% for cat in ['All','Programming','DSA','Full Stack','Data Science','AI & ML','Generative AI','Cloud & DevOps','Cyber Security','CRT'] %}
+  <button type="button" class="filter {% if loop.first %}active{% endif %}" data-cat="{{ cat }}">{{ cat }}</button>
+  {% endfor %}
+</div></div>
+
+<!-- Courses -->
+<section class="block"><div class="container grid">
+  {% for c in courses %}
+  {% set key = (c.category or '') ~ ' ' ~ c.title %}{% set key = key|lower %}
+  {% set ns = namespace(art='general') %}
+  {% for name, words in [('genai',['generative','prompt','agentic']),('security',['cyber','security']),('cloud',['cloud','devops','aws']),('datascience',['data science','analytics']),('aiml',['ai & ml','machine','artificial']),('fullstack',['full stack','web']),('dsa',['dsa','data structure']),('crt',['crt','aptitude']),('programming',['programming','python','java'])] %}
+    {% for w in words %}{% if ns.art == 'general' and w in key %}{% set ns.art = name %}{% endif %}{% endfor %}
+  {% endfor %}
+  <article class="card course" data-category="{{ c.category or 'General' }}">
+    <img src="{{ url_for('static', filename='images/courses/' ~ ns.art ~ '.svg') }}" alt="{{ c.title }}" loading="lazy">
+    <div class="body">
+      <span class="tag">{{ c.category or 'Course' }} · 50% OFF</span>
+      <h3>{{ c.title }}</h3>
+      {% set text = c.description or '' %}
+      <p>{{ text[:110] }}{% if text|length > 110 %}...{% endif %}</p>
+      <div class="price">
+        <div>Online <span><b>{{ c.price_online or '₹2,999' }}</b><del>{{ c.price_online_original or '₹5,999' }}</del></span></div>
+        <div>Offline <span><b>{{ c.price_offline or '₹9,999' }}</b><del>{{ c.price_offline_original or '₹19,999' }}</del></span></div>
+      </div>
+      <div class="chips">
+        {% set tools = c.tools.split(',') if c.tools is string else (c.tools or []) %}
+        {% for tool in tools %}<span>{{ tool|trim }}</span>{% endfor %}
+      </div>
+      <div class="meta"><span>{{ c.duration or '60 Days' }}</span><a href="/course/{{ c.id }}">View Details →</a></div>
     </div>
+  </article>
+  {% endfor %}
+</div></section>
+
+<!-- Combo package -->
+<section class="block tint"><div class="container">
+  <div class="head"><h2>Special Combo Package</h2></div>
+  <div class="combo">
+    <div>
+      <h3>AI Automation Master Program</h3>
+      <p>Industries need engineers who automate workflows using AI. This program prepares you to be one.</p>
+      <div class="chips">
+        {% for s in ['Python','Data Science','Machine Learning','Deep Learning','Artificial Intelligence','Agentic AI','Prompt Engineering'] %}<span>{{ s }}</span>{% endfor %}
+      </div>
+      <a class="btn btn-primary" style="background:#F5C518;color:#0F172A" href="/registration">Enroll Now</a>
+    </div>
+    <div>
+      {% for mode, now, was in [('Online','₹7,999','₹15,999'),('Offline (Campus)','₹14,999','₹29,999'),('Hybrid','₹11,999','₹23,999')] %}
+      <div class="row"><span>{{ mode }}</span><span><b>{{ now }}</b><del>{{ was }}</del></span></div>
+      {% endfor %}
+    </div>
+  </div>
+</div></section>
+
+<!-- Certificates -->
+<section class="block"><div class="container">
+  <div class="head"><h2>Sample Certificates</h2><p>Select a certificate to view it full size.</p></div>
+  <div class="certs">
+    {% for file, label in [('certificate-aws-devops.png','AWS & DevOps Training: Certificate of Completion'),('certificate-ai-workshop.png','AI Development Workshop with Santhiram Engineering College')] %}
+    <button type="button" class="card cert">
+      <img src="{{ url_for('static', filename='images/certificates/' ~ file) }}" alt="{{ label }}" loading="lazy">
+      <span>{{ label }}</span>
+    </button>
+    {% endfor %}
+  </div>
+  <dialog id="viewer"><img id="viewerImg" alt=""><form method="dialog"><button>Close</button></form></dialog>
+</div></section>
+
+<!-- Call to action -->
+<section class="block tint cta"><div class="container">
+  <div class="head"><h2>Need help picking a program?</h2><p>Book a free 1-on-1 session with our counsellors.</p></div>
+  <a class="btn btn-primary" href="/contact">Talk to Counsellor</a>
+  <a class="btn btn-primary" href="/registration">Register Now</a>
+</div></section>
 </div>
-
-<!-- All Courses -->
-<div class="courses-main">
-<div class="container">
-
-    <div class="all-courses-grid" id="coursesGrid">
-        {% for c in courses %}
-        <div class="course-card" data-category="{{ c.category or 'General' }}">
-            <div class="course-img-wrap">
-                <img src="{{ c.image or 'https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=600&auto=format&fit=crop' }}" alt="{{ c.title }}">
-                <span class="category-tag">{{ c.category or 'Course' }}</span>
-                <span class="discount-badge">50% OFF</span>
-            </div>
-            <div class="course-content">
-                <h3>{{ c.title }}</h3>
-                <p>{{ (c.description or '').slice(0, 110) }}{% if c.description|length > 110 %}...{% endif %}</p>
-                
-                <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 0.6rem; padding: 0.6rem 0.75rem; margin-bottom: 0.85rem; display: flex; flex-direction: column; gap: 0.35rem;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem;">
-                        <span style="color: #475569; font-weight: 600;">Online:</span>
-                        <span><strong style="color: #0A2647; font-weight: 800;">{{ c.price_online or '₹2,999' }}</strong> <del style="color: #94A3B8; font-size: 0.72rem;">{{ c.price_online_original or '₹5,999' }}</del></span>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem;">
-                        <span style="color: #475569; font-weight: 600;">Offline (Campus):</span>
-                        <span><strong style="color: #0A2647; font-weight: 800;">{{ c.price_offline or '₹9,999' }}</strong> <del style="color: #94A3B8; font-size: 0.72rem;">{{ c.price_offline_original or '₹19,999' }}</del></span>
-                    </div>
-                </div>
-
-                <div class="course-tools">
-                    {% if c.tools is string %}
-                        {% for tool in c.tools.split(',') %}
-                        <span class="tool-chip">{{ tool.trim() }}</span>
-                        {% endfor %}
-                    {% else %}
-                        {% for tool in c.tools %}
-                        <span class="tool-chip">{{ tool }}</span>
-                        {% endfor %}
-                    {% endif %}
-                </div>
-                <div class="course-meta">
-                    <span class="duration-badge"><i data-lucide="clock" style="width:13px;height:13px;display:inline-block;vertical-align:middle;margin-right:4px;"></i> {{ c.duration or '60 Days' }}</span>
-                    <a href="/course/{{ c.id }}" class="btn-outline-gold">View Details →</a>
-                </div>
-            </div>
-        </div>
-        {% endfor %}
-    </div>
-
-    <!-- ══ SPECIAL COMBO COURSE ══ -->
-    <div class="combo-section" id="comboSection">
-        <div class="combo-section-label">
-            <h2>Special Combo Package</h2>
-        </div>
-        <div class="combo-card">
-            <span class="combo-badge">BEST VALUE</span>
-            <div class="combo-left">
-                <h3>AI Automation Master Program</h3>
-                <p class="combo-tagline">
-                    The future belongs to professionals who can <strong style="color:var(--primary-gold);">Automate</strong>.
-                    Industries today need engineers who automate workflows using AI — this program transforms you into one.
-                </p>
-                <div class="combo-topics">
-                    <span class="combo-topic">Python</span>
-                    <span class="combo-topic">Data Science</span>
-                    <span class="combo-topic">Machine Learning</span>
-                    <span class="combo-topic">Deep Learning</span>
-                    <span class="combo-topic">Artificial Intelligence</span>
-                    <span class="combo-topic">Agentic AI</span>
-                    <span class="combo-topic">Prompt Engineering</span>
-                </div>
-                <a href="/registration" class="btn-combo">Enroll Now</a>
-            </div>
-            <div class="combo-right">
-                <div class="combo-price-row">
-                    <div style="color: white; font-weight: 600;">Online</div>
-                    <div><strong style="color:white; font-size:1.2rem; font-weight:800;">₹7,999</strong> <del style="color:#cbd5e1; font-size:0.8rem;">₹15,999</del></div>
-                </div>
-                <div class="combo-price-row highlight">
-                    <div style="color: var(--primary-gold); font-weight: 700;">Offline (Campus)</div>
-                    <div><strong style="color:var(--primary-gold); font-size:1.3rem; font-weight:800;">₹14,999</strong> <del style="color:#cbd5e1; font-size:0.85rem;">₹29,999</del></div>
-                </div>
-                <div class="combo-price-row">
-                    <div style="color: white; font-weight: 600;">Hybrid</div>
-                    <div><strong style="color:white; font-size:1.2rem; font-weight:800;">₹11,999</strong> <del style="color:#cbd5e1; font-size:0.8rem;">₹23,999</del></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- CTA Banner -->
-    <div class="cta-banner">
-        <h2>Need Guidance Picking a Program?</h2>
-        <p style="color: #ffffff !important; font-size: 1.1rem; opacity: 0.95; font-weight: 500;">Connect with our expert counsellors for a free 1-on-1 strategy session.</p>
-        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:1.5rem;">
-            <a href="/contact" style="background:var(--primary-gold); color:#0A2647; padding:0.8rem 2rem; border-radius:2rem; font-weight:800; text-decoration:none;">Talk to Counsellor</a>
-            <a href="/registration" style="background:transparent; color:white; border:2px solid white; padding:0.8rem 2rem; border-radius:2rem; font-weight:700; text-decoration:none;">Register Now</a>
-        </div>
-    </div>
-
-</div>
-</div>
-
 {% endblock %}
 
 {% block extra_js %}
 <script>
-    function filterCat(cat, btn) {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        document.querySelectorAll('.course-card').forEach(card => {
-            card.style.display = (cat === 'all' || card.dataset.category.toLowerCase().includes(cat.toLowerCase())) ? 'flex' : 'none';
-        });
-        document.getElementById('comboSection').style.display = 'block';
-    }
+  // Course filter
+  document.querySelectorAll('.cp .filter').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.cp .filter').forEach(b => b.classList.toggle('active', b === btn));
+    const cat = btn.dataset.cat.toLowerCase();
+    document.querySelectorAll('.cp .course').forEach(card => {
+      const show = cat === 'all' || card.dataset.category.toLowerCase().includes(cat);
+      card.style.display = show ? '' : 'none';
+    });
+  }));
+
+  // Certificate viewer
+  const viewer = document.getElementById('viewer');
+  document.querySelectorAll('.cp .cert').forEach(btn => btn.addEventListener('click', () => {
+    const img = btn.querySelector('img');
+    Object.assign(document.getElementById('viewerImg'), { src: img.src, alt: img.alt });
+    viewer.showModal();
+  }));
 </script>
 {% endblock %}

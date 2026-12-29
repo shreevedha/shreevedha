@@ -4,232 +4,654 @@
 
 {% block extra_css %}
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap');
-.ab{--navy:#0b1f3a;--gold:#c8942e;--ink:var(--primary-blue,#10294d);--muted:var(--text-light,#526075);--line:var(--border,#dde3ec);--surface:var(--card-bg,#fff);--soft:var(--bg-secondary,#f6f7f9);font-family:Inter,system-ui,sans-serif;font-size:1rem;line-height:1.7}
-.ab *{box-sizing:border-box}
-.ab-wrap{max-width:1120px;margin:0 auto;padding:0 1.5rem}
-.ab section{padding:5.5rem 0}
-.ab h1,.ab h2,.ab h3{font-family:'Source Serif 4',Georgia,serif;color:var(--ink);line-height:1.2;margin:0 0 .75rem}
-.ab h2{font-size:clamp(1.7rem,3vw,2.3rem)}
-.ab h3{font-size:1.2rem}
-.ab p{color:var(--muted);margin:0 0 1rem}
-.ab-intro{max-width:640px;margin:0 0 3rem}
-.ab-intro p{font-size:1.05rem}
-.ab-soft{background:var(--soft)}
-.ab-dark{background:var(--navy);color:#fff}
-.ab-dark h1,.ab-dark h2,.ab-dark h3{color:#fff}
-.ab-dark p{color:#bfcbdd}
+    .about-hero {
+        background: linear-gradient(135deg, #0A0A0A 0%, #0A2647 100%);
+        color: white;
+        padding: 3rem 0;
+        text-align: center;
+    }
+    .about-hero h1 {
+        font-size: 2.5rem;
+        color: var(--primary-gold, #f5a623);
+    }
+    .split-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+        margin: 3rem 0;
+    }
+    .split-text h2 {
+        font-size: 2rem;
+        color: var(--primary-blue, #1a3a6b);
+        margin-bottom: 1rem;
+    }
+    .split-text p {
+        color: var(--text-light, #666);
+        line-height: 1.6;
+    }
+    .split-image img {
+        width: 100%;
+        border-radius: 1rem;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .mission-vision {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin: 3rem 0;
+    }
+    .mission-card, .vision-card {
+        background: var(--card-bg, white);
+        border-radius: 1rem;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        border: 1px solid var(--border, #e0e0e0);
+    }
+    .mission-card h3, .vision-card h3 {
+        color: var(--primary-gold, #f5a623);
+        margin-bottom: 1rem;
+    }
+    .trainers-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 2rem;
+        margin: 3rem 0;
+    }
+    .trainer-card {
+        background: var(--card-bg, white);
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+        text-align: center;
+        border: 1px solid var(--border, #e0e0e0);
+    }
+    .trainer-card:hover {
+        transform: translateY(-5px);
+    }
+    .trainer-image {
+        width: 100%;
+        height: 320px;
+        object-fit: cover;
+        object-position: center 20%;
+    }
+    .trainer-info {
+        padding: 1.5rem;
+    }
+    .trainer-name {
+        font-size: 1.3rem;
+        font-weight: bold;
+        color: var(--primary-blue, #1a3a6b);
+        margin-bottom: 0.3rem;
+    }
+    .trainer-role {
+        color: var(--primary-gold, #f5a623);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+    .trainer-bio {
+        color: var(--text-light, #666);
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+    .approach-section {
+        background: var(--bg-secondary, #f5f7fa);
+        padding: 3rem;
+        border-radius: 1rem;
+        margin: 3rem 0;
+        text-align: center;
+    }
+    .certification-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 2rem;
+        margin: 2rem 0;
+    }
+    .cert-card {
+        background: var(--card-bg, white);
+        border-radius: 1rem;
+        padding: 1.5rem;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        border: 1px solid var(--border, #e0e0e0);
+        transition: transform 0.3s;
+    }
+    .cert-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary-gold, #f5a623);
+    }
+    .cert-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+    .cert-title {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: var(--primary-blue, #1a3a6b);
+        margin-bottom: 0.5rem;
+    }
+    .cert-desc {
+        font-size: 0.9rem;
+        color: var(--text-light, #666);
+    }
+    .collab-section {
+        background: linear-gradient(135deg, #0A2647 0%, #1a3a6b 100%);
+        color: white;
+        padding: 3rem;
+        border-radius: 1rem;
+        margin: 3rem 0;
+        text-align: center;
+    }
+    .collab-logos {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+        flex-wrap: wrap;
+        margin-top: 2rem;
+    }
+    .collab-logos img {
+        height: 60px;
+        background: white;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        object-fit: contain;
+    }
+    .collab-logos span {
+        background: rgba(255,255,255,0.2);
+        padding: 0.5rem 1.5rem;
+        border-radius: 2rem;
+        font-weight: bold;
+    }
+    /* Office Carousel Styles */
+    .office-carousel-section {
+        margin: 4rem 0;
+    }
+    .office-carousel-container {
+        position: relative;
+        max-width: 900px;
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: 1.5rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        border: 2px solid var(--primary-gold, #f5a623);
+        aspect-ratio: 16 / 9;
+    }
+    .office-carousel {
+        display: flex;
+        transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        height: 100%;
+        width: 100%;
+    }
+    .office-slide {
+        min-width: 100%;
+        height: 100%;
+        position: relative;
+    }
+    .office-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .office-nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(10, 38, 71, 0.85);
+        color: white;
+        border: 2px solid var(--primary-gold, #f5a623);
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        transition: all 0.3s ease;
+        z-index: 10;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .office-nav-btn:hover {
+        background: var(--primary-gold, #f5a623);
+        color: #0a2647;
+        transform: translateY(-50%) scale(1.1);
+    }
+    .office-nav-btn.prev-btn {
+        left: 1.5rem;
+    }
+    .office-nav-btn.next-btn {
+        right: 1.5rem;
+    }
+    /* Dots Indicator */
+    .carousel-dots {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 1.5rem;
+    }
+    .carousel-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #ccc;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .carousel-dot.active {
+        background: var(--primary-gold, #f5a623);
+        transform: scale(1.25);
+    }
 
-.ab .ab-hero{padding:6.5rem 0 0;background:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/100% 48px,var(--navy);border-bottom:3px solid var(--gold)}
-.ab-hero h1{font-size:clamp(2.3rem,5vw,3.6rem);max-width:760px}
-.ab-hero p{font-size:1.15rem;max-width:560px}
-.ab-stats{display:grid;grid-template-columns:repeat(5,1fr);margin-top:4rem;border-top:1px solid rgba(255,255,255,.18)}
-.ab-stats div{padding:1.75rem 1.25rem;color:#bfcbdd;font-size:.875rem}
-.ab-stats div+div{border-left:1px solid rgba(255,255,255,.18)}
-.ab-stats strong{display:block;font:700 2rem 'Source Serif 4',Georgia,serif;color:#fff;font-variant-numeric:tabular-nums}
+    /* Executive Leadership Section */
+    .leadership-section {
+        margin: 4rem 0;
+        text-align: center;
+    }
+    .leadership-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.4rem 1.2rem;
+        border-radius: 2rem;
+        background: rgba(245, 166, 35, 0.12);
+        border: 1px solid rgba(245, 166, 35, 0.4);
+        color: var(--primary-gold, #f5a623);
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 0.8rem;
+    }
+    .leadership-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        margin-top: 2.5rem;
+    }
+    .leadership-card {
+        background: var(--card-bg, white);
+        border-radius: 1.25rem;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(10, 38, 71, 0.08);
+        border: 1.5px solid rgba(245, 166, 35, 0.3);
+        transition: all 0.35s ease;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+    }
+    .leadership-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 45px rgba(10, 38, 71, 0.16);
+        border-color: var(--primary-gold, #f5a623);
+    }
+    .leadership-img-box {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        background: #061329;
+    }
+    .leadership-img-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        transition: transform 0.5s ease;
+    }
+    .leadership-card:hover .leadership-img-box img {
+        transform: scale(1.06);
+    }
+    .leadership-role-badge {
+        position: absolute;
+        bottom: 0.75rem;
+        left: 50%;
+        transform: translateX(-50%);
+        background: linear-gradient(135deg, #0A2647 0%, #153E70 100%);
+        color: var(--primary-gold, #f5a623);
+        border: 1px solid rgba(245, 166, 35, 0.6);
+        padding: 0.35rem 1rem;
+        border-radius: 2rem;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        white-space: nowrap;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .leadership-content {
+        padding: 1.5rem 1.25rem 1.75rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .leadership-name {
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--primary-blue, #1a3a6b);
+        margin-bottom: 0.3rem;
+    }
+    .leadership-subrole {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--primary-gold, #f5a623);
+        margin-bottom: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .leadership-desc {
+        font-size: 0.88rem;
+        color: #64748B;
+        line-height: 1.55;
+        margin-bottom: 1rem;
+    }
+    .leadership-company {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #0A2647;
+        background: #F1F5F9;
+        padding: 0.4rem 0.8rem;
+        border-radius: 0.5rem;
+        display: inline-block;
+    }
+    @media (max-width: 992px) {
+        .leadership-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    @media (max-width: 640px) {
+        .leadership-grid {
+            grid-template-columns: 1fr;
+        }
+    }
 
-.ab-split{display:grid;grid-template-columns:1.1fr .9fr;gap:4.5rem;align-items:center}
-.ab-split img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
-
-.ab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2rem}
-.ab-card{background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
-.ab-card:hover{border-color:var(--gold);box-shadow:0 12px 28px rgba(11,31,58,.1)}
-.ab-pad{padding:1.5rem 1.5rem 1rem}
-.ab-pad p{font-size:.93rem}
-.ab-photo{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;background:var(--soft)}
-.ab .ab-role{color:var(--ink);font-weight:600;padding-bottom:.75rem;border-bottom:1px solid var(--line)}
-
-.ab-mv{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
-.ab-mv>div{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:4px;padding:2.25rem}
-
-.ab-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));column-gap:3.5rem}
-.ab-item{display:flex;gap:1.25rem;padding:1.75rem 0;border-top:1px solid var(--line)}
-.ab-item i{font-size:1.25rem;color:var(--gold);width:1.75rem;margin-top:.3rem}
-.ab-item p{margin:0;font-size:.93rem}
-
-.ab-chips{display:flex;flex-wrap:wrap;gap:.75rem;margin:2rem 0 0;padding:0;list-style:none}
-.ab-chips li{border:1px solid rgba(255,255,255,.22);border-left:3px solid var(--gold);border-radius:2px;padding:.75rem 1.25rem;font-weight:500;font-size:.93rem}
-
-.ab-carousel{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:16/9;background:var(--soft)}
-.office-carousel{display:flex;height:100%;transition:transform .5s ease}
-.office-slide{min-width:100%;height:100%}
-.office-slide img{width:100%;height:100%;object-fit:cover}
-.ab-nav{position:absolute;bottom:1.25rem;width:44px;height:44px;border:0;border-radius:2px;background:#fff;color:var(--navy);cursor:pointer}
-.ab-nav:hover{background:var(--gold);color:#fff}
-.ab-prev{right:4.5rem}.ab-next{right:1.25rem}
-.ab-dots{display:flex;justify-content:center;gap:.5rem;margin-top:1.25rem}
-.carousel-dot{width:28px;height:4px;border:0;padding:0;background:#c5ccd8;cursor:pointer}
-.carousel-dot.active{background:var(--gold)}
-.ab button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-
-@media(max-width:860px){
-  .ab section{padding:3.5rem 0}
-  .ab .ab-hero{padding:4rem 0 0}
-  .ab-split,.ab-mv{grid-template-columns:1fr;gap:2rem}
-  .ab-stats{grid-template-columns:repeat(2,1fr)}
-  .ab-stats div+div{border-left:0}
-  .ab-list{grid-template-columns:1fr}
-}
-@media(prefers-reduced-motion:reduce){.office-carousel,.ab-card{transition:none}}
+    @media (max-width: 768px) {
+        .split-section {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+        .trainer-image { height: 280px; }
+    }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="ab">
-
-<section class="ab-dark ab-hero">
-  <div class="ab-wrap">
-    <h1>About Shreevedha Solutions</h1>
-    <p>Empowering the next generation of tech professionals with industry-ready skills.</p>
-    <div class="ab-stats">
-      <div><strong>10,000+</strong>Students trained</div>
-      <div><strong>95%</strong>Placement rate</div>
-      <div><strong>500+</strong>Live projects</div>
-      <div><strong>200+</strong>Hiring partners</div>
-      <div><strong>6+</strong>Certification types</div>
+<section class="about-hero">
+    <div class="container">
+        <h1>About Shreevedha Solutions</h1>
+        <p>Empowering the next generation of tech professionals with industry‑ready skills</p>
     </div>
-  </div>
 </section>
 
-<section>
-  <div class="ab-wrap ab-split">
-    <div>
-      <h2>Who we are</h2>
-      <p>Shreevedha Solutions India Pvt Ltd is a premier IT training institute dedicated to bridging the skill gap between academia and industry. Since our inception, we have trained thousands of students and professionals in cutting-edge technologies like AI, Full Stack, Data Science, Cloud Computing, and Cybersecurity.</p>
-      <p>Our mission is to make quality tech education accessible and affordable, with a strong focus on practical, project-based learning. We don’t just teach – we transform careers.</p>
+<div class="container">
+    <!-- Split Section: Who We Are -->
+    <div class="split-section">
+        <div class="split-text">
+            <h2>Who We Are</h2>
+            <p>Shreevedha Solutions India Pvt Ltd is a premier IT training institute dedicated to bridging the skill gap between academia and industry. Since our inception, we have trained thousands of students and professionals in cutting‑edge technologies like AI, Full Stack, Data Science, Cloud Computing, and Cybersecurity.</p>
+            <p>Our mission is to make quality tech education accessible and affordable, with a strong focus on practical, project‑based learning. We don't just teach – we transform careers.</p>
+        </div>
+        <div class="split-image">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=450&fit=crop" alt="Shreevedha Team">
+        </div>
     </div>
-    <img src="/static/images/about.jpg" alt="Students learning at Shreevedha">
-  </div>
-</section>
 
-<section class="ab-soft">
-  <div class="ab-wrap">
-    <div class="ab-intro">
-      <h2>Executive leadership</h2>
-      <p>Guiding Shreevedha Solutions towards global excellence in tech education, institutional partnerships and career transformation.</p>
-    </div>
-    <div class="ab-grid">
-      <article class="ab-card">
-        <img class="ab-photo" src="/static/images/ceo.jpg" alt="Chief Executive Officer">
-        <div class="ab-pad"><h3>CEO</h3><p class="ab-role">Chief Executive Officer</p>
-        <p>Driving strategic vision, corporate expansion and global technology partnerships to empower learners with industry-ready capabilities.</p></div>
-      </article>
-      <article class="ab-card">
-        <img class="ab-photo" src="/static/images/md.jpg" alt="Managing Director">
-        <div class="ab-pad"><h3>Managing Director</h3><p class="ab-role">Managing Director</p>
-        <p>Leading operational excellence, university MOUs and 100% placement execution to ensure student career success across all programs.</p></div>
-      </article>
-      <article class="ab-card">
-        <img class="ab-photo" src="/static/images/director.jpg" alt="Director">
-        <div class="ab-pad"><h3>Director</h3><p class="ab-role">Director</p>
-        <p>Overseeing curriculum innovation, technology tracks and practical mentoring to bridge the gap between academia and industry expectations.</p></div>
-      </article>
-    </div>
-  </div>
-</section>
+    <!-- Executive Leadership Section -->
+    <section class="leadership-section">
+        <div class="leadership-tag">
+            <i data-lucide="award" style="width:16px;height:16px;"></i>
+            Visionary Leadership
+        </div>
+        <h2 style="font-size: 2.2rem; color: var(--primary-blue, #1a3a6b); margin-bottom: 0.5rem;">Executive Leadership Team</h2>
+        <p style="color: var(--text-light, #666); max-width: 680px; margin: 0 auto;">Guiding Shreevedha Solutions towards global excellence in tech education, institutional partnerships, and career transformation.</p>
+        
+        <div class="leadership-grid">
+            <!-- CEO Card -->
+            <div class="leadership-card">
+                <div class="leadership-img-box">
+                    <img src="{{ url_for('static', filename='images/leadership/ceo.png') }}" alt="Chief Executive Officer (CEO)">
+                    <div class="leadership-role-badge">Chief Executive Officer</div>
+                </div>
+                <div class="leadership-content">
+                    <div>
+                        <div class="leadership-name">CEO</div>
+                        <div class="leadership-subrole">Chief Executive Officer</div>
+                        <div class="leadership-desc">Driving strategic vision, corporate expansion, and global technology partnerships to empower learners with industry-ready capabilities.</div>
+                    </div>
+                    <div>
+                        <span class="leadership-company">Shreevedha Solutions India Pvt Ltd</span>
+                    </div>
+                </div>
+            </div>
 
-<section>
-  <div class="ab-wrap">
-    <div class="ab-intro"><h2>Office and infrastructure</h2><p>Take a virtual tour of our classrooms and learning workspace.</p></div>
-    <div class="ab-carousel office-carousel-container">
-      <div class="office-carousel">
-        {% for photo in office_photos %}
-        <div class="office-slide"><img src="{{ photo }}" alt="Office photo"></div>
+            <!-- Managing Director Card -->
+            <div class="leadership-card">
+                <div class="leadership-img-box">
+                    <img src="{{ url_for('static', filename='images/leadership/managing_director.png') }}" alt="Managing Director">
+                    <div class="leadership-role-badge">Managing Director</div>
+                </div>
+                <div class="leadership-content">
+                    <div>
+                        <div class="leadership-name">Managing Director</div>
+                        <div class="leadership-subrole">Managing Director</div>
+                        <div class="leadership-desc">Leading operational excellence, university MOUs, and 100% placement execution to ensure student career success across all programs.</div>
+                    </div>
+                    <div>
+                        <span class="leadership-company">Shreevedha Solutions India Pvt Ltd</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Director Card -->
+            <div class="leadership-card">
+                <div class="leadership-img-box">
+                    <img src="{{ url_for('static', filename='images/leadership/director.png') }}" alt="Director">
+                    <div class="leadership-role-badge">Director</div>
+                </div>
+                <div class="leadership-content">
+                    <div>
+                        <div class="leadership-name">Director</div>
+                        <div class="leadership-subrole">Director</div>
+                        <div class="leadership-desc">Overseeing curriculum innovation, technology tracks, and practical mentoring to bridge the gap between academia and industry expectations.</div>
+                    </div>
+                    <div>
+                        <span class="leadership-company">Shreevedha Solutions India Pvt Ltd</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Office Gallery Section (Sliding Images) -->
+    <section class="office-carousel-section">
+        <h2 style="text-align: center; margin-bottom: 0.5rem; color: var(--primary-blue, #1a3a6b);">🏢 Our Office & Infrastructure</h2>
+        <p style="text-align: center; margin-bottom: 2rem; color: var(--text-light, #666);">Take a virtual tour of our modern classroom and learning workspace</p>
+        
+        <div class="office-carousel-container">
+            <div class="office-carousel">
+                {% for photo in office_photos %}
+                <div class="office-slide">
+                    <img src="{{ photo }}" alt="Office Infrastructure">
+                </div>
+                {% endfor %}
+            </div>
+            <button class="office-nav-btn prev-btn" id="officePrevBtn">❮</button>
+            <button class="office-nav-btn next-btn" id="officeNextBtn">❯</button>
+        </div>
+        
+        <div class="carousel-dots" id="carouselDots">
+            {% for photo in office_photos %}
+            <span class="carousel-dot {% if loop.first %}active{% endif %}" data-index="{{ loop.index0 }}"></span>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Collaborations & Accreditations (NEW) -->
+    <div class="collab-section">
+        <h3 style="margin-bottom: 1rem;">🤝 Our Collaborations & Accreditations</h3>
+        <p>We are proud to be associated with leading educational bodies and industry partners</p>
+        <div class="collab-logos">
+            <img src="{{ url_for('static', filename='uploads/All_India_Council_for_Technical_Education_logo.png') }}" alt="AICTE Logo" title="AICTE Collaboration">
+            <img src="{{ url_for('static', filename='images/msme.jpeg') }}" alt="Ministry of MSME, Govt. of India" title="Ministry of MSME, Govt. of India" style="max-height: 52px; width: auto; object-fit: contain;">
+            <span>MOUs with 25+ Colleges</span>
+            <span>NSDC Partner</span>
+            <span>ISO 9001:2015 Certified</span>
+            <img src="{{ url_for('static', filename='uploads/MOE.png') }}" alt="Ministry of Education" title="Ministry of Education">
+        </div>
+        <p style="margin-top: 1.5rem; font-size: 0.9rem;">* Memorandum of Understanding (MOU) signed with multiple universities and engineering colleges for semester training, workshops, and faculty development programs.</p>
+    </div>
+
+    <!-- Mission & Vision -->
+    <div class="mission-vision">
+        <div class="mission-card">
+            <h3><i data-lucide="target" style="width:22px;height:22px;vertical-align:middle;margin-right:8px;color:var(--primary-gold);"></i>Our Mission</h3>
+            <p>To provide affordable, high‑quality, project‑based training with 100% placement support, empowering learners to achieve career excellence in the tech industry.</p>
+        </div>
+        <div class="vision-card">
+            <h3><i data-lucide="eye" style="width:22px;height:22px;vertical-align:middle;margin-right:8px;color:var(--primary-gold);"></i>Our Vision</h3>
+            <p>To become a global hub for technology upskilling, recognised for producing job‑ready professionals who lead innovation worldwide.</p>
+        </div>
+    </div>
+
+    <!-- Certifications -->
+    <h2 style="text-align: center; margin: 2rem 0 1rem; color: var(--primary-blue, #1a3a6b);">Certifications We Provide</h2>
+    <p style="text-align: center; margin-bottom: 2rem; color: var(--text-light, #666);">Industry‑recognised certificates that boost your resume and career</p>
+    
+    <div class="certification-grid">
+        <div class="cert-card">
+            <div class="cert-icon"><i data-lucide="award"></i></div>
+            <div class="cert-title">Course Completion Certificate</div>
+            <div class="cert-desc">For every course (Python, Full Stack, Data Science, AI/ML, etc.) – verified by Shreevedha</div>
+        </div>
+        <div class="cert-card">
+            <div class="cert-icon"><i data-lucide="briefcase"></i></div>
+            <div class="cert-title">Internship Certificate</div>
+            <div class="cert-desc">After successful completion of 1–3 months internship with real‑time project evaluation</div>
+        </div>
+        <div class="cert-card">
+            <div class="cert-icon"><i data-lucide="settings"></i></div>
+            <div class="cert-title">Workshop Participation Certificate</div>
+            <div class="cert-desc">For attending 3‑day / 5‑day / 32‑hour workshops and hackathons</div>
+        </div>
+        <div class="cert-card">
+            <div class="cert-icon"><i data-lucide="handshake"></i></div>
+            <div class="cert-title">Industrial Training Certificate</div>
+            <div class="cert-desc">Recognised by industry partners – adds weight to your placement profile</div>
+        </div>
+        <div class="cert-card">
+            <div class="cert-icon"><i data-lucide="globe"></i></div>
+            <div class="cert-title">ServiceNow Specialist Certificate</div>
+            <div class="cert-desc">For completing our ServiceNow training and support program</div>
+        </div>
+        <div class="cert-card">
+            <div class="cert-icon"><i data-lucide="bar-chart-3"></i></div>
+            <div class="cert-title">Project Completion Badge</div>
+            <div class="cert-desc">For each major/minor project – includes a shareable digital badge</div>
+        </div>
+    </div>
+
+    <!-- Our Expert Trainers – Clear Face Images -->
+    <h2 style="text-align: center; margin: 2rem 0 1rem; color: var(--primary-blue, #1a3a6b);">👨‍🏫 Our Expert Trainers</h2>
+    <p style="text-align: center; margin-bottom: 2rem; color: var(--text-light, #666);">Learn from industry veterans with 10+ years of experience</p>
+    
+    <div class="trainers-grid">
+        {% for t in trainers %}
+        <div class="trainer-card">
+            <img src="{{ t.image_url }}" alt="{{ t.name }}" class="trainer-image">
+            <div class="trainer-info">
+                <div class="trainer-name">{{ t.name }}</div>
+                <div class="trainer-role">{{ t.role }}</div>
+                <div class="trainer-bio">{{ t.bio | truncateWords(20) }}</div>
+            </div>
+        </div>
+        {% else %}
+        <div style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: var(--text-light, #666);">
+            <p>No trainers listed yet.</p>
+        </div>
         {% endfor %}
-      </div>
-      <button type="button" class="ab-nav ab-prev" id="officePrevBtn" aria-label="Previous photo">❮</button>
-      <button type="button" class="ab-nav ab-next" id="officeNextBtn" aria-label="Next photo">❯</button>
     </div>
-    <div class="ab-dots">
-      {% for photo in office_photos %}
-      <button type="button" class="carousel-dot" aria-label="Show photo"></button>
-      {% endfor %}
+
+    <!-- Teaching Approach -->
+    <div class="approach-section">
+        <h3 style="color: var(--primary-blue, #1a3a6b); margin-bottom: 1rem;">📖 Our Teaching Approach</h3>
+        <p>We follow a <strong>project‑first, theory‑second</strong> methodology. Every concept is reinforced with real‑world projects, regular assessments, and personalised mentoring. Our curriculum is updated every 6 months to keep pace with industry trends.</p>
+        <div style="display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem;">
+            <span>✅ Live Projects</span>
+            <span>✅ Industry Certification</span>
+            <span>✅ 24/7 Lab Access</span>
+            <span>✅ Placement Preparation</span>
+            <span>✅ Personalised Mentorship</span>
+        </div>
     </div>
-  </div>
-</section>
 
-<section class="ab-dark">
-  <div class="ab-wrap">
-    <h2>Collaborations and accreditations</h2>
-    <p>We are proud to be associated with leading educational bodies and industry partners.</p>
-    <ul class="ab-chips"><li>MOUs with 25+ colleges</li><li>NSDC Partner</li><li>ISO 9001:2015 Certified</li></ul>
-    <p style="margin-top:1.5rem;font-size:.85rem">Memorandum of Understanding (MOU) signed with multiple universities and engineering colleges for semester training, workshops and faculty development programs.</p>
-  </div>
-</section>
-
-<section>
-  <div class="ab-wrap ab-mv">
-    <div><h2>Our mission</h2><p>To provide affordable, high-quality, project-based training with 100% placement support, empowering learners to achieve career excellence in the tech industry.</p></div>
-    <div><h2>Our vision</h2><p>To become a global hub for technology upskilling, recognised for producing job-ready professionals who lead innovation worldwide.</p></div>
-  </div>
-</section>
-
-<section>
-  <div class="ab-wrap">
-    <div class="ab-intro"><h2>Certifications we provide</h2><p>Industry-recognised certificates that strengthen your resume and career.</p></div>
-    <div class="ab-list">
-      <div class="ab-item"><i class="fas fa-certificate"></i><div><h3>Course Completion</h3><p>For every course (Python, Full Stack, Data Science, AI/ML and more), verified by Shreevedha.</p></div></div>
-      <div class="ab-item"><i class="fas fa-briefcase"></i><div><h3>Internship</h3><p>After a 1–3 month internship with real-time project evaluation.</p></div></div>
-      <div class="ab-item"><i class="fas fa-users"></i><div><h3>Workshop Participation</h3><p>For 3-day, 5-day and 32-hour workshops and hackathons.</p></div></div>
-      <div class="ab-item"><i class="fas fa-industry"></i><div><h3>Industrial Training</h3><p>Recognised by industry partners, adding weight to your placement profile.</p></div></div>
-      <div class="ab-item"><i class="fas fa-cogs"></i><div><h3>ServiceNow Specialist</h3><p>For completing our ServiceNow training and support program.</p></div></div>
-      <div class="ab-item"><i class="fas fa-award"></i><div><h3>Project Completion Badge</h3><p>A shareable digital badge for each major or minor project.</p></div></div>
+    <!-- Stats -->
+    <div style="text-align: center; margin: 3rem 0;">
+        <h2 style="color: var(--primary-blue, #1a3a6b);">Why Choose Shreevedha?</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+            <div><strong>10,000+</strong><br>Students Trained</div>
+            <div><strong>95%</strong><br>Placement Rate</div>
+            <div><strong>500+</strong><br>Live Projects</div>
+            <div><strong>200+</strong><br>Hiring Partners</div>
+            <div><strong>6+</strong><br>Certification Types</div>
+        </div>
     </div>
-  </div>
-</section>
-
-<section class="ab-soft">
-  <div class="ab-wrap">
-    <div class="ab-intro"><h2>Our expert trainers</h2><p>Learn from industry veterans with 10+ years of experience.</p></div>
-    <div class="ab-grid">
-      {% for t in trainers %}
-      <article class="ab-card">
-        <img class="ab-photo" src="{{ t.image }}" alt="{{ t.name }}" loading="lazy">
-        <div class="ab-pad"><h3>{{ t.name }}</h3><p class="ab-role">{{ t.role }}</p><p>{{ t.bio | truncateWords(20) }}</p></div>
-      </article>
-      {% else %}
-      <p>No trainers listed yet.</p>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="ab-dark">
-  <div class="ab-wrap">
-    <div class="ab-intro">
-      <h2>Our teaching approach</h2>
-      <p>Project first, theory second. Every concept is reinforced with real-world projects, regular assessments and personalised mentoring. Our curriculum is updated every 6 months to keep pace with industry trends.</p>
-    </div>
-    <ul class="ab-chips"><li>Live projects</li><li>Industry certification</li><li>24/7 lab access</li><li>Placement preparation</li><li>Personalised mentorship</li></ul>
-  </div>
-</section>
-
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-  const box = document.querySelector('.office-carousel-container');
-  const track = document.querySelector('.office-carousel');
-  const dots = document.querySelectorAll('.carousel-dot');
-  const total = document.querySelectorAll('.office-slide').length;
-  if (!track || total === 0) return;
-
-  let current = 0, timer;
-  const show = i => {
-    current = (i + total) % total;
-    track.style.transform = `translateX(-${current * 100}%)`;
-    dots.forEach((d, n) => d.classList.toggle('active', n === current));
-  };
-  const stop = () => clearInterval(timer);
-  const play = () => { stop(); timer = setInterval(() => show(current + 1), 5000); };
-
-  document.getElementById('officePrevBtn').addEventListener('click', () => show(current - 1));
-  document.getElementById('officeNextBtn').addEventListener('click', () => show(current + 1));
-  dots.forEach((d, n) => d.addEventListener('click', () => show(n)));
-  box.addEventListener('mouseenter', stop);
-  box.addEventListener('mouseleave', play);
-  show(0);
-  play();
-});
+    document.addEventListener('DOMContentLoaded', () => {
+        const carousel = document.querySelector('.office-carousel');
+        const slides = document.querySelectorAll('.office-slide');
+        const prevBtn = document.getElementById('officePrevBtn');
+        const nextBtn = document.getElementById('officeNextBtn');
+        const dots = document.querySelectorAll('.carousel-dot');
+        
+        if (!carousel || slides.length === 0) return;
+        
+        let currentIndex = 0;
+        
+        function updateCarousel(index) {
+            currentIndex = index;
+            if (currentIndex < 0) currentIndex = slides.length - 1;
+            if (currentIndex >= slides.length) currentIndex = 0;
+            
+            carousel.style.transform = `translateX(-${currentIndex * 100}%)`;
+            
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === currentIndex);
+            });
+        }
+        
+        prevBtn.addEventListener('click', () => {
+            updateCarousel(currentIndex - 1);
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            updateCarousel(currentIndex + 1);
+        });
+        
+        dots.forEach(dot => {
+            dot.addEventListener('click', (e) => {
+                const index = parseInt(e.target.getAttribute('data-index'));
+                updateCarousel(index);
+            });
+        });
+        
+        // Autoplay
+        let autoplayInterval = setInterval(() => {
+            updateCarousel(currentIndex + 1);
+        }, 5000);
+        
+        const container = document.querySelector('.office-carousel-container');
+        if (container) {
+            container.addEventListener('mouseenter', () => clearInterval(autoplayInterval));
+            container.addEventListener('mouseleave', () => {
+                autoplayInterval = setInterval(() => {
+                    updateCarousel(currentIndex + 1);
+                }, 5000);
+            });
+        }
+    });
 </script>
 {% endblock %}

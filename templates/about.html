@@ -55,9 +55,18 @@
     }
     .trainers-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-        gap: 2rem;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 1.4rem;
         margin: 3rem 0;
+    }
+    @media (max-width: 1200px) {
+        .trainers-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 768px) {
+        .trainers-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+        .trainers-grid { grid-template-columns: 1fr; }
     }
     .trainer-card {
         background: var(--card-bg, white);
@@ -552,9 +561,9 @@
         </div>
     </div>
 
-    <!-- Our Expert Trainers – Clear Face Images -->
-    <h2 style="text-align: center; margin: 2rem 0 1rem; color: var(--primary-blue, #1a3a6b);">👨‍🏫 Our Expert Trainers</h2>
-    <p style="text-align: center; margin-bottom: 2rem; color: var(--text-light, #666);">Learn from industry veterans with 10+ years of experience</p>
+    <!-- Our Team – Clear Face Images -->
+    <h2 style="text-align: center; margin: 2rem 0 1rem; color: var(--primary-blue, #1a3a6b);">👥 Our Team</h2>
+    <p style="text-align: center; margin-bottom: 2rem; color: var(--text-light, #666);">Meet the specialists and leaders powering Shreevedha Solutions</p>
     
     <div class="trainers-grid">
         {% for t in trainers %}
@@ -596,6 +605,72 @@
             <div><strong>200+</strong><br>Hiring Partners</div>
             <div><strong>6+</strong><br>Certification Types</div>
         </div>
+    </div>
+</div>
+
+<!-- Institutional MoU 2.0 & Academic Partnerships (Brainovision-Inspired) -->
+<section class="svx-section svx-section-dark">
+    <div class="container">
+        <div class="svx-head" data-reveal="up">
+            <div class="svx-pill"><i data-lucide="handshake" style="width:14px;height:14px;"></i> MoU 2.0 Initiative</div>
+            <h2 class="svx-title">Academic Partnerships &amp; College Impact</h2>
+            <p class="svx-sub">Empowering engineering colleges and universities with industry-aligned curricula, faculty upskilling, and direct student career pathways.</p>
+        </div>
+        <div class="svx-grid-4">
+            <div class="svx-card" data-reveal="up" style="--reveal-delay:0ms;">
+                <div class="svx-icon"><i data-lucide="presentation" style="width:24px;height:24px;"></i></div>
+                <h3>Free Faculty FDPs</h3>
+                <p>Partner colleges receive complimentary Faculty Development Program seats in AI, Cloud, and emerging tech stacks.</p>
+            </div>
+            <div class="svx-card" data-reveal="up" style="--reveal-delay:80ms;">
+                <div class="svx-icon"><i data-lucide="graduation-cap" style="width:24px;height:24px;"></i></div>
+                <h3>AICTE/MSME Internships</h3>
+                <p>Guided short-term &amp; semester-long virtual/campus internships aligned with statutory academic guidelines.</p>
+            </div>
+            <div class="svx-card" data-reveal="up" style="--reveal-delay:160ms;">
+                <div class="svx-icon"><i data-lucide="trophy" style="width:24px;height:24px;"></i></div>
+                <h3>Host Hackathons</h3>
+                <p>Co-hosted national hackathons, DSA bootcamps, and innovation challenges with mentorship &amp; prizes.</p>
+            </div>
+            <div class="svx-card" data-reveal="up" style="--reveal-delay:240ms;">
+                <div class="svx-icon"><i data-lucide="award" style="width:24px;height:24px;"></i></div>
+                <h3>Centre of Excellence</h3>
+                <p>Establish dedicated on-campus CoE labs for AI/ML, IoT, Cloud &amp; Cyber Security with live project support.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="svx-section svx-section-tint">
+    <div class="container">
+        <div class="svx-head" data-reveal="up">
+            <div class="svx-pill"><i data-lucide="help-circle" style="width:14px;height:14px;"></i> About Shreevedha</div>
+            <h2 class="svx-title">Frequently Asked Questions</h2>
+        </div>
+        <div class="svx-faq" data-reveal="up">
+            <div class="svx-faq-item open">
+                <button type="button" class="svx-faq-q">Where are Shreevedha Solutions campuses located?<span class="svx-faq-icon">+</span></button>
+                <div class="svx-faq-a">Our hubs are in Hyderabad (INNOV8 Pranava Business Park, Kondapur, Kothaguda 500084) and Guntur (6/9/27, Line 9/2, Arundalpet 522003), alongside live pan-India online cohorts.</div>
+            </div>
+            <div class="svx-faq-item">
+                <button type="button" class="svx-faq-q">How can my college initiate an MoU with Shreevedha?<span class="svx-faq-icon">+</span></button>
+                <div class="svx-faq-a">Principal/TPO/HOD teams can reach out via our Contact page or email connect@shreevedha.co.in. We customize MoU 2.0 benefits including FDPs, CRT drives, workshops, and student internships.</div>
+            </div>
+            <div class="svx-faq-item">
+                <button type="button" class="svx-faq-q">Who conducts the training and mentorship sessions?<span class="svx-faq-icon">+</span></button>
+                <div class="svx-faq-a">All programs are delivered by working corporate engineers, AI/ML specialists, cloud architects, and core engineering trainers featured in our Faculty &amp; Leadership section.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="svx-cta-band" data-reveal="up">
+    <h2>Partner With Shreevedha Solutions</h2>
+    <p>Ready to transform student outcomes, host a workshop, or join our next industry batch?</p>
+    <div class="svx-cta-btns">
+        <a href="{{ url_for('registration') }}" class="svx-btn-gold">Enroll Now →</a>
+        <a href="{{ url_for('contact') }}" class="svx-btn-ghost">Request College MoU</a>
     </div>
 </div>
 

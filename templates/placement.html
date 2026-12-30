@@ -11,44 +11,57 @@
         text-align: center;
     }
     .page-hero h1 { font-size: 2.5rem; color: var(--primary-gold); }
-    .content-section { padding: 3rem 0; }
+    .content-section {
+        padding: 3rem 0;
+        display: grid;
+        grid-template-columns: 1.18fr 0.82fr;
+        gap: 2rem;
+        align-items: start;
+    }
     .info-card {
         background: white;
-        border-radius: 1rem;
-        padding: 2rem;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-        margin-bottom: 2rem;
+        border-radius: 1.25rem;
+        padding: 2.25rem 2rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+        border: 1px solid #e2e8f0;
+        margin-bottom: 0;
+        height: 100%;
     }
     .stats-row {
-        display: flex;
-        justify-content: space-around;
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
         gap: 1rem;
-        margin: 2rem 0;
+        margin: 1.5rem 0;
     }
     .stat-box {
         background: var(--primary-blue);
         color: white;
-        padding: 1.5rem;
+        padding: 1.25rem 0.9rem;
         border-radius: 1rem;
         text-align: center;
-        flex: 1;
-        min-width: 150px;
     }
-    .stat-number { font-size: 2rem; font-weight: 800; color: var(--primary-gold); }
+    .stat-number { font-size: 1.85rem; font-weight: 800; color: var(--primary-gold); }
     .process-steps {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 1.5rem;
-        margin: 2rem 0;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+        margin: 1.75rem 0 0;
     }
-    .step { text-align: center; }
-    .step-number { background: var(--primary-gold); color: black; width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 0.5rem; }
+    .step { text-align: center; background: #f8fafc; padding: 1rem; border-radius: 0.8rem; border: 1px solid #e2e8f0; }
+    .step-number { background: var(--primary-gold); color: black; width: 38px; height: 38px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 0.45rem; }
     .form-card {
         background: white;
-        border-radius: 1rem;
+        border-radius: 1.25rem;
         padding: 2rem;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        box-shadow: 0 12px 35px rgba(10,38,71,0.09);
+        border: 1.5px solid rgba(245,197,24,0.45);
+        width: 100%;
+    }
+    @media (max-width: 920px) {
+        .content-section { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+        .stats-row, .process-steps { grid-template-columns: 1fr; }
     }
     .form-group { margin-bottom: 1.2rem; }
     .form-group label { display: block; font-weight: 600; margin-bottom: 0.3rem; color: var(--primary-blue); }
@@ -108,4 +121,43 @@
         
     </div>
 </div>
+
+<!-- CRT & Aptitude Pillars (TalentShine-Inspired) -->
+<section class="svx-section svx-section-dark">
+    <div class="container">
+        <div class="svx-head" data-reveal="up">
+            <div class="svx-pill"><i data-lucide="target" style="width:14px;height:14px;"></i> Campus Recruitment Training</div>
+            <h2 class="svx-title">Complete CRT &amp; Placement Readiness Pillars</h2>
+            <p class="svx-sub">Covering every elimination round used by top MNCs, service giants, and high-growth product startups.</p>
+        </div>
+        <div class="svx-grid-3">
+            <div class="svx-card" data-reveal="up" style="--reveal-delay:0ms;"><div class="svx-icon"><i data-lucide="calculator" style="width:24px;height:24px;"></i></div><h3>Quantitative Aptitude</h3><p>Speed maths, probability, permutations, profit &amp; loss, and data interpretation drills.</p></div>
+            <div class="svx-card" data-reveal="up" style="--reveal-delay:80ms;"><div class="svx-icon"><i data-lucide="brain" style="width:24px;height:24px;"></i></div><h3>Logical Reasoning</h3><p>Puzzles, seating arrangements, syllogisms, blood relations, and analytical deduction.</p></div>
+            <div class="svx-card" data-reveal="up" style="--reveal-delay:160ms;"><div class="svx-icon"><i data-lucide="message-square" style="width:24px;height:24px;"></i></div><h3>Verbal &amp; Soft Skills</h3><p>Group discussions, JAM rounds, corporate communication, and email etiquette.</p></div>
+            <div class="svx-card" data-reveal="up" style="--reveal-delay:240ms;"><div class="svx-icon"><i data-lucide="code-2" style="width:24px;height:24px;"></i></div><h3>Coding &amp; DSA Rounds</h3><p>Arrays, trees, graphs, SQL queries, and timed company-specific coding assessments.</p></div>
+            <div class="svx-card" data-reveal="up" style="--reveal-delay:320ms;"><div class="svx-icon"><i data-lucide="file-text" style="width:24px;height:24px;"></i></div><h3>ATS Resume &amp; Profiles</h3><p>ATS-optimized resumes, LinkedIn branding, and GitHub project showcase polishing.</p></div>
+            <div class="svx-card" data-reveal="up" style="--reveal-delay:400ms;"><div class="svx-icon"><i data-lucide="user-check" style="width:24px;height:24px;"></i></div><h3>Mock Technical &amp; HR</h3><p>1-on-1 simulated interviews with real corporate engineers and detailed feedback rubrics.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Placement FAQs -->
+<section class="svx-section svx-section-tint">
+    <div class="container">
+        <div class="svx-head" data-reveal="up">
+            <div class="svx-pill"><i data-lucide="help-circle" style="width:14px;height:14px;"></i> Placement FAQs</div>
+            <h2 class="svx-title">Frequently Asked Questions</h2>
+        </div>
+        <div class="svx-faq" data-reveal="up">
+            <div class="svx-faq-item open">
+                <button type="button" class="svx-faq-q">Do you conduct company-specific preparation drives?<span class="svx-faq-icon">+</span></button>
+                <div class="svx-faq-a">Yes. We prepare learners with previous pattern mock tests, coding sprints, and interview rubrics tailored to MNC and startup drives.</div>
+            </div>
+            <div class="svx-faq-item">
+                <button type="button" class="svx-faq-q">How many interview referrals do students receive?<span class="svx-faq-icon">+</span></button>
+                <div class="svx-faq-a">Active learners who complete assignments, capstones, and mock evaluations receive ongoing referrals across our 250+ hiring partner network until placed.</div>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}

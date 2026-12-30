@@ -19,6 +19,7 @@
         --sv-border: #E2E8F0;
         --sv-card-bg: #FFFFFF;
     }
+    .footer { margin-top: 0 !important; }
 
     /* ── Hero Section ── */
     .sv-hero {
@@ -273,45 +274,96 @@
         color: var(--sv-navy);
     }
 
-    /* ── High-Impact Stats Section ── */
+    /* ── High-Impact 3D Glassmorphic Animated Counter Cards ── */
     .sv-stats-section {
-        background: linear-gradient(135deg, #0A2647 0%, #153E70 100%);
+        background: radial-gradient(circle at 20% 20%, rgba(56,189,248,0.16) 0%, transparent 40%),
+                    radial-gradient(circle at 80% 80%, rgba(245,197,24,0.16) 0%, transparent 40%),
+                    linear-gradient(135deg, #061428 0%, #0A2647 50%, #103563 100%);
         color: white;
-        padding: 2.75rem 0;
-        border-bottom: 1px solid rgba(245, 197, 24, 0.25);
+        padding: 3.5rem 0;
+        border-bottom: 1.5px solid rgba(245, 197, 24, 0.35);
+        position: relative;
+        overflow: hidden;
     }
     .sv-stats-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: 2rem;
+        gap: 1.5rem;
         text-align: center;
     }
     .sv-stat-card {
-        padding: 0.5rem 1rem;
+        padding: 1.75rem 1.25rem;
         position: relative;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(245, 197, 24, 0.28);
+        border-radius: 1.25rem;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+        transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), border-color 0.28s ease, box-shadow 0.3s ease;
+    }
+    .sv-stat-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        border-color: var(--sv-gold);
+        box-shadow: 0 22px 44px rgba(0,0,0,0.4), 0 0 24px rgba(245,197,24,0.22);
     }
     .sv-stat-card:not(:last-child)::after {
-        content: '';
-        position: absolute;
-        right: 0;
-        top: 20%;
-        height: 60%;
-        width: 1px;
-        background: rgba(255, 255, 255, 0.15);
+        display: none;
+    }
+    .sv-stat-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 0.95rem;
+        margin: 0 auto 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, rgba(245,197,24,0.22), rgba(56,189,248,0.18));
+        border: 1px solid rgba(245,197,24,0.45);
+        color: var(--sv-gold);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.22);
     }
     .sv-stat-num {
-        font-size: 2.8rem;
-        font-weight: 800;
-        color: var(--sv-gold);
-        line-height: 1;
-        margin-bottom: 0.4rem;
+        font-size: 2.75rem;
+        font-weight: 900;
+        background: linear-gradient(120deg, #FFFFFF 0%, #FFE699 35%, #F5C518 70%, #38BDF8 100%);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: svTextShimmer 5s linear infinite;
+        line-height: 1.05;
+        margin-bottom: 0.45rem;
         letter-spacing: -0.5px;
+        font-variant-numeric: tabular-nums;
     }
     .sv-stat-label {
         font-size: 0.95rem;
         color: #E2E8F0;
+        font-weight: 700;
+        letter-spacing: 0.25px;
+    }
+    .sv-stat-sub {
+        font-size: 0.76rem;
+        color: #94A3B8;
+        margin-top: 0.25rem;
         font-weight: 600;
-        letter-spacing: 0.3px;
+    }
+    .sv-stat-bar-track {
+        height: 5px;
+        width: 100%;
+        max-width: 140px;
+        margin: 0.9rem auto 0;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+    }
+    .sv-stat-bar {
+        height: 100%;
+        width: 0%;
+        margin: 0;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #F5C518, #38BDF8, #10B981);
+        transition: width 1.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* ── Section Title Standard ── */
@@ -580,10 +632,399 @@
         margin: 0;
     }
 
+    /* ── Animated Aurora Orbs & Hero Canvas ── */
+    #svHeroCanvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        pointer-events: none;
+    }
+    .sv-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(70px);
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.45;
+        animation: svOrbFloat 11s ease-in-out infinite;
+    }
+    .sv-orb-1 {
+        width: 340px; height: 340px;
+        background: radial-gradient(circle, rgba(245, 197, 24, 0.55) 0%, transparent 70%);
+        top: -90px; right: 8%;
+    }
+    .sv-orb-2 {
+        width: 400px; height: 400px;
+        background: radial-gradient(circle, rgba(56, 189, 248, 0.45) 0%, transparent 70%);
+        bottom: -140px; left: -60px;
+        animation-delay: -5s;
+    }
+    @keyframes svOrbFloat {
+        0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+        50% { transform: translate3d(28px, -24px, 0) scale(1.08); }
+    }
+
+    /* ── Rotating Career Track Typewriter Pill ── */
+    .sv-hero-track-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        background: rgba(15, 23, 42, 0.55);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        padding: 0.38rem 0.95rem;
+        border-radius: 999px;
+        font-size: 0.84rem;
+        color: #E2E8F0;
+        margin-bottom: 1.5rem;
+        backdrop-filter: blur(8px);
+    }
+    .sv-hero-track-word {
+        color: #38BDF8;
+        font-weight: 800;
+        display: inline-block;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .sv-hero-track-word.fade {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    /* ── Animated Gradient Headline Shimmer ── */
+    .sv-hero h1 span.gold {
+        background: linear-gradient(120deg, #FFFFFF 0%, #FFE699 25%, #F5C518 50%, #38BDF8 75%, #F5C518 100%);
+        background-size: 220% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: svTextShimmer 6s linear infinite;
+    }
+    @keyframes svTextShimmer {
+        to { background-position: 220% center; }
+    }
+
+    /* ── Button Shimmer Sweep ── */
+    .btn-sv-gold {
+        position: relative;
+        overflow: hidden;
+    }
+    .btn-sv-gold::after {
+        content: '';
+        position: absolute;
+        top: 0; left: -120%;
+        width: 60%; height: 100%;
+        background: linear-gradient(120deg, transparent, rgba(255,255,255,0.55), transparent);
+        transform: skewX(-22deg);
+        animation: svBtnSweep 4.2s ease-in-out infinite;
+    }
+    @keyframes svBtnSweep {
+        0%, 60% { left: -120%; }
+        100% { left: 160%; }
+    }
+
+    /* ── 3D Tilt Hero Visual + Orbit Ring ── */
+    .sv-hero-visual {
+        position: relative;
+        perspective: 1100px;
+    }
+    .sv-orbit-ring {
+        position: absolute;
+        inset: -18px;
+        border-radius: 2rem;
+        border: 1px dashed rgba(245, 197, 24, 0.38);
+        pointer-events: none;
+        animation: svOrbitPulse 8s ease-in-out infinite;
+    }
+    @keyframes svOrbitPulse {
+        0%, 100% { opacity: 0.45; transform: scale(1); }
+        50% { opacity: 0.9; transform: scale(1.025); }
+    }
+    .sv-visual-card {
+        transform-style: preserve-3d;
+        transition: transform 0.2s ease-out, box-shadow 0.3s ease;
+    }
+    .sv-hero-scroll-cue {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+        margin-top: 2rem;
+        color: rgba(226, 232, 240, 0.72);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration: none;
+    }
+    .sv-scroll-mouse {
+        width: 22px;
+        height: 34px;
+        border-radius: 999px;
+        border: 2px solid rgba(245, 197, 24, 0.65);
+        display: flex;
+        justify-content: center;
+        padding-top: 6px;
+    }
+    .sv-scroll-mouse span {
+        width: 4px; height: 7px;
+        border-radius: 999px;
+        background: var(--sv-gold);
+        animation: svScrollWheel 1.6s ease-in-out infinite;
+    }
+    @keyframes svScrollWheel {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(10px); opacity: 0; }
+    }
+
+    /* ── Infinite Tech Stack Marquee Ticker ── */
+    .sv-marquee-wrap {
+        overflow: hidden;
+        margin-top: 1.5rem;
+        padding: 0.8rem 0;
+        border-top: 1px dashed #E2E8F0;
+        mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+    .sv-marquee-track {
+        display: flex;
+        gap: 1rem;
+        width: max-content;
+        animation: svMarquee 26s linear infinite;
+    }
+    .sv-marquee-wrap:hover .sv-marquee-track {
+        animation-play-state: paused;
+    }
+    @keyframes svMarquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+    .sv-tech-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.42rem 1rem;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #0A2647 0%, #143D6D 100%);
+        color: #FFFFFF;
+        font-size: 0.8rem;
+        font-weight: 700;
+        white-space: nowrap;
+        border: 1px solid rgba(245, 197, 24, 0.3);
+        box-shadow: 0 4px 12px rgba(10, 38, 71, 0.12);
+    }
+    .sv-tech-pill span.dot {
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: var(--sv-gold);
+    }
+
+    /* ── Animated Progress Bar Inside Stats ── */
+    .sv-stat-bar {
+        height: 4px;
+        width: 0;
+        max-width: 110px;
+        margin: 0.75rem auto 0;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #F5C518, #38BDF8);
+        transition: width 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sv-stat-card.is-visible .sv-stat-bar {
+        width: 100%;
+    }
+
+    /* ── Spotlight Glow Cards (Cursor-Tracking) ── */
+    .sv-spotlight {
+        position: relative;
+        overflow: hidden;
+    }
+    .sv-spotlight::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(245, 197, 24, 0.14), transparent 55%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+        z-index: 1;
+    }
+    .sv-spotlight:hover::before {
+        opacity: 1;
+    }
+
+    /* ── Capstone Radar Play Button ── */
+    .sv-play-radar {
+        position: relative;
+        width: 60px; height: 60px;
+        border-radius: 50%;
+        background: rgba(10, 38, 71, 0.78);
+        border: 2px solid var(--sv-gold);
+        display: flex; align-items: center; justify-content: center;
+        transition: transform 0.3s ease, background 0.3s ease;
+    }
+    .sv-play-radar::after {
+        content: '';
+        position: absolute;
+        inset: -8px;
+        border-radius: 50%;
+        border: 2px solid rgba(245, 197, 24, 0.55);
+        animation: svRadarPing 2.2s ease-out infinite;
+    }
+    @keyframes svRadarPing {
+        0% { transform: scale(0.85); opacity: 0.9; }
+        100% { transform: scale(1.45); opacity: 0; }
+    }
+    .sv-capstone-card {
+        background: #0A2647;
+        border-radius: 1.25rem;
+        overflow: hidden;
+        border: 1px solid rgba(245, 166, 35, 0.35);
+        box-shadow: 0 12px 32px rgba(0,0,0,0.38);
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+    .sv-capstone-card:hover {
+        transform: translateY(-9px);
+        border-color: var(--sv-gold);
+        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55), 0 0 24px rgba(245, 197, 24, 0.18);
+    }
+    .sv-capstone-card:hover .sv-capstone-thumb { transform: scale(1.09); }
+    .sv-capstone-thumb {
+        width: 100%; height: 100%; object-fit: cover;
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sv-capstone-card:hover .sv-play-radar {
+        transform: scale(1.12);
+        background: var(--sv-gold);
+    }
+    .sv-capstone-card:hover .sv-play-radar svg { color: #030B17 !important; }
+
+    /* ── Why Shreevedha Card Step Badge & Icon Halo ── */
+    .sv-why-card {
+        position: relative;
+        overflow: hidden;
+    }
+    .sv-why-step {
+        position: absolute;
+        top: 0.75rem;
+        right: 0.9rem;
+        font-size: 0.72rem;
+        font-weight: 800;
+        color: rgba(10, 38, 71, 0.28);
+        letter-spacing: 0.05em;
+    }
+    .sv-why-icon-box {
+        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .sv-why-card:hover .sv-why-icon-box {
+        transform: scale(1.12) rotate(6deg);
+        background: var(--sv-gold);
+        box-shadow: 0 10px 22px rgba(245, 197, 24, 0.38);
+    }
+
+    /* ── Floating Right-Edge Section Quick-Nav Rail (Desktop) ── */
+    .sv-section-dock {
+        position: fixed;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 950;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        padding: 0.7rem 0.48rem;
+        background: rgba(6, 20, 40, 0.72);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(245, 197, 24, 0.28);
+        border-radius: 999px;
+        box-shadow: 0 12px 32px rgba(3, 11, 23, 0.35);
+    }
+    .sv-dock-dot {
+        position: relative;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.35);
+        display: block;
+        transition: all 0.25s ease;
+    }
+    .sv-dock-dot:hover,
+    .sv-dock-dot.active {
+        background: var(--sv-gold);
+        transform: scale(1.3);
+        box-shadow: 0 0 10px rgba(245, 197, 24, 0.85);
+    }
+    .sv-dock-dot::before {
+        content: attr(data-label);
+        position: absolute;
+        right: 22px;
+        top: 50%;
+        transform: translateY(-50%) translateX(8px);
+        background: #0A2647;
+        color: #FFFFFF;
+        font-size: 0.72rem;
+        font-weight: 700;
+        white-space: nowrap;
+        padding: 0.28rem 0.65rem;
+        border-radius: 0.45rem;
+        border: 1px solid rgba(245, 197, 24, 0.45);
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.22s ease;
+        box-shadow: 0 8px 18px rgba(0,0,0,0.28);
+    }
+    .sv-dock-dot:hover::before {
+        opacity: 1;
+        transform: translateY(-50%) translateX(0);
+    }
+
+    /* ── Testimonial Cards ── */
+    .sv-testimonial-card {
+        background: #F8FAFC;
+        padding: 2rem;
+        border-radius: 1.25rem;
+        border: 1px solid #E2E8F0;
+        border-left: 4px solid var(--sv-gold);
+        box-shadow: 0 6px 18px rgba(10, 38, 71, 0.04);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+    }
+    .sv-testimonial-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 18px 36px rgba(10, 38, 71, 0.12);
+        border-color: var(--sv-gold);
+    }
+
+    /* ── Trainer Accent Bar ── */
+    .sv-trainer-card::after {
+        content: '';
+        position: absolute;
+        bottom: 0; left: 0;
+        height: 4px; width: 0;
+        background: linear-gradient(90deg, #F5C518, #38BDF8);
+        transition: width 0.35s ease;
+    }
+    .sv-trainer-card:hover::after { width: 100%; }
+
+    /* ── Animated Wave Divider ── */
+    .sv-wave-divider {
+        line-height: 0;
+        overflow: hidden;
+        background: transparent;
+    }
+    .sv-wave-divider svg {
+        display: block;
+        width: 100%;
+        height: 46px;
+    }
+
     /* ── Responsive Rules ── */
     @media (max-width: 1200px) {
         .sv-trainer-grid { grid-template-columns: repeat(3, 1fr); }
         .sv-course-grid { grid-template-columns: repeat(2, 1fr); }
+        .sv-section-dock { display: none; }
     }
     @media (max-width: 992px) {
         .sv-hero-grid { grid-template-columns: 1fr; }
@@ -612,14 +1053,33 @@
 
 {% block content %}
 
+<!-- Floating Right-Edge Section Navigator Dock (Desktop) -->
+<nav class="sv-section-dock" aria-label="Page sections">
+    <a href="#hero" class="sv-dock-dot active" data-label="Home"></a>
+    <a href="#accreditations" class="sv-dock-dot" data-label="Accreditations"></a>
+    <a href="#impact" class="sv-dock-dot" data-label="Impact Stats"></a>
+    <a href="#courses" class="sv-dock-dot" data-label="Courses"></a>
+    <a href="#faculty" class="sv-dock-dot" data-label="Our Team"></a>
+    <a href="#projects" class="sv-dock-dot" data-label="Capstones"></a>
+    <a href="#why-us" class="sv-dock-dot" data-label="Why Us"></a>
+    <a href="#testimonials" class="sv-dock-dot" data-label="Reviews"></a>
+    <a href="#admissions" class="sv-dock-dot" data-label="Join Now"></a>
+</nav>
+
 <!-- ═══════════════════════════════════════════════════════════════════════
-     HERO SECTION WITH REPUTATION BADGES & MODERN LAYOUT
+     HERO SECTION WITH INTERACTIVE NEURAL CANVAS, AURORA & 3D TILT VISUAL
      ═══════════════════════════════════════════════════════════════════════ -->
-<section class="sv-hero">
+<section class="sv-hero" id="hero">
+    <div class="sv-orb sv-orb-1" aria-hidden="true"></div>
+    <div class="sv-orb sv-orb-2" aria-hidden="true"></div>
+    <canvas id="sv3dGlobeCanvas" aria-hidden="true"></canvas>
+    <canvas id="svHeroCanvas" aria-hidden="true"></canvas>
+
     <div class="container">
         <div class="sv-hero-grid">
-            <div>
+            <div data-reveal="left">
                 <div class="sv-trust-badge">
+                    <span class="sv-pulse-dot" aria-hidden="true"></span>
                     <i data-lucide="shield-check" style="width: 16px; height: 16px;"></i>
                     ISO 9001:2015 & Govt. MSME Recognized Hub
                 </div>
@@ -628,20 +1088,21 @@
                     <i data-lucide="sparkles" style="width: 18px; height: 18px; color: var(--sv-gold);"></i>
                     “Learn Today. Build Tomorrow. Lead the Tech Horizon.”
                 </div>
+                <div class="sv-hero-track-wrap">
+                    <i data-lucide="terminal" style="width: 15px; height: 15px; color: var(--sv-gold);"></i>
+                    <span>Master:</span>
+                    <span class="sv-hero-track-word" id="svRotatingTrack">AI &amp; Machine Learning</span>
+                </div>
                 <p class="lead">
                     Fast-track your IT career with live corporate mentors, production-grade cloud architectures, AI capstones, and dedicated 100% placement support across top MNCs and high-growth startups.
                 </p>
 
-                <div class="sv-hero-actions">
+                <div class="sv-hero-actions" style="flex-wrap: wrap;">
                     <a href="{{ url_for('courses') }}" class="btn-sv-gold">
                         <i data-lucide="compass" style="width: 18px; height: 18px;"></i>
                         Explore Trending Courses
                     </a>
-                    <a href="{{ url_for('public_verify_certificate') }}" class="btn-sv-outline">
-                        <i data-lucide="key-round" style="width: 18px; height: 18px;"></i>
-                        Verify Certificate
-                    </a>
-                    <a href="{{ url_for('registration') }}" class="btn-sv-outline" style="border-color: rgba(255,255,255,0.3);">
+                    <a href="{{ url_for('registration') }}" class="btn-sv-outline" style="border-color: rgba(255,255,255,0.45);">
                         <i data-lucide="user-check" style="width: 18px; height: 18px;"></i>
                         Register Now
                     </a>
@@ -663,11 +1124,16 @@
                 </div>
             </div>
 
-            <!-- Right Visual Interactive Showcase Card -->
-            <div class="sv-hero-visual">
-                <div class="sv-visual-card">
+            <!-- Right Visual 3D Interactive Showcase Card + Gyroscope Rings -->
+            <div class="sv-hero-visual" data-reveal="right" style="--reveal-delay: 140ms;">
+                <div class="sv3d-gyro" aria-hidden="true">
+                    <div class="sv3d-ring sv3d-ring-a"></div>
+                    <div class="sv3d-ring sv3d-ring-b"></div>
+                </div>
+                <div class="sv-orbit-ring" aria-hidden="true"></div>
+                <div class="sv-visual-card" id="svHeroTiltCard">
                     <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop" alt="Shreevedha Students Collaboration">
-                    
+
                     <!-- Floating Top Badge -->
                     <div class="sv-float-tag sv-float-top">
                         <i data-lucide="trending-up" style="width: 20px; height: 20px; color: #10B981;"></i>
@@ -688,47 +1154,129 @@
                 </div>
             </div>
         </div>
+
+        <div style="text-align: center; position: relative; z-index: 2;">
+            <a href="#accreditations" class="sv-hero-scroll-cue" aria-label="Scroll to accreditations">
+                <div class="sv-scroll-mouse"><span></span></div>
+                <span>Scroll</span>
+            </a>
+        </div>
     </div>
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════════════
      OFFICIAL ACCREDITATIONS & GOVERNMENT COLLABORATIONS (FEATURING MSME)
      ═══════════════════════════════════════════════════════════════════════ -->
-<section class="sv-collab-bar">
+<section class="sv-collab-bar" id="accreditations">
     <div class="container">
-        <div class="sv-collab-header">
+        <div class="sv-collab-header" data-reveal="up">
             <i data-lucide="badge-check" style="width: 17px; height: 17px; color: #10B981;"></i>
             Recognized & Associated With Premier Government & Industry Bodies
         </div>
         <div class="sv-collab-flex">
             <!-- MSME Govt of India -->
-            <div class="sv-collab-item" title="Ministry of MSME, Govt. of India">
+            <div class="sv-collab-item" title="Ministry of MSME, Govt. of India" data-reveal="scale" style="--reveal-delay: 40ms;">
                 <img src="{{ url_for('static', filename='images/msme.jpeg') }}" alt="Ministry of MSME, Govt. of India" style="max-height: 42px;">
                 <span>Ministry of MSME, Govt. of India</span>
             </div>
 
             <!-- AICTE -->
-            <div class="sv-collab-item" title="All India Council for Technical Education">
+            <div class="sv-collab-item" title="All India Council for Technical Education" data-reveal="scale" style="--reveal-delay: 110ms;">
                 <img src="{{ url_for('static', filename='uploads/All_India_Council_for_Technical_Education_logo.png') }}" alt="AICTE" style="max-height: 40px;">
                 <span>AICTE Approved Collaboration</span>
             </div>
 
             <!-- Ministry of Education -->
-            <div class="sv-collab-item" title="Ministry of Education">
+            <div class="sv-collab-item" title="Ministry of Education" data-reveal="scale" style="--reveal-delay: 180ms;">
                 <img src="{{ url_for('static', filename='uploads/MOE.png') }}" alt="Ministry of Education" style="max-height: 40px;">
                 <span>Ministry of Education (MOE)</span>
             </div>
 
             <!-- ISO 9001:2015 -->
-            <div class="sv-collab-item" title="ISO 9001:2015 Certified">
+            <div class="sv-collab-item" title="ISO 9001:2015 Certified" data-reveal="scale" style="--reveal-delay: 250ms;">
                 <i data-lucide="shield-check" style="width: 28px; height: 28px; color: #2563EB;"></i>
                 <span>ISO 9001:2015 Certified</span>
             </div>
 
             <!-- NSDC -->
-            <div class="sv-collab-item" title="NSDC Skill Partner">
+            <div class="sv-collab-item" title="NSDC Skill Partner" data-reveal="scale" style="--reveal-delay: 320ms;">
                 <i data-lucide="briefcase" style="width: 26px; height: 26px; color: var(--sv-navy);"></i>
                 <span>NSDC Partner • 25+ College MOUs</span>
+            </div>
+
+            <!-- Quick Verify Certificate Pill -->
+            <a href="{{ url_for('public_verify_certificate') }}" class="sv-collab-item" title="Verify any issued Shreevedha certificate online" data-reveal="scale" style="--reveal-delay: 380ms; text-decoration: none; background: linear-gradient(135deg, #0A2647 0%, #143D6D 100%); border-color: #F5C518;">
+                <i data-lucide="key-round" style="width: 20px; height: 20px; color: #F5C518;"></i>
+                <span style="color: #FFFFFF;">Verify Certificate →</span>
+            </a>
+        </div>
+
+        <!-- Infinite Tech Stack Marquee Ticker -->
+        <div class="sv-marquee-wrap" aria-label="Core technologies taught">
+            <div class="sv-marquee-track">
+                <span class="sv-tech-pill"><span class="dot"></span>Python &amp; OOP</span>
+                <span class="sv-tech-pill"><span class="dot"></span>Full Stack MERN</span>
+                <span class="sv-tech-pill"><span class="dot"></span>Artificial Intelligence</span>
+                <span class="sv-tech-pill"><span class="dot"></span>Generative AI &amp; RAG</span>
+                <span class="sv-tech-pill"><span class="dot"></span>AWS Cloud &amp; DevOps</span>
+                <span class="sv-tech-pill"><span class="dot"></span>Docker &amp; Kubernetes</span>
+                <span class="sv-tech-pill"><span class="dot"></span>Data Science &amp; ML</span>
+                <span class="sv-tech-pill"><span class="dot"></span>Cyber Security</span>
+                <span class="sv-tech-pill"><span class="dot"></span>ServiceNow ITSM</span>
+                <span class="sv-tech-pill"><span class="dot"></span>Flutter &amp; IoT</span>
+                <span class="sv-tech-pill"><span class="dot"></span>DSA &amp; System Design</span>
+                <!-- Duplicate track for seamless loop -->
+                <span class="sv-tech-pill"><span class="dot"></span>Python &amp; OOP</span>
+                <span class="sv-tech-pill"><span class="dot"></span>Full Stack MERN</span>
+                <span class="sv-tech-pill"><span class="dot"></span>Artificial Intelligence</span>
+                <span class="sv-tech-pill"><span class="dot"></span>Generative AI &amp; RAG</span>
+                <span class="sv-tech-pill"><span class="dot"></span>AWS Cloud &amp; DevOps</span>
+                <span class="sv-tech-pill"><span class="dot"></span>Docker &amp; Kubernetes</span>
+                <span class="sv-tech-pill"><span class="dot"></span>Data Science &amp; ML</span>
+                <span class="sv-tech-pill"><span class="dot"></span>Cyber Security</span>
+                <span class="sv-tech-pill"><span class="dot"></span>ServiceNow ITSM</span>
+                <span class="sv-tech-pill"><span class="dot"></span>Flutter &amp; IoT</span>
+                <span class="sv-tech-pill"><span class="dot"></span>DSA &amp; System Design</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     TOP HIRING PARTNERS & RECRUITER ECOSYSTEM MARQUEE
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section style="background: #F8FAFC; padding: 1.15rem 0; border-bottom: 1px solid #E2E8F0; overflow: hidden;">
+    <div class="container">
+        <div style="text-align:center;font-size:0.74rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#64748B;margin-bottom:0.7rem;">
+            Our Alumni Work &amp; Interview Across Leading Companies
+        </div>
+        <div class="sv-marquee-wrap" style="margin-top:0;padding:0.25rem 0;border-top:none;">
+            <div class="sv-marquee-track" style="animation-duration: 30s; animation-direction: reverse; gap: 1.25rem;">
+                <span style="padding:0.45rem 1.25rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:0.65rem;font-weight:800;color:#0A2647;font-size:0.9rem;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(10,38,71,0.04);">TCS</span>
+                <span style="padding:0.45rem 1.25rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:0.65rem;font-weight:800;color:#0A2647;font-size:0.9rem;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(10,38,71,0.04);">Infosys</span>
+                <span style="padding:0.45rem 1.25rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:0.65rem;font-weight:800;color:#0A2647;font-size:0.9rem;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(10,38,71,0.04);">Wipro</span>
+                <span style="padding:0.45rem 1.25rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:0.65rem;font-weight:800;color:#0A2647;font-size:0.9rem;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(10,38,71,0.04);">Accenture</span>
+                <span style="padding:0.45rem 1.25rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:0.65rem;font-weight:800;color:#0A2647;font-size:0.9rem;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(10,38,71,0.04);">Deloitte</span>
+                <span style="padding:0.45rem 1.25rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:0.65rem;font-weight:800;color:#0A2647;font-size:0.9rem;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(10,38,71,0.04);">Amazon</span>
+                <span style="padding:0.45rem 1.25rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:0.65rem;font-weight:800;color:#0A2647;font-size:0.9rem;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(10,38,71,0.04);">Cognizant</span>
+                <span style="padding:0.45rem 1.25rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:0.65rem;font-weight:800;color:#0A2647;font-size:0.9rem;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(10,38,71,0.04);">Capgemini</span>
+                <span style="padding:0.45rem 1.25rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:0.65rem;font-weight:800;color:#0A2647;font-size:0.9rem;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(10,38,71,0.04);">Tech Mahindra</span>
+                <span style="padding:0.45rem 1.25rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:0.65rem;font-weight:800;color:#0A2647;font-size:0.9rem;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(10,38,71,0.04);">IBM</span>
+                <span style="padding:0.45rem 1.25rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:0.65rem;font-weight:800;color:#0A2647;font-size:0.9rem;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(10,38,71,0.04);">HCL Tech</span>
+                <span style="padding:0.45rem 1.25rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:0.65rem;font-weight:800;color:#0A2647;font-size:0.9rem;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(10,38,71,0.04);">Microsoft</span>
+                <!-- Duplicate for seamless loop -->
+                <span style="padding:0.45rem 1.25rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:0.65rem;font-weight:800;color:#0A2647;font-size:0.9rem;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(10,38,71,0.04);">TCS</span>
+                <span style="padding:0.45rem 1.25rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:0.65rem;font-weight:800;color:#0A2647;font-size:0.9rem;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(10,38,71,0.04);">Infosys</span>
+                <span style="padding:0.45rem 1.25rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:0.65rem;font-weight:800;color:#0A2647;font-size:0.9rem;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(10,38,71,0.04);">Wipro</span>
+                <span style="padding:0.45rem 1.25rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:0.65rem;font-weight:800;color:#0A2647;font-size:0.9rem;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(10,38,71,0.04);">Accenture</span>
+                <span style="padding:0.45rem 1.25rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:0.65rem;font-weight:800;color:#0A2647;font-size:0.9rem;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(10,38,71,0.04);">Deloitte</span>
+                <span style="padding:0.45rem 1.25rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:0.65rem;font-weight:800;color:#0A2647;font-size:0.9rem;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(10,38,71,0.04);">Amazon</span>
+                <span style="padding:0.45rem 1.25rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:0.65rem;font-weight:800;color:#0A2647;font-size:0.9rem;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(10,38,71,0.04);">Cognizant</span>
+                <span style="padding:0.45rem 1.25rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:0.65rem;font-weight:800;color:#0A2647;font-size:0.9rem;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(10,38,71,0.04);">Capgemini</span>
+                <span style="padding:0.45rem 1.25rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:0.65rem;font-weight:800;color:#0A2647;font-size:0.9rem;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(10,38,71,0.04);">Tech Mahindra</span>
+                <span style="padding:0.45rem 1.25rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:0.65rem;font-weight:800;color:#0A2647;font-size:0.9rem;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(10,38,71,0.04);">IBM</span>
+                <span style="padding:0.45rem 1.25rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:0.65rem;font-weight:800;color:#0A2647;font-size:0.9rem;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(10,38,71,0.04);">HCL Tech</span>
+                <span style="padding:0.45rem 1.25rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:0.65rem;font-weight:800;color:#0A2647;font-size:0.9rem;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(10,38,71,0.04);">Microsoft</span>
             </div>
         </div>
     </div>
@@ -737,24 +1285,36 @@
 <!-- ═══════════════════════════════════════════════════════════════════════
      HIGH-IMPACT STATS BANNER
      ═══════════════════════════════════════════════════════════════════════ -->
-<section class="sv-stats-section">
-    <div class="container">
+<section class="sv-stats-section" id="impact">
+    <div class="container" style="position: relative; z-index: 2;">
         <div class="sv-stats-grid">
-            <div class="sv-stat-card">
-                <div class="sv-stat-num" data-target="10000+">10,000+</div>
-                <div class="sv-stat-label">Students & Engineers Trained</div>
+            <div class="sv-stat-card sv-spotlight" data-reveal="up" style="--reveal-delay: 0ms;">
+                <div class="sv-stat-icon"><i data-lucide="graduation-cap" style="width:24px;height:24px;"></i></div>
+                <div class="sv-stat-num" data-count="10000" data-suffix="+">0+</div>
+                <div class="sv-stat-label">Students &amp; Engineers Trained</div>
+                <div class="sv-stat-sub">Across India &amp; Global Cohorts</div>
+                <div class="sv-stat-bar-track"><div class="sv-stat-bar" data-bar="95"></div></div>
             </div>
-            <div class="sv-stat-card">
-                <div class="sv-stat-num" data-target="250+">250+</div>
+            <div class="sv-stat-card sv-spotlight" data-reveal="up" style="--reveal-delay: 100ms;">
+                <div class="sv-stat-icon"><i data-lucide="building-2" style="width:24px;height:24px;"></i></div>
+                <div class="sv-stat-num" data-count="250" data-suffix="+">0+</div>
                 <div class="sv-stat-label">Corporate Hiring Partners</div>
+                <div class="sv-stat-sub">MNCs &amp; High-Growth Startups</div>
+                <div class="sv-stat-bar-track"><div class="sv-stat-bar" data-bar="88"></div></div>
             </div>
-            <div class="sv-stat-card">
-                <div class="sv-stat-num" data-target="500+">500+</div>
+            <div class="sv-stat-card sv-spotlight" data-reveal="up" style="--reveal-delay: 200ms;">
+                <div class="sv-stat-icon"><i data-lucide="rocket" style="width:24px;height:24px;"></i></div>
+                <div class="sv-stat-num" data-count="500" data-suffix="+">0+</div>
                 <div class="sv-stat-label">Live Production Capstones</div>
+                <div class="sv-stat-sub">AI, Cloud, IoT &amp; ServiceNow</div>
+                <div class="sv-stat-bar-track"><div class="sv-stat-bar" data-bar="92"></div></div>
             </div>
-            <div class="sv-stat-card">
-                <div class="sv-stat-num" data-target="98%">98%</div>
+            <div class="sv-stat-card sv-spotlight" data-reveal="up" style="--reveal-delay: 300ms;">
+                <div class="sv-stat-icon"><i data-lucide="award" style="width:24px;height:24px;"></i></div>
+                <div class="sv-stat-num" data-count="98" data-suffix="%">0%</div>
                 <div class="sv-stat-label">Verified Placement Track Record</div>
+                <div class="sv-stat-sub">Dedicated Mock &amp; Drive Support</div>
+                <div class="sv-stat-bar-track"><div class="sv-stat-bar" data-bar="98"></div></div>
             </div>
         </div>
     </div>
@@ -763,9 +1323,9 @@
 <!-- ═══════════════════════════════════════════════════════════════════════
      POPULAR INDUSTRY COURSES
      ═══════════════════════════════════════════════════════════════════════ -->
-<section class="sv-section" style="background: #F8FAFC;">
+<section class="sv-section" id="courses" style="background: #F8FAFC;">
     <div class="container">
-        <div class="sv-header-center">
+        <div class="sv-header-center" data-reveal="up">
             <div class="sv-pill sv-pill-gold">
                 <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
                 Industry-Ready Curriculums
@@ -776,7 +1336,7 @@
 
         <div class="sv-course-grid">
             {% for c in courses %}
-            <div class="sv-course-card">
+            <div class="sv-course-card sv-spotlight" data-reveal="scale" style="--reveal-delay: {{ loop.index0 * 80 }}ms;">
                 <div class="sv-course-img-wrap">
                     <img src="{{ c.image or c.thumbnail or 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&auto=format&fit=crop' }}" alt="{{ c.title or c.name }}">
                     <span class="sv-course-badge">{{ c.category or 'Certification' }}</span>
@@ -804,7 +1364,7 @@
             {% endfor %}
         </div>
 
-        <div style="text-align: center; margin-top: 3rem;">
+        <div style="text-align: center; margin-top: 3rem;" data-reveal="up">
             <a href="{{ url_for('courses') }}" class="btn-sv-gold" style="background: var(--sv-navy); color: white; box-shadow: 0 8px 20px rgba(10,38,71,0.25);">
                 <i data-lucide="layers" style="width: 18px; height: 18px; color: var(--sv-gold);"></i>
                 Browse All 15+ Advanced Courses →
@@ -816,20 +1376,20 @@
 <!-- ═══════════════════════════════════════════════════════════════════════
      EXPERT TRAINERS & MENTORS (UPDATED CLIENT SPECIFICATION)
      ═══════════════════════════════════════════════════════════════════════ -->
-<section class="sv-section" style="background: white;">
+<section class="sv-section" id="faculty" style="background: white;">
     <div class="container">
-        <div class="sv-header-center">
+        <div class="sv-header-center" data-reveal="up">
             <div class="sv-pill sv-pill-blue">
                 <i data-lucide="users" style="width: 14px; height: 14px;"></i>
-                Elite Faculty & Leadership
+                Our Team &amp; Leadership
             </div>
-            <h2 class="sv-title">Learn from Industry Specialists</h2>
+            <h2 class="sv-title">Meet Our Team of Industry Specialists</h2>
             <p class="sv-subtitle">Our instructors bring deep corporate experience across AI/ML, Cloud Infrastructure, Core Engineering, and Academic Operations.</p>
         </div>
 
         <div class="sv-trainer-grid">
             {% for t in trainers %}
-            <div class="sv-trainer-card">
+            <div class="sv-trainer-card sv-spotlight" data-reveal="up" style="--reveal-delay: {{ loop.index0 * 90 }}ms;">
                 <div class="sv-trainer-img-wrap">
                     <img src="{{ t.image_url }}" alt="{{ t.name }}">
                 </div>
@@ -849,20 +1409,28 @@
             {% endfor %}
         </div>
 
-        <div style="text-align: center; margin-top: 2.75rem;">
+        <div style="text-align: center; margin-top: 2.75rem;" data-reveal="up">
             <a href="{{ url_for('about') }}" class="btn-sv-outline" style="color: var(--sv-navy); border-color: #CBD5E1;">
-                Meet Our Complete Faculty & Leadership Team →
+                Meet Our Complete Team &amp; Leadership →
             </a>
         </div>
     </div>
 </section>
 
+<!-- Wave Transition: White -> Dark Showcase -->
+<div class="sv-wave-divider" style="background: #FFFFFF;" aria-hidden="true">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+        <path d="M0,25 C360,65 1080,-10 1440,35 L1440,60 L0,60 Z" fill="#030B17"></path>
+    </svg>
+</div>
+
 <!-- ═══════════════════════════════════════════════════════════════════════
      FEATURED STUDENT INNOVATIONS & CAPSTONES
      ═══════════════════════════════════════════════════════════════════════ -->
-<section class="sv-section" style="background: #030B17; color: white;">
-    <div class="container">
-        <div class="sv-header-center">
+<section class="sv-section" id="projects" style="background: #030B17; color: white; position: relative; overflow: hidden;">
+    <div class="sv-orb" style="width: 320px; height: 320px; background: radial-gradient(circle, rgba(245,197,24,0.28) 0%, transparent 70%); top: 10%; left: -80px;" aria-hidden="true"></div>
+    <div class="container" style="position: relative; z-index: 2;">
+        <div class="sv-header-center" data-reveal="up">
             <div class="sv-pill sv-pill-gold" style="background: rgba(245,197,24,0.15); border-color: rgba(245,197,24,0.5); color: var(--sv-gold);">
                 <i data-lucide="rocket" style="width: 14px; height: 14px;"></i>
                 Capstone Projects & Demos
@@ -873,11 +1441,11 @@
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
             <!-- Card 1 -->
-            <div style="background: #0A2647; border-radius: 1.25rem; overflow: hidden; border: 1px solid rgba(245, 166, 35, 0.35); box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
+            <div class="sv-capstone-card sv-spotlight" data-reveal="scale" style="--reveal-delay: 0ms;">
                 <div style="height: 200px; overflow: hidden; position: relative;">
-                    <img src="{{ url_for('static', filename='projects_media/thumbs/WhatsApp_Video_2026-09-12_at_10.38.37_PM_thumb.jpg') }}" alt="AI Vision Model" style="width: 100%; height: 100%; object-fit: cover;">
-                    <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;">
-                        <i data-lucide="play-circle" style="width: 48px; height: 48px; color: var(--sv-gold);"></i>
+                    <img class="sv-capstone-thumb" src="{{ url_for('static', filename='projects_media/thumbs/WhatsApp_Video_2026-09-12_at_10.38.37_PM_thumb.jpg') }}" alt="AI Vision Model">
+                    <div style="position: absolute; inset: 0; background: rgba(3,11,23,0.36); display: flex; align-items: center; justify-content: center;">
+                        <div class="sv-play-radar"><i data-lucide="play" style="width: 24px; height: 24px; color: var(--sv-gold); margin-left: 3px;"></i></div>
                     </div>
                 </div>
                 <div style="padding: 1.5rem;">
@@ -889,11 +1457,11 @@
             </div>
 
             <!-- Card 2 -->
-            <div style="background: #0A2647; border-radius: 1.25rem; overflow: hidden; border: 1px solid rgba(245, 166, 35, 0.35); box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
+            <div class="sv-capstone-card sv-spotlight" data-reveal="scale" style="--reveal-delay: 120ms;">
                 <div style="height: 200px; overflow: hidden; position: relative;">
-                    <img src="{{ url_for('static', filename='projects_media/thumbs/WhatsApp_Video_2026-09-12_at_10.38.54_PM_thumb.jpg') }}" alt="Smart Campus Mobile & IoT System" style="width: 100%; height: 100%; object-fit: cover;">
-                    <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;">
-                        <i data-lucide="play-circle" style="width: 48px; height: 48px; color: var(--sv-gold);"></i>
+                    <img class="sv-capstone-thumb" src="{{ url_for('static', filename='projects_media/thumbs/WhatsApp_Video_2026-09-12_at_10.38.54_PM_thumb.jpg') }}" alt="Smart Campus Mobile & IoT System">
+                    <div style="position: absolute; inset: 0; background: rgba(3,11,23,0.36); display: flex; align-items: center; justify-content: center;">
+                        <div class="sv-play-radar"><i data-lucide="play" style="width: 24px; height: 24px; color: var(--sv-gold); margin-left: 3px;"></i></div>
                     </div>
                 </div>
                 <div style="padding: 1.5rem;">
@@ -905,11 +1473,11 @@
             </div>
 
             <!-- Card 3 -->
-            <div style="background: #0A2647; border-radius: 1.25rem; overflow: hidden; border: 1px solid rgba(245, 166, 35, 0.35); box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
+            <div class="sv-capstone-card sv-spotlight" data-reveal="scale" style="--reveal-delay: 240ms;">
                 <div style="height: 200px; overflow: hidden; position: relative;">
-                    <img src="{{ url_for('static', filename='projects_media/thumbs/WhatsApp_Video_2026-09-12_at_10.38.56_PM_thumb.jpg') }}" alt="ServiceNow Workflow" style="width: 100%; height: 100%; object-fit: cover;">
-                    <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;">
-                        <i data-lucide="play-circle" style="width: 48px; height: 48px; color: var(--sv-gold);"></i>
+                    <img class="sv-capstone-thumb" src="{{ url_for('static', filename='projects_media/thumbs/WhatsApp_Video_2026-09-12_at_10.38.56_PM_thumb.jpg') }}" alt="ServiceNow Workflow">
+                    <div style="position: absolute; inset: 0; background: rgba(3,11,23,0.36); display: flex; align-items: center; justify-content: center;">
+                        <div class="sv-play-radar"><i data-lucide="play" style="width: 24px; height: 24px; color: var(--sv-gold); margin-left: 3px;"></i></div>
                     </div>
                 </div>
                 <div style="padding: 1.5rem;">
@@ -921,7 +1489,7 @@
             </div>
         </div>
 
-        <div style="text-align: center; margin-top: 2.75rem;">
+        <div style="text-align: center; margin-top: 2.75rem;" data-reveal="up">
             <a href="{{ url_for('projects') }}" class="btn-sv-gold">
                 View Complete Projects & Media Showcase →
             </a>
@@ -929,12 +1497,19 @@
     </div>
 </section>
 
+<!-- Wave Transition: Dark Showcase -> Light Section -->
+<div class="sv-wave-divider" style="background: #030B17;" aria-hidden="true">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+        <path d="M0,35 C420,-10 1020,65 1440,20 L1440,60 L0,60 Z" fill="#F8FAFC"></path>
+    </svg>
+</div>
+
 <!-- ═══════════════════════════════════════════════════════════════════════
      THE SHREEVEDHA ADVANTAGE (WHY CHOOSE US)
      ═══════════════════════════════════════════════════════════════════════ -->
-<section class="sv-section" style="background: #F8FAFC;">
+<section class="sv-section" id="why-us" style="background: #F8FAFC;">
     <div class="container">
-        <div class="sv-header-center">
+        <div class="sv-header-center" data-reveal="up">
             <div class="sv-pill sv-pill-blue">
                 <i data-lucide="check-circle" style="width: 14px; height: 14px;"></i>
                 Proven Methodology
@@ -944,42 +1519,50 @@
         </div>
 
         <div class="sv-why-grid">
-            <div class="sv-why-card">
+            <div class="sv-why-card sv-spotlight" data-reveal="up" style="--reveal-delay: 0ms;">
+                <span class="sv-why-step">01</span>
                 <div class="sv-why-icon-box"><i data-lucide="users" style="width: 26px; height: 26px; color: #0A2647;"></i></div>
                 <h3>Industry Trainers</h3>
                 <p>4+ years corporate expertise at top IT enterprises.</p>
             </div>
-            <div class="sv-why-card">
+            <div class="sv-why-card sv-spotlight" data-reveal="up" style="--reveal-delay: 60ms;">
+                <span class="sv-why-step">02</span>
                 <div class="sv-why-icon-box"><i data-lucide="eye" style="width: 26px; height: 26px; color: #0A2647;"></i></div>
                 <h3>Live Monitoring</h3>
                 <p>Real-time attendance & progress evaluation.</p>
             </div>
-            <div class="sv-why-card">
+            <div class="sv-why-card sv-spotlight" data-reveal="up" style="--reveal-delay: 120ms;">
+                <span class="sv-why-step">03</span>
                 <div class="sv-why-icon-box"><i data-lucide="code" style="width: 26px; height: 26px; color: #0A2647;"></i></div>
                 <h3>Daily Assignments</h3>
                 <p>Topic-wise practical coding problem sets.</p>
             </div>
-            <div class="sv-why-card">
+            <div class="sv-why-card sv-spotlight" data-reveal="up" style="--reveal-delay: 180ms;">
+                <span class="sv-why-step">04</span>
                 <div class="sv-why-icon-box"><i data-lucide="calendar" style="width: 26px; height: 26px; color: #0A2647;"></i></div>
                 <h3>Weekly Exams</h3>
                 <p>Continuous mock interviews and benchmark exams.</p>
             </div>
-            <div class="sv-why-card">
+            <div class="sv-why-card sv-spotlight" data-reveal="up" style="--reveal-delay: 240ms;">
+                <span class="sv-why-step">05</span>
                 <div class="sv-why-icon-box"><i data-lucide="cpu" style="width: 26px; height: 26px; color: #0A2647;"></i></div>
                 <h3>Industrial Capstones</h3>
                 <p>SIH, MSME & SDG aligned real-time projects.</p>
             </div>
-            <div class="sv-why-card">
+            <div class="sv-why-card sv-spotlight" data-reveal="up" style="--reveal-delay: 300ms;">
+                <span class="sv-why-step">06</span>
                 <div class="sv-why-icon-box"><i data-lucide="award" style="width: 26px; height: 26px; color: #0A2647;"></i></div>
                 <h3>Govt. Credentials</h3>
                 <p>Online verifiable certificates with QR verification.</p>
             </div>
-            <div class="sv-why-card">
+            <div class="sv-why-card sv-spotlight" data-reveal="up" style="--reveal-delay: 360ms;">
+                <span class="sv-why-step">07</span>
                 <div class="sv-why-icon-box"><i data-lucide="share-2" style="width: 26px; height: 26px; color: #0A2647;"></i></div>
                 <h3>Personal Branding</h3>
                 <p>LinkedIn, GitHub & portfolio optimization support.</p>
             </div>
-            <div class="sv-why-card">
+            <div class="sv-why-card sv-spotlight" data-reveal="up" style="--reveal-delay: 420ms;">
+                <span class="sv-why-step">08</span>
                 <div class="sv-why-icon-box"><i data-lucide="briefcase" style="width: 26px; height: 26px; color: #0A2647;"></i></div>
                 <h3>100% Job Assistance</h3>
                 <p>Dedicated corporate placement drives & referrals.</p>
@@ -989,11 +1572,81 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════════════
+     CAMPUS PARTNERSHIPS, MoU 2.0, FDPs & NATIONAL HACKATHONS
+     (Inspired by Brainovision & TalentShine India)
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section class="svx-section svx-section-dark" id="campus-mou" style="position: relative; overflow: hidden;">
+    <div class="sv-orb" style="width: 340px; height: 340px; background: radial-gradient(circle, rgba(245,197,24,0.22) 0%, transparent 70%); top: -100px; left: 5%;" aria-hidden="true"></div>
+    <div class="sv-orb" style="width: 360px; height: 360px; background: radial-gradient(circle, rgba(56,189,248,0.2) 0%, transparent 70%); bottom: -120px; right: 6%; animation-delay: -5s;" aria-hidden="true"></div>
+    <div class="container" style="position: relative; z-index: 2;">
+        <div class="svx-head" data-reveal="up">
+            <div class="svx-pill"><i data-lucide="building-2" style="width:14px;height:14px;"></i> Institutional Ecosystem</div>
+            <h2 class="svx-title">Campus MoU 2.0, FDPs &amp; <span style="background:linear-gradient(120deg,#FFE699,#F5C518,#38BDF8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">National Hackathons</span></h2>
+            <p class="svx-sub">Partnering with engineering colleges and universities across India to deliver faculty upskilling, student internships, CRT drives, and innovation hackathons.</p>
+        </div>
+        <div class="svx-grid-4">
+            <div class="svx-card" data-reveal="up" style="--reveal-delay:0ms; border-top: 3px solid #F5C518;">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.85rem;">
+                    <div class="svx-icon" style="margin-bottom:0;"><i data-lucide="file-signature" style="width:24px;height:24px;"></i></div>
+                    <span style="font-size:0.72rem;font-weight:800;padding:0.24rem 0.65rem;border-radius:999px;background:rgba(245,197,24,0.16);color:#F5C518;border:1px solid rgba(245,197,24,0.4);">25+ MoUs</span>
+                </div>
+                <h3>Institutional MoU 2.0</h3>
+                <p>Structured college tie-ups bundling free FDP seats, internship slots, guest lectures, and placement readiness programs.</p>
+                <ul class="svx-list" style="margin-top:0.9rem;border-top:1px solid rgba(255,255,255,0.1);padding-top:0.75rem;">
+                    <li><i data-lucide="check-circle-2" style="width:14px;height:14px;"></i> CoE Lab Setup Support</li>
+                    <li><i data-lucide="check-circle-2" style="width:14px;height:14px;"></i> Dedicated TPO Coordinator</li>
+                </ul>
+            </div>
+            <div class="svx-card" data-reveal="up" style="--reveal-delay:90ms; border-top: 3px solid #38BDF8;">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.85rem;">
+                    <div class="svx-icon" style="margin-bottom:0;"><i data-lucide="presentation" style="width:24px;height:24px;"></i></div>
+                    <span style="font-size:0.72rem;font-weight:800;padding:0.24rem 0.65rem;border-radius:999px;background:rgba(56,189,248,0.16);color:#38BDF8;border:1px solid rgba(56,189,248,0.4);">AICTE Aligned</span>
+                </div>
+                <h3>Faculty Dev. Programs</h3>
+                <p>Hands-on FDPs on Agentic AI, Generative AI, Cloud Native, and Full Stack aligned with modern AICTE curricula.</p>
+                <ul class="svx-list" style="margin-top:0.9rem;border-top:1px solid rgba(255,255,255,0.1);padding-top:0.75rem;">
+                    <li><i data-lucide="check-circle-2" style="width:14px;height:14px;"></i> 5-Day Live Lab Bootcamps</li>
+                    <li><i data-lucide="check-circle-2" style="width:14px;height:14px;"></i> Verified FDP Certificates</li>
+                </ul>
+            </div>
+            <div class="svx-card" data-reveal="up" style="--reveal-delay:180ms; border-top: 3px solid #10B981;">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.85rem;">
+                    <div class="svx-icon" style="margin-bottom:0;"><i data-lucide="trophy" style="width:24px;height:24px;"></i></div>
+                    <span style="font-size:0.72rem;font-weight:800;padding:0.24rem 0.65rem;border-radius:999px;background:rgba(16,185,129,0.16);color:#34D399;border:1px solid rgba(16,185,129,0.4);">24h / 48h</span>
+                </div>
+                <h3>Hackathons &amp; Bootcamps</h3>
+                <p>National problem-solving hackathons with real corporate problem statements, cash prizes, and internship offers.</p>
+                <ul class="svx-list" style="margin-top:0.9rem;border-top:1px solid rgba(255,255,255,0.1);padding-top:0.75rem;">
+                    <li><i data-lucide="check-circle-2" style="width:14px;height:14px;"></i> SIH &amp; MSME Statements</li>
+                    <li><i data-lucide="check-circle-2" style="width:14px;height:14px;"></i> Industry Jury Evaluation</li>
+                </ul>
+            </div>
+            <div class="svx-card" data-reveal="up" style="--reveal-delay:270ms; border-top: 3px solid #A78BFA;">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.85rem;">
+                    <div class="svx-icon" style="margin-bottom:0;"><i data-lucide="target" style="width:24px;height:24px;"></i></div>
+                    <span style="font-size:0.72rem;font-weight:800;padding:0.24rem 0.65rem;border-radius:999px;background:rgba(167,139,250,0.16);color:#C4B5FD;border:1px solid rgba(167,139,250,0.4);">98% Ready</span>
+                </div>
+                <h3>CRT &amp; Aptitude Drives</h3>
+                <p>Quantitative Aptitude, Logical Reasoning, Verbal Ability, coding rounds, and company-specific mock interviews.</p>
+                <ul class="svx-list" style="margin-top:0.9rem;border-top:1px solid rgba(255,255,255,0.1);padding-top:0.75rem;">
+                    <li><i data-lucide="check-circle-2" style="width:14px;height:14px;"></i> Timed Assessment Sprints</li>
+                    <li><i data-lucide="check-circle-2" style="width:14px;height:14px;"></i> Direct Hiring Referrals</li>
+                </ul>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 2.5rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;" data-reveal="up">
+            <a href="{{ url_for('contact') }}" class="svx-btn-gold">Request College MoU 2.0 →</a>
+            <a href="{{ url_for('workshops') }}" class="svx-btn-ghost">Explore Workshops &amp; Hackathons</a>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
      STUDENT REVIEWS & TESTIMONIALS
      ═══════════════════════════════════════════════════════════════════════ -->
 <section class="sv-section" style="background: white;" id="testimonials">
     <div class="container">
-        <div class="sv-header-center">
+        <div class="sv-header-center" data-reveal="up">
             <div class="sv-pill sv-pill-gold">
                 <i data-lucide="star" style="width: 14px; height: 14px;"></i>
                 Student Experiences
@@ -1004,7 +1657,7 @@
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
             {% for t in testimonials %}
-            <div style="background: #F8FAFC; padding: 2rem; border-radius: 1.25rem; border: 1px solid #E2E8F0; border-left: 4px solid var(--sv-gold); box-shadow: 0 4px 15px rgba(0,0,0,0.03); display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="sv-testimonial-card sv-spotlight" data-reveal="scale" style="--reveal-delay: {{ loop.index0 * 90 }}ms;">
                 <div>
                     <div style="color: var(--sv-gold); font-size: 1.1rem; margin-bottom: 0.75rem;">
                         ★★★★★
@@ -1029,11 +1682,49 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════════════
+     FREQUENTLY ASKED QUESTIONS (FAQ)
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section class="svx-section svx-section-tint" id="faq">
+    <div class="container">
+        <div class="svx-head" data-reveal="up">
+            <div class="svx-pill"><i data-lucide="help-circle" style="width:14px;height:14px;"></i> Got Questions?</div>
+            <h2 class="svx-title">Frequently Asked Questions</h2>
+            <p class="svx-sub">Quick answers about our courses, internships, certifications, learning modes, and placement support.</p>
+        </div>
+        <div class="svx-faq" data-reveal="up">
+            <div class="svx-faq-item open">
+                <button type="button" class="svx-faq-q">Are Shreevedha certificates recognized and verifiable online?<span class="svx-faq-icon">+</span></button>
+                <div class="svx-faq-a">Yes. Every certificate issued carries a unique ID and QR code that employers and colleges can verify instantly on our official <a href="{{ url_for('public_verify_certificate') }}" style="color:#0A2647;font-weight:700;text-decoration:underline;">Verify Certificate</a> portal. Our programs align with ISO 9001:2015, Ministry of MSME, and AICTE guidelines.</div>
+            </div>
+            <div class="svx-faq-item">
+                <button type="button" class="svx-faq-q">What learning modes are available (Online / Hybrid / Offline)?<span class="svx-faq-icon">+</span></button>
+                <div class="svx-faq-a">We offer Online Live (₹2,999), Hybrid (₹7,999), and Offline Classroom/Lab (₹9,999) modes at our Hyderabad (Kondapur) and Guntur (Arundalpet) hubs, all with live mentor support and LMS access.</div>
+            </div>
+            <div class="svx-faq-item">
+                <button type="button" class="svx-faq-q">Do you provide internships and real-time capstone projects?<span class="svx-faq-icon">+</span></button>
+                <div class="svx-faq-a">Yes. Students work on production-grade AI/ML, Full Stack, Cloud, IoT, and ServiceNow capstones aligned with SIH, MSME, and SDG problem statements, plus 3–6 month guided internship tracks.</div>
+            </div>
+            <div class="svx-faq-item">
+                <button type="button" class="svx-faq-q">How does placement assistance work?<span class="svx-faq-icon">+</span></button>
+                <div class="svx-faq-a">Our dedicated placement cell runs weekly mock interviews, CRT aptitude sprints, LinkedIn/GitHub/resume optimization, and direct hiring referrals across 250+ corporate partners.</div>
+            </div>
+            <div class="svx-faq-item">
+                <button type="button" class="svx-faq-q">Can engineering colleges sign an MoU for Workshops or FDPs?<span class="svx-faq-icon">+</span></button>
+                <div class="svx-faq-a">Absolutely. Colleges can partner under our MoU 2.0 initiative for custom on-campus workshops, Faculty Development Programs (FDPs), national hackathons, and bulk internship cohorts. Reach out via our Contact page.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
      CALL TO ACTION (CTA)
      ═══════════════════════════════════════════════════════════════════════ -->
-<section style="background: radial-gradient(circle at 50% 0%, #153E70 0%, #030B17 100%); color: white; padding: 5rem 0; text-align: center; border-top: 2px solid rgba(245, 197, 24, 0.3);">
-    <div class="container" style="max-width: 760px;">
+<section id="admissions" style="background: radial-gradient(circle at 50% 0%, #153E70 0%, #030B17 100%); color: white; padding: 5.5rem 0; text-align: center; border-top: 2px solid rgba(245, 197, 24, 0.3); position: relative; overflow: hidden;">
+    <div class="sv-orb" style="width: 380px; height: 380px; background: radial-gradient(circle, rgba(245,197,24,0.28) 0%, transparent 70%); top: -120px; right: 12%;" aria-hidden="true"></div>
+    <div class="sv-orb" style="width: 320px; height: 320px; background: radial-gradient(circle, rgba(56,189,248,0.25) 0%, transparent 70%); bottom: -120px; left: 10%; animation-delay: -4s;" aria-hidden="true"></div>
+    <div class="container" style="max-width: 760px; position: relative; z-index: 2;" data-reveal="scale">
         <div class="sv-pill sv-pill-gold" style="background: rgba(245,197,24,0.15); border-color: rgba(245,197,24,0.5); color: var(--sv-gold);">
+            <span class="sv-pulse-dot" aria-hidden="true"></span>
             <i data-lucide="zap" style="width: 14px; height: 14px;"></i>
             Admissions Open 2026-2027
         </div>
@@ -1060,38 +1751,288 @@
 
 {% block extra_js %}
 <script>
-    // Numbers Counter Animation
     document.addEventListener('DOMContentLoaded', () => {
         if (window.lucide) window.lucide.createIcons();
 
-        const stats = document.querySelectorAll('.sv-stat-num');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const el = entry.target;
-                    const text = el.getAttribute('data-target') || el.innerText;
-                    const numMatch = text.match(/\d+/);
-                    if (numMatch) {
-                        const target = parseInt(numMatch[0]);
-                        const suffix = text.replace(numMatch[0], '');
-                        let current = 0;
-                        const step = Math.max(1, Math.floor(target / 40));
-                        const timer = setInterval(() => {
-                            current += step;
-                            if (current >= target) {
-                                el.innerText = target + suffix;
-                                clearInterval(timer);
-                            } else {
-                                el.innerText = current + suffix;
-                            }
-                        }, 30);
-                    }
-                    observer.unobserve(el);
-                }
-            });
-        }, { threshold: 0.4 });
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        stats.forEach(s => observer.observe(s));
+        // 1. Live Ease-Out Rolling Numbers Counter Animation (Syncs with Progress Bar)
+        function animateStatCard(card) {
+            const numEl = card.querySelector('.sv-stat-num');
+            const barEl = card.querySelector('.sv-stat-bar');
+            if (!numEl || numEl.dataset.counted === '1') return;
+            numEl.dataset.counted = '1';
+
+            const target = parseInt(numEl.getAttribute('data-count') || '0', 10);
+            const suffix = numEl.getAttribute('data-suffix') || '';
+            const duration = 1800;
+            const startTime = performance.now();
+
+            if (barEl) {
+                requestAnimationFrame(() => {
+                    barEl.style.width = (barEl.getAttribute('data-bar') || '100') + '%';
+                });
+            }
+
+            function tick(now) {
+                const progress = Math.min(1, (now - startTime) / duration);
+                const eased = 1 - Math.pow(1 - progress, 4);
+                const val = Math.floor(eased * target);
+                numEl.textContent = val.toLocaleString('en-IN') + suffix;
+                if (progress < 1) requestAnimationFrame(tick);
+                else numEl.textContent = target.toLocaleString('en-IN') + suffix;
+            }
+            requestAnimationFrame(tick);
+        }
+
+        const statCards = document.querySelectorAll('.sv-stat-card');
+        if ('IntersectionObserver' in window) {
+            const statsObserver = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateStatCard(entry.target);
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.25 });
+            statCards.forEach(c => statsObserver.observe(c));
+        } else {
+            statCards.forEach(animateStatCard);
+        }
+
+        // 2. Rotating Career Track Word in Hero
+        const trackEl = document.getElementById('svRotatingTrack');
+        if (trackEl && !prefersReduced) {
+            const tracks = [
+                'AI & Machine Learning',
+                'Full Stack MERN',
+                'Cloud & DevOps (AWS)',
+                'Data Science & Analytics',
+                'Generative AI & RAG',
+                'Cyber Security'
+            ];
+            let trackIdx = 0;
+            setInterval(() => {
+                trackEl.classList.add('fade');
+                setTimeout(() => {
+                    trackIdx = (trackIdx + 1) % tracks.length;
+                    trackEl.textContent = tracks[trackIdx];
+                    trackEl.classList.remove('fade');
+                }, 260);
+            }, 2800);
+        }
+
+        // 3. Interactive Hero 3D Tilt Card
+        const tiltCard = document.getElementById('svHeroTiltCard');
+        if (tiltCard && !prefersReduced && window.matchMedia('(pointer: fine)').matches) {
+            tiltCard.addEventListener('mousemove', (e) => {
+                const r = tiltCard.getBoundingClientRect();
+                const px = (e.clientX - r.left) / r.width - 0.5;
+                const py = (e.clientY - r.top) / r.height - 0.5;
+                tiltCard.style.transform = `rotateY(${(px * 9).toFixed(2)}deg) rotateX(${(-py * 9).toFixed(2)}deg) translateZ(6px)`;
+            });
+            tiltCard.addEventListener('mouseleave', () => {
+                tiltCard.style.transform = 'rotateY(0deg) rotateX(0deg) translateZ(0)';
+            });
+        }
+
+        // 4. Cursor-Following Spotlight Glow on Cards
+        document.querySelectorAll('.sv-spotlight').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const r = card.getBoundingClientRect();
+                card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+                card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+            });
+        });
+
+        // 5. Right-Edge Section Navigator Active Scroll Spy
+        const dockDots = document.querySelectorAll('.sv-dock-dot');
+        if (dockDots.length > 0) {
+            const sections = Array.from(dockDots)
+                .map(dot => document.querySelector(dot.getAttribute('href')))
+                .filter(Boolean);
+
+            const spy = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = '#' + entry.target.id;
+                        dockDots.forEach(d => d.classList.toggle('active', d.getAttribute('href') === id));
+                    }
+                });
+            }, { rootMargin: '-40% 0px -45% 0px' });
+            sections.forEach(sec => spy.observe(sec));
+        }
+
+        // 6. Interactive Hero Constellation / Neural Particle Canvas
+        const canvas = document.getElementById('svHeroCanvas');
+        if (canvas && !prefersReduced) {
+            const ctx = canvas.getContext('2d');
+            let w = 0, h = 0, particles = [];
+            const mouse = { x: null, y: null };
+            const COLORS = ['rgba(245, 197, 24, 0.7)', 'rgba(56, 189, 248, 0.65)', 'rgba(255, 255, 255, 0.5)'];
+
+            function resize() {
+                const parent = canvas.parentElement;
+                w = canvas.width = parent.offsetWidth;
+                h = canvas.height = parent.offsetHeight;
+                const count = Math.min(58, Math.max(24, Math.floor(w / 26)));
+                particles = Array.from({ length: count }, (_, i) => ({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: (Math.random() - 0.5) * 0.45,
+                    r: Math.random() * 2 + 1.2,
+                    color: COLORS[i % COLORS.length]
+                }));
+            }
+            resize();
+            window.addEventListener('resize', resize, { passive: true });
+
+            canvas.parentElement.addEventListener('mousemove', (e) => {
+                const r = canvas.getBoundingClientRect();
+                mouse.x = e.clientX - r.left;
+                mouse.y = e.clientY - r.top;
+            }, { passive: true });
+            canvas.parentElement.addEventListener('mouseleave', () => {
+                mouse.x = null; mouse.y = null;
+            });
+
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > w) p.vx *= -1;
+                    if (p.y < 0 || p.y > h) p.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const q = particles[j];
+                        const dx = p.x - q.x, dy = p.y - q.y;
+                        const dist = Math.hypot(dx, dy);
+                        if (dist < 130) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(q.x, q.y);
+                            ctx.strokeStyle = `rgba(245, 197, 24, ${(1 - dist / 130) * 0.14})`;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+
+                    if (mouse.x !== null) {
+                        const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+                        if (md < 160) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(mouse.x, mouse.y);
+                            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - md / 160) * 0.28})`;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(draw);
+            }
+            requestAnimationFrame(draw);
+        }
+        // 7. True 3D Projected Holographic Neural Globe (x, y, z Perspective Rotation)
+        const globe = document.getElementById('sv3dGlobeCanvas');
+        if (globe) {
+            const gctx = globe.getContext('2d');
+            const size = 680;
+            globe.width = size;
+            globe.height = size;
+            const cx = size / 2, cy = size / 2, radius = 235;
+            const points = [];
+            const latSteps = 10, lonSteps = 18;
+            for (let i = 1; i < latSteps; i++) {
+                const lat = (Math.PI * i) / latSteps - Math.PI / 2;
+                for (let j = 0; j < lonSteps; j++) {
+                    const lon = (2 * Math.PI * j) / lonSteps;
+                    points.push({
+                        x: Math.cos(lat) * Math.cos(lon),
+                        y: Math.sin(lat),
+                        z: Math.cos(lat) * Math.sin(lon),
+                        lat: i, lon: j
+                    });
+                }
+            }
+            let rotY = 0, rotX = 0.25, targetRotX = 0.25;
+            globe.parentElement.addEventListener('mousemove', (e) => {
+                const r = globe.parentElement.getBoundingClientRect();
+                targetRotX = 0.25 + ((e.clientY - r.top) / r.height - 0.5) * 0.6;
+            }, { passive: true });
+
+            function renderGlobe() {
+                gctx.clearRect(0, 0, size, size);
+                rotY += 0.0055;
+                rotX += (targetRotX - rotX) * 0.04;
+                const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+                const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+                const proj = points.map(p => {
+                    const x1 = p.x * cosY - p.z * sinY;
+                    const z1 = p.x * sinY + p.z * cosY;
+                    const y2 = p.y * cosX - z1 * sinX;
+                    const z2 = p.y * sinX + z1 * cosX;
+                    const fov = 3.2;
+                    const scale = fov / (fov - z2);
+                    return {
+                        sx: cx + x1 * radius * scale,
+                        sy: cy + y2 * radius * scale,
+                        z: z2,
+                        scale
+                    };
+                });
+
+                // Draw glowing 3D latitude & longitude wireframe arcs
+                for (let i = 0; i < proj.length; i++) {
+                    const a = proj[i];
+                    const b = proj[(i + 1) % proj.length];
+                    if (points[i].lat === points[(i + 1) % proj.length].lat) {
+                        const alpha = Math.max(0.05, (a.z + 1.2) * 0.16);
+                        gctx.beginPath();
+                        gctx.moveTo(a.sx, a.sy);
+                        gctx.lineTo(b.sx, b.sy);
+                        gctx.strokeStyle = `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
+                        gctx.lineWidth = a.z > 0 ? 1.15 : 0.6;
+                        gctx.stroke();
+                    }
+                    if (i + lonSteps < proj.length) {
+                        const c = proj[i + lonSteps];
+                        const alpha = Math.max(0.04, (a.z + 1.2) * 0.12);
+                        gctx.beginPath();
+                        gctx.moveTo(a.sx, a.sy);
+                        gctx.lineTo(c.sx, c.sy);
+                        gctx.strokeStyle = `rgba(245, 197, 24, ${alpha.toFixed(3)})`;
+                        gctx.lineWidth = a.z > 0 ? 1.0 : 0.5;
+                        gctx.stroke();
+                    }
+                }
+
+                // Draw depth-sorted 3D vertex nodes
+                const sorted = proj.slice().sort((m, n) => m.z - n.z);
+                for (const v of sorted) {
+                    const alpha = Math.max(0.15, (v.z + 1) / 2);
+                    const r = (v.z > 0 ? 3.2 : 1.7) * v.scale;
+                    gctx.beginPath();
+                    gctx.arc(v.sx, v.sy, r, 0, Math.PI * 2);
+                    gctx.fillStyle = v.z > 0.3
+                        ? `rgba(245, 197, 24, ${alpha.toFixed(2)})`
+                        : `rgba(56, 189, 248, ${(alpha * 0.85).toFixed(2)})`;
+                    gctx.fill();
+                }
+
+                requestAnimationFrame(renderGlobe);
+            }
+            renderGlobe();
+        }
     });
 </script>
 {% endblock %}

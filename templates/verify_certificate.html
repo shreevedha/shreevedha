@@ -205,17 +205,28 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 1px;
-        opacity: 0.85;
+        gap: 2px;
+        opacity: 0.9;
+        text-align: center;
+        flex-shrink: 0;
+    }
+    .recaptcha-brand-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        line-height: 1.1;
     }
     .recaptcha-brand-text span {
-        font-size: 8.5px;
+        font-size: 9px;
         font-weight: 800;
         color: #475569;
+        display: block;
     }
     .recaptcha-brand-text small {
         font-size: 7px;
         color: #94A3B8;
+        display: block;
+        white-space: nowrap;
     }
 
     .captcha-notice-box {
@@ -239,7 +250,7 @@
         to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Loading Container */
+    /* Loading Container + Missing Spinner Fix */
     .loading-container {
         display: none;
         padding: 2rem 1.5rem;
@@ -250,6 +261,16 @@
         box-shadow: 0 10px 30px rgba(0,0,0,0.06);
         border: 1px solid #E2E8F0;
         text-align: center;
+    }
+    .loading-container .spinner {
+        width: 44px;
+        height: 44px;
+        margin: 0 auto;
+        border: 4px solid #E2E8F0;
+        border-top-color: #F5C518;
+        border-right-color: #0A2647;
+        border-radius: 50%;
+        animation: rotation 0.85s linear infinite;
     }
 
     /* Ultra-Compact High-Density Result Card */
@@ -621,6 +642,14 @@
     function startCaptchaVerification() {
         if (isCaptchaVerified || isCaptchaVerifying) return;
 
+        const preInput = document.getElementById('certCodeInput');
+        const preCode = (preInput && preInput.value ? preInput.value : '').trim();
+        if (!preCode) {
+            showCaptchaError('Please enter a Certificate ID first before checking "I\'m not a robot".');
+            if (preInput) preInput.focus();
+            return;
+        }
+
         isCaptchaVerifying = true;
         const square = document.getElementById('captchaSquare');
         const spinner = document.getElementById('captchaSpinner');
@@ -679,6 +708,7 @@
         const code = (input && input.value ? input.value : '').trim();
 
         if (!code) {
+            showCaptchaError('Please enter a Certificate ID to verify.');
             if (input) input.focus();
             return false;
         }
@@ -885,7 +915,7 @@
             if (data.valid && data.certificate) {
                 resultContainer.innerHTML = renderVerifiedCardHtml(data.certificate);
             } else {
-                const errorMsg = data.message || `The Certificate ID <code>${escapeHtml(code)}</code> is <strong>NOT VERIFIED</strong>. No matching record exists in our central academic registry. Please double check the ID printed on your certificate.`;
+                const errorMsg = data.message ? escapeHtml(data.message) : `The Certificate ID <code>${escapeHtml(code)}</code> is <strong>NOT VERIFIED</strong>. No matching record exists in our central academic registry. Please double check the ID printed on your certificate.`;
                 resultContainer.innerHTML = renderUnverifiedCardHtml(code, errorMsg);
             }
 

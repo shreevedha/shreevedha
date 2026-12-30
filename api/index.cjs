@@ -77095,8 +77095,8 @@ var COURSES_DATA = [
     "syllabus": ["Python Basics", "Data Structures", "Functions & Modules", "OOP", "File Handling", "Error Handling", "Database Connectivity"],
     "tools": ["Python 3.x", "PyCharm", "Jupyter Notebook", "Git"],
     "projects": ["Calculator App", "Student Management System", "Weather App", "Blog Website"],
-    "image": "https://picsum.photos/id/0/300/200",
-    "thumbnail": "https://picsum.photos/id/0/300/200"
+    "image": "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=800&h=520&fit=crop&auto=format",
+    "thumbnail": "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=800&h=520&fit=crop&auto=format"
   },
   {
     "id": "full-stack-web",
@@ -77112,8 +77112,8 @@ var COURSES_DATA = [
     "syllabus": ["HTML/CSS/JS", "React.js", "Node.js", "Express.js", "MongoDB", "Authentication", "Deployment"],
     "tools": ["VS Code", "MongoDB Compass", "Postman", "Git/GitHub"],
     "projects": ["E-commerce Site", "Task Manager", "Chat Application", "Portfolio Builder"],
-    "image": "https://picsum.photos/id/1/300/200",
-    "thumbnail": "https://picsum.photos/id/1/300/200"
+    "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=520&fit=crop&auto=format",
+    "thumbnail": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=520&fit=crop&auto=format"
   },
   {
     "id": "data-science",
@@ -77129,8 +77129,8 @@ var COURSES_DATA = [
     "syllabus": ["Python for Data Science", "NumPy & Pandas", "Matplotlib & Seaborn", "Statistics", "SQL", "Machine Learning Basics"],
     "tools": ["Jupyter", "Anaconda", "Tableau", "Scikit-learn"],
     "projects": ["Exploratory Data Analysis", "Sales Prediction", "Customer Segmentation", "Dashboard Creation"],
-    "image": "https://picsum.photos/id/20/300/200",
-    "thumbnail": "https://picsum.photos/id/20/300/200"
+    "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=520&fit=crop&auto=format",
+    "thumbnail": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=520&fit=crop&auto=format"
   },
   {
     "id": "ai-ml",
@@ -77146,8 +77146,8 @@ var COURSES_DATA = [
     "syllabus": ["ML Algorithms", "Deep Learning", "TensorFlow/Keras", "NLP", "Computer Vision", "Model Deployment"],
     "tools": ["Python", "TensorFlow", "PyTorch", "Google Colab"],
     "projects": ["Image Classifier", "Chatbot", "Recommendation System", "Face Detection"],
-    "image": "https://picsum.photos/id/26/300/200",
-    "thumbnail": "https://picsum.photos/id/26/300/200"
+    "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=520&fit=crop&auto=format",
+    "thumbnail": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=520&fit=crop&auto=format"
   },
   {
     "id": "dsa",
@@ -77163,8 +77163,8 @@ var COURSES_DATA = [
     "syllabus": ["Arrays & Strings", "Recursion", "Linked Lists", "Stacks & Queues", "Trees", "Graphs", "Dynamic Programming"],
     "tools": ["C++", "Java", "Python", "LeetCode", "Git"],
     "projects": ["Algorithm Visualizer", "Problem Set Tracker", "Path Finding Demo", "Interview Prep Portfolio"],
-    "image": "https://picsum.photos/id/48/300/200",
-    "thumbnail": "https://picsum.photos/id/48/300/200"
+    "image": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=800&h=520&fit=crop&auto=format",
+    "thumbnail": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=800&h=520&fit=crop&auto=format"
   },
   {
     "id": "generative-ai",
@@ -77180,8 +77180,8 @@ var COURSES_DATA = [
     "syllabus": ["LLM Basics", "Prompt Engineering", "Embeddings", "RAG", "AI Agents", "Evaluation", "Deployment"],
     "tools": ["Python", "LangChain", "Vector Databases", "OpenAI APIs", "Streamlit"],
     "projects": ["AI Chatbot", "Document Q&A", "Prompt Library", "Agent Workflow"],
-    "image": "https://picsum.photos/id/42/300/200",
-    "thumbnail": "https://picsum.photos/id/42/300/200"
+    "image": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&h=520&fit=crop&auto=format",
+    "thumbnail": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&h=520&fit=crop&auto=format"
   },
   {
     "id": "cloud-devops",
@@ -77197,8 +77197,8 @@ var COURSES_DATA = [
     "syllabus": ["Linux", "AWS Basics", "Git", "Docker", "CI/CD", "Monitoring", "Deployment"],
     "tools": ["AWS", "Docker", "GitHub Actions", "Nginx", "Linux"],
     "projects": ["Cloud Hosted App", "CI/CD Pipeline", "Dockerized API", "Monitoring Dashboard"],
-    "image": "https://picsum.photos/id/180/300/200",
-    "thumbnail": "https://picsum.photos/id/180/300/200"
+    "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=520&fit=crop&auto=format",
+    "thumbnail": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=520&fit=crop&auto=format"
   },
   {
     "id": "cyber-security",
@@ -77214,8 +77214,8 @@ var COURSES_DATA = [
     "syllabus": ["Networking Basics", "Linux Security", "Web Security", "OWASP", "Threat Analysis", "Incident Response"],
     "tools": ["Kali Linux", "Wireshark", "Burp Suite", "Nmap", "Metasploitable"],
     "projects": ["Vulnerability Report", "Network Scan Lab", "Secure Login Demo", "Security Checklist"],
-    "image": "https://picsum.photos/id/160/300/200",
-    "thumbnail": "https://picsum.photos/id/160/300/200"
+    "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&h=520&fit=crop&auto=format",
+    "thumbnail": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&h=520&fit=crop&auto=format"
   },
   {
     "id": "crt",
@@ -77231,8 +77231,8 @@ var COURSES_DATA = [
     "syllabus": ["Quantitative Aptitude", "Logical Reasoning", "Verbal Ability", "Resume Building", "Mock Interviews", "Group Discussion"],
     "tools": ["Practice Portals", "Mock Test Sheets", "Resume Templates", "Interview Rubrics"],
     "projects": ["Resume Portfolio", "Mock Interview Plan", "Aptitude Sprint", "Placement Readiness Report"],
-    "image": "https://picsum.photos/id/201/300/200",
-    "thumbnail": "https://picsum.photos/id/201/300/200"
+    "image": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&h=520&fit=crop&auto=format",
+    "thumbnail": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&h=520&fit=crop&auto=format"
   }
 ];
 var TESTIMONIALS_DATA = [

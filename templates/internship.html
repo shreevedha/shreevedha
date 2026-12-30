@@ -16,39 +16,53 @@
     }
     .content-section {
         padding: 3rem 0;
+        display: grid;
+        grid-template-columns: 1.18fr 0.82fr;
+        gap: 2rem;
+        align-items: start;
     }
     .info-card {
         background: white;
-        border-radius: 1rem;
-        padding: 2rem;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-        margin-bottom: 2rem;
+        border-radius: 1.25rem;
+        padding: 2.25rem 2rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+        border: 1px solid #e2e8f0;
+        margin-bottom: 0;
+        height: 100%;
     }
     .benefits-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 1.5rem;
-        margin: 2rem 0;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.2rem;
+        margin: 1.5rem 0;
     }
     .benefit-item {
         background: #f8fafc;
-        padding: 1.5rem;
-        border-radius: 0.8rem;
+        padding: 1.35rem 1rem;
+        border-radius: 0.85rem;
         text-align: center;
-        border-left: 3px solid var(--primary-gold);
+        border: 1px solid #e2e8f0;
+        border-left: 3.5px solid var(--primary-gold);
     }
     .benefit-item i {
         color: var(--primary-gold);
-        margin-bottom: 0.5rem;
+        margin-bottom: 0.45rem;
     }
     .form-card {
         background: white;
         border-radius: 1.25rem;
-        padding: 2.5rem 2rem;
-        box-shadow: 0 10px 35px rgba(10,38,71,0.08);
-        border: 1px solid #e2e8f0;
-        max-width: 580px;
-        margin: 0 auto;
+        padding: 2rem;
+        box-shadow: 0 12px 35px rgba(10,38,71,0.09);
+        border: 1.5px solid rgba(245,197,24,0.45);
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+    }
+    @media (max-width: 920px) {
+        .content-section { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+        .benefits-grid { grid-template-columns: 1fr; }
     }
     .form-group {
         margin-bottom: 1.2rem;
@@ -140,4 +154,61 @@
         
     </div>
 </div>
+
+<!-- 4-Stage Internship Execution Timeline -->
+<section class="svx-section svx-section-dark">
+    <div class="container">
+        <div class="svx-head" data-reveal="up">
+            <div class="svx-pill"><i data-lucide="git-branch" style="width:14px;height:14px;"></i> Structured Track</div>
+            <h2 class="svx-title">4-Stage Internship Execution Timeline</h2>
+            <p class="svx-sub">Aligned with AICTE, APSCHE &amp; MSME guidelines to give you measurable corporate-grade experience.</p>
+        </div>
+        <div class="svx-grid-4">
+            <div class="svx-card" data-reveal="up" style="--reveal-delay:0ms;"><span class="svx-step-num">01</span><h3>Offer &amp; Orientation</h3><p>Receive your official internship offer letter, domain mentor assignment, and LMS onboarding.</p></div>
+            <div class="svx-card" data-reveal="up" style="--reveal-delay:90ms;"><span class="svx-step-num">02</span><h3>Guided Weekly Sprints</h3><p>Complete hands-on technical tasks, GitHub PR reviews, and aptitude warm-ups every week.</p></div>
+            <div class="svx-card" data-reveal="up" style="--reveal-delay:180ms;"><span class="svx-step-num">03</span><h3>Real-Time Capstone</h3><p>Architect, test, and deploy a portfolio-ready project solving a real industry problem.</p></div>
+            <div class="svx-card" data-reveal="up" style="--reveal-delay:270ms;"><span class="svx-step-num">04</span><h3>Evaluation &amp; PPO Review</h3><p>Receive your QR-verified certificate, performance LOR, and stipend/PPO consideration.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- What Every Intern Receives -->
+<section class="svx-section svx-section-tint">
+    <div class="container">
+        <div class="svx-head" data-reveal="up">
+            <div class="svx-pill"><i data-lucide="gift" style="width:14px;height:14px;"></i> Deliverables</div>
+            <h2 class="svx-title">What Every Intern Receives</h2>
+        </div>
+        <div class="svx-grid-4">
+            <div class="svx-card" data-reveal="scale" style="--reveal-delay:0ms;"><div class="svx-icon"><i data-lucide="file-badge" style="width:22px;height:22px;"></i></div><h3>Offer Letter</h3><p>Official onboarding letter valid for college academic submission.</p></div>
+            <div class="svx-card" data-reveal="scale" style="--reveal-delay:70ms;"><div class="svx-icon"><i data-lucide="github" style="width:22px;height:22px;"></i></div><h3>GitHub Portfolio</h3><p>Live deployed projects and documented repositories recruiters inspect.</p></div>
+            <div class="svx-card" data-reveal="scale" style="--reveal-delay:140ms;"><div class="svx-icon"><i data-lucide="shield-check" style="width:22px;height:22px;"></i></div><h3>Verified Certificate</h3><p>Unique ID + QR code verifiable on our public verification portal.</p></div>
+            <div class="svx-card" data-reveal="scale" style="--reveal-delay:210ms;"><div class="svx-icon"><i data-lucide="briefcase" style="width:22px;height:22px;"></i></div><h3>Placement Referral</h3><p>Top performers receive direct interview referrals to hiring partners.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Internship FAQ -->
+<section class="svx-section svx-section-white">
+    <div class="container">
+        <div class="svx-head" data-reveal="up">
+            <div class="svx-pill"><i data-lucide="help-circle" style="width:14px;height:14px;"></i> Internship FAQs</div>
+            <h2 class="svx-title">Frequently Asked Questions</h2>
+        </div>
+        <div class="svx-faq" data-reveal="up">
+            <div class="svx-faq-item open">
+                <button type="button" class="svx-faq-q">Are these internships accepted for B.Tech / Degree college credits?<span class="svx-faq-icon">+</span></button>
+                <div class="svx-faq-a">Yes. You receive an official offer letter, project report guidance, and a QR-verified completion certificate accepted by universities for academic credits.</div>
+            </div>
+            <div class="svx-faq-item">
+                <button type="button" class="svx-faq-q">Can I do the internship online while attending college?<span class="svx-faq-icon">+</span></button>
+                <div class="svx-faq-a">Yes. We offer flexible virtual, hybrid, and on-campus (Hyderabad/Guntur) schedules suited for semester calendars.</div>
+            </div>
+            <div class="svx-faq-item">
+                <button type="button" class="svx-faq-q">How is the performance-based stipend decided?<span class="svx-faq-icon">+</span></button>
+                <div class="svx-faq-a">Interns who complete all sprints on time and deliver high-impact capstone evaluations qualify for stipend awards and pre-placement interviews.</div>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}

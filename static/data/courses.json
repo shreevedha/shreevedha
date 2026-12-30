@@ -31,8 +31,8 @@
       "Weather App",
       "Blog Website"
     ],
-    "image": "https://picsum.photos/id/0/300/200",
-    "thumbnail": "https://picsum.photos/id/0/300/200"
+    "image": "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=800&h=520&fit=crop&auto=format",
+    "thumbnail": "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=800&h=520&fit=crop&auto=format"
   },
   {
     "id": "full-stack-web",
@@ -66,8 +66,8 @@
       "Chat Application",
       "Portfolio Builder"
     ],
-    "image": "https://picsum.photos/id/1/300/200",
-    "thumbnail": "https://picsum.photos/id/1/300/200"
+    "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=520&fit=crop&auto=format",
+    "thumbnail": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=520&fit=crop&auto=format"
   },
   {
     "id": "data-science",
@@ -100,8 +100,8 @@
       "Customer Segmentation",
       "Dashboard Creation"
     ],
-    "image": "https://picsum.photos/id/20/300/200",
-    "thumbnail": "https://picsum.photos/id/20/300/200"
+    "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=520&fit=crop&auto=format",
+    "thumbnail": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=520&fit=crop&auto=format"
   },
   {
     "id": "ai-ml",
@@ -134,7 +134,7 @@
       "Recommendation System",
       "Face Detection"
     ],
-    "image": "https://picsum.photos/id/26/300/200",
-    "thumbnail": "https://picsum.photos/id/26/300/200"
+    "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=520&fit=crop&auto=format",
+    "thumbnail": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=520&fit=crop&auto=format"
   }
 ]

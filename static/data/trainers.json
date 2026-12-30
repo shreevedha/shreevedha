@@ -1,37 +1,37 @@
 [
   {
     "_id": "1",
+    "name": "Shaik Fayaz",
+    "role": "Head of IT Administration & Operations",
+    "bio": "Leading IT infrastructure, research, administrative operations, platform coordination, and academic program execution.",
+    "image_url": "/static/images/shaik_fayaz.jpg"
+  },
+  {
+    "_id": "2",
     "name": "Priya Sharma",
     "role": "AI & ML Technical Lead",
     "bio": "Specialized in Artificial Intelligence, Deep Learning, and applied Machine Learning with extensive student and industry project mentorship.",
     "image_url": "/static/images/priya.jpeg"
   },
   {
-    "_id": "2",
+    "_id": "3",
     "name": "Abhishek",
     "role": "SR Mechanical, Electrical & Civil Trainer",
     "bio": "Senior Core Engineering Trainer specializing in Mechanical, Electrical, Civil CAD, design automation, and industry simulations.",
     "image_url": "/static/images/abhishek.jpeg"
   },
   {
-    "_id": "3",
+    "_id": "4",
     "name": "Deva",
     "role": "Sr Cloud Engineer & AI Developer",
     "bio": "Enterprise Cloud and AI specialist with deep hands-on expertise in AWS, DevOps, automated pipelines, and scalable cloud solutions.",
     "image_url": "/static/images/deva.jpeg"
   },
   {
-    "_id": "4",
+    "_id": "5",
     "name": "Renasri Bairumalla",
     "role": "AIML Technical Trainer",
     "bio": "AIML Technical Trainer focused on practical Data Science, Python, predictive modeling, and real-time machine learning implementations.",
     "image_url": "/static/images/renasri.jpeg"
-  },
-  {
-    "_id": "5",
-    "name": "Shaik Fayaz",
-    "role": "Head of IT Administration & Operations",
-    "bio": "Leading IT infrastructure, administrative operations, LMS platform coordination, and academic program execution.",
-    "image_url": "/static/images/shaik_fayaz.jpg"
   }
 ]

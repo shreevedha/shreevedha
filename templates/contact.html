@@ -21,6 +21,16 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 2rem;
+        align-items: stretch;
+    }
+    .info-card,
+    .contact-form-card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+    .contact-form-card {
+        justify-content: space-between;
     }
     .info-card {
         background: white;
@@ -327,7 +337,98 @@
                             <div class="alert alert-{{ category }}">{{ message }}</div>
                         {% endfor %}
                     {% endif %}
-                
+
+                <!-- Instant Direct Channels & Walk-In Card (Fills Right Column Cleanly) -->
+                <div style="margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1.5px dashed #E2E8F0;">
+                    <h4 style="color: var(--primary-blue); font-size: 1rem; font-weight: 800; margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.45rem;">
+                        <i data-lucide="zap" style="width:17px;height:17px;color:var(--primary-gold);"></i>
+                        Instant Support Channels
+                    </h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.1rem;">
+                        <a href="https://wa.me/917386922602?text=Hello%21%20I%27m%20interested%20in%20Shreevedha%20programs." target="_blank" rel="noopener" style="display:flex;align-items:center;gap:0.55rem;padding:0.75rem 0.9rem;border-radius:0.75rem;background:#F0FDF4;border:1px solid #BBF7D0;color:#166534;text-decoration:none;font-weight:700;font-size:0.86rem;">
+                            <i data-lucide="message-circle" style="width:18px;height:18px;color:#16A34A;flex-shrink:0;"></i>
+                            Chat on WhatsApp
+                        </a>
+                        <a href="tel:+917396925602" style="display:flex;align-items:center;gap:0.55rem;padding:0.75rem 0.9rem;border-radius:0.75rem;background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A;text-decoration:none;font-weight:700;font-size:0.86rem;">
+                            <i data-lucide="phone-call" style="width:18px;height:18px;color:#2563EB;flex-shrink:0;"></i>
+                            Call Academic Desk
+                        </a>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #0A2647 0%, #143D6D 100%); color: white; border-radius: 0.9rem; padding: 1.1rem 1.25rem; border: 1px solid rgba(245,197,24,0.35);">
+                        <div style="font-size:0.78rem;font-weight:800;color:var(--primary-gold);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.45rem;">What Happens After You Message Us?</div>
+                        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:0.45rem;font-size:0.85rem;color:#E2E8F0;">
+                            <li style="display:flex;align-items:center;gap:0.45rem;"><i data-lucide="check-circle-2" style="width:15px;height:15px;color:#10B981;flex-shrink:0;"></i> Response within 2–6 business hours</li>
+                            <li style="display:flex;align-items:center;gap:0.45rem;"><i data-lucide="check-circle-2" style="width:15px;height:15px;color:#10B981;flex-shrink:0;"></i> Free 1-on-1 career &amp; course roadmap call</li>
+                            <li style="display:flex;align-items:center;gap:0.45rem;"><i data-lucide="check-circle-2" style="width:15px;height:15px;color:#10B981;flex-shrink:0;"></i> Custom quotes for college MoUs, workshops &amp; FDPs</li>
+                        </ul>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.6rem;margin-top:0.9rem;text-align:center;">
+                        <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:0.65rem;padding:0.65rem 0.4rem;">
+                            <div style="font-size:1.05rem;font-weight:900;color:var(--primary-blue);">10K+</div>
+                            <div style="font-size:0.7rem;font-weight:700;color:#64748B;">Alumni Trained</div>
+                        </div>
+                        <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:0.65rem;padding:0.65rem 0.4rem;">
+                            <div style="font-size:1.05rem;font-weight:900;color:var(--primary-blue);">250+</div>
+                            <div style="font-size:0.7rem;font-weight:700;color:#64748B;">Hiring Partners</div>
+                        </div>
+                        <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:0.65rem;padding:0.65rem 0.4rem;">
+                            <div style="font-size:1.05rem;font-weight:900;color:var(--primary-blue);">98%</div>
+                            <div style="font-size:0.7rem;font-weight:700;color:#64748B;">Placement Rate</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Institutional & Corporate Inquiries -->
+<section class="svx-section svx-section-dark">
+    <div class="container">
+        <div class="svx-head" data-reveal="up">
+            <div class="svx-pill"><i data-lucide="handshake" style="width:14px;height:14px;"></i> Direct Support</div>
+            <h2 class="svx-title">How Can We Help You Today?</h2>
+        </div>
+        <div class="svx-grid-3">
+            <div class="svx-card" data-reveal="up" style="--reveal-delay:0ms;"><div class="svx-icon"><i data-lucide="graduation-cap" style="width:24px;height:24px;"></i></div><h3>Student Admissions</h3><p>Free career counselling on choosing AI/ML, Full Stack, Data Science, Cloud, or CRT tracks.</p></div>
+            <div class="svx-card" data-reveal="up" style="--reveal-delay:100ms;"><div class="svx-icon"><i data-lucide="building-2" style="width:24px;height:24px;"></i></div><h3>College MoU &amp; Workshops</h3><p>Partner for on-campus hackathons, FDPs, semester internships, and CRT placement drives.</p></div>
+            <div class="svx-card" data-reveal="up" style="--reveal-delay:200ms;"><div class="svx-icon"><i data-lucide="shield-check" style="width:24px;height:24px;"></i></div><h3>Verification &amp; HR Support</h3><p>Recruiters and institutions can verify certificates online or request direct placement talent.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Help FAQ -->
+<section class="svx-section svx-section-tint">
+    <div class="container">
+        <div class="svx-head" data-reveal="up">
+            <div class="svx-pill"><i data-lucide="help-circle" style="width:14px;height:14px;"></i> Quick Help</div>
+            <h2 class="svx-title">Contact FAQs</h2>
+        </div>
+        <div class="svx-faq" data-reveal="up">
+            <div class="svx-faq-item open">
+                <button type="button" class="svx-faq-q">How fast does the Shreevedha team respond to inquiries?<span class="svx-faq-icon">+</span></button>
+                <div class="svx-faq-a">We typically respond within 2–6 business hours via phone (+91 73969 25602), WhatsApp (+91 73869 22602), or email (connect@shreevedha.co.in).</div>
+            </div>
+            <div class="svx-faq-item">
+                <button type="button" class="svx-faq-q">Can I visit the Hyderabad or Guntur campus before enrolling?<span class="svx-faq-icon">+</span></button>
+                <div class="svx-faq-a">Yes! Walk in Monday–Friday (9:00 AM – 7:00 PM) or Saturday (10:00 AM – 5:00 PM) for a free lab tour, course demo, and 1-on-1 counselling session.</div>
+            </div>
+            <div class="svx-faq-item">
+                <button type="button" class="svx-faq-q">How can my college book a Workshop, Hackathon, or FDP?<span class="svx-faq-icon">+</span></button>
+                <div class="svx-faq-a">TPOs, HODs, and faculty coordinators can submit the contact form above or email connect@shreevedha.co.in with your preferred dates, batch strength, and domain topic (AI/ML, Full Stack, Cloud, Cyber Security, IoT, or CRT).</div>
+            </div>
+            <div class="svx-faq-item">
+                <button type="button" class="svx-faq-q">Where can HR teams or colleges verify a student's certificate?<span class="svx-faq-icon">+</span></button>
+                <div class="svx-faq-a">Use our instant online <a href="{{ url_for('public_verify_certificate') }}" style="color:#0A2647;font-weight:700;text-decoration:underline;">Verify Certificate</a> portal by entering the Certificate ID and completing the security verification.</div>
+            </div>
+            <div class="svx-faq-item">
+                <button type="button" class="svx-faq-q">What payment methods are accepted for course or internship registration?<span class="svx-faq-icon">+</span></button>
+                <div class="svx-faq-a">We accept UPI (Google Pay, PhonePe, Paytm), bank transfer, and direct campus desk registration. After uploading your payment screenshot on the registration page, you receive LMS confirmation within 24 hours.</div>
+            </div>
+            <div class="svx-faq-item">
+                <button type="button" class="svx-faq-q">Do you offer weekend or evening batches for working professionals &amp; students?<span class="svx-faq-icon">+</span></button>
+                <div class="svx-faq-a">Yes. We run morning, evening, and weekend Hybrid/Online batches so college students and working professionals can attend live sessions without schedule clashes.</div>
             </div>
         </div>
     </div>

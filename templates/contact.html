@@ -1,5 +1,6 @@
 {% extends "base.html" %}
-{% block title %}All Courses | Shreevedha Solutions{% endblock %}
+
+{% block title %}Contact | Shreevedha Solutions{% endblock %}
 
 {% block extra_css %}
 <style>
@@ -172,52 +173,12 @@
 {% endblock %}
 
 {% block content %}
-<div class="cp">
-
-<!-- Hero -->
-<section class="hero"><div class="container">
-  <h1>Our Industry Courses</h1>
-  <p>Learn Online, Offline or Hybrid, with 50% discount offers.</p>
-  <div class="stats">
-    <div><b>10+</b>Programs</div><div><b>60</b>Days Duration</div><div><b>3</b>Learning Modes</div><div><b>100%</b>Placement Support</div>
-  </div>
-</div></section>
-
-<!-- Filters -->
-<div class="filters"><div class="container">
-  {% for cat in ['All','Programming','DSA','Full Stack','Data Science','AI & ML','Generative AI','Cloud & DevOps','Cyber Security','CRT'] %}
-  <button type="button" class="filter {% if loop.first %}active{% endif %}" data-cat="{{ cat }}">{{ cat }}</button>
-  {% endfor %}
-</div></div>
-
-<!-- Courses -->
-<section class="block"><div class="container grid">
-  {% for c in courses %}
-  {% set key = (c.category or '') ~ ' ' ~ c.title %}{% set key = key|lower %}
-  {% set ns = namespace(art='general') %}
-  {% for name, words in [('genai',['generative','prompt','agentic']),('security',['cyber','security']),('cloud',['cloud','devops','aws']),('datascience',['data science','analytics']),('aiml',['ai & ml','machine','artificial']),('fullstack',['full stack','web']),('dsa',['dsa','data structure']),('crt',['crt','aptitude']),('programming',['programming','python','java'])] %}
-    {% for w in words %}{% if ns.art == 'general' and w in key %}{% set ns.art = name %}{% endif %}{% endfor %}
-  {% endfor %}
-  <article class="card course" data-category="{{ c.category or 'General' }}">
-    <img src="{{ url_for('static', filename='images/courses/' ~ ns.art ~ '.svg') }}" alt="{{ c.title }}" loading="lazy">
-    <div class="body">
-      <span class="tag">{{ c.category or 'Course' }} · 50% OFF</span>
-      <h3>{{ c.title }}</h3>
-      {% set text = c.description or '' %}
-      <p>{{ text[:110] }}{% if text|length > 110 %}...{% endif %}</p>
-      <div class="price">
-        <div>Online <span><b>{{ c.price_online or '₹2,999' }}</b><del>{{ c.price_online_original or '₹5,999' }}</del></span></div>
-        <div>Offline <span><b>{{ c.price_offline or '₹9,999' }}</b><del>{{ c.price_offline_original or '₹19,999' }}</del></span></div>
-      </div>
-      <div class="chips">
-        {% set tools = c.tools.split(',') if c.tools is string else (c.tools or []) %}
-        {% for tool in tools %}<span>{{ tool|trim }}</span>{% endfor %}
-      </div>
-      <div class="meta"><span>{{ c.duration or '60 Days' }}</span><a href="/course/{{ c.id }}">View Details →</a></div>
+<section class="contact-hero">
+    <div class="container">
+        <h1>Get In Touch</h1>
+        <p>We're here to help and answer any questions you might have.</p>
     </div>
-  </article>
-  {% endfor %}
-</div></section>
+</section>
 
 <section class="contact-section">
     <div class="container">
@@ -471,63 +432,5 @@
             </div>
         </div>
     </div>
-    <div>
-      {% for mode, now, was in [('Online','₹7,999','₹15,999'),('Offline (Campus)','₹14,999','₹29,999'),('Hybrid','₹11,999','₹23,999')] %}
-      <div class="row"><span>{{ mode }}</span><span><b>{{ now }}</b><del>{{ was }}</del></span></div>
-      {% endfor %}
-    </div>
-  </div>
-</div></section>
-
-<!-- Certificates -->
-<section class="block"><div class="container">
-  <div class="head"><h2>Sample Certificates</h2><p>Select a certificate to view it full size.</p></div>
-  <div class="certs">
-    {% for file, label in [('certificate-aws-devops.png','AWS & DevOps Training: Certificate of Completion'),('certificate-ai-workshop.png','AI Development Workshop with Santhiram Engineering College')] %}
-    <button type="button" class="card cert">
-      <img src="{{ url_for('static', filename='images/certificates/' ~ file) }}" alt="{{ label }}" loading="lazy">
-      <span>{{ label }}</span>
-    </button>
-    {% endfor %}
-  </div>
-  <dialog id="viewer"><img id="viewerImg" alt=""><form method="dialog"><button>Close</button></form></dialog>
-</div></section>
-
-<!-- Call to action -->
-<section class="block tint cta"><div class="container">
-  <div class="head"><h2>Need help picking a program?</h2><p>Book a free 1-on-1 session with our counsellors.</p></div>
-  <a class="btn btn-primary" href="/contact">Talk to Counsellor</a>
-  <a class="btn btn-primary" href="/registration">Register Now</a>
-</div></section>
-</div>
-{% endblock %}
-
-{% block extra_js %}
-<script>
-  // Course filter
-  document.querySelectorAll('.cp .filter').forEach(btn => btn.addEventListener('click', () => {
-    document.querySelectorAll('.cp .filter').forEach(b => b.classList.toggle('active', b === btn));
-    const cat = btn.dataset.cat.toLowerCase();
-    document.querySelectorAll('.cp .course').forEach(card => {
-      const show = cat === 'all' || card.dataset.category.toLowerCase().includes(cat);
-      card.style.display = show ? '' : 'none';
-    });
-  }));
-
-  // Certificate viewer
-  const viewer = document.getElementById('viewer');
-  document.querySelectorAll('.cp .cert').forEach(btn => btn.addEventListener('click', () => {
-    const img = btn.querySelector('img');
-    Object.assign(document.getElementById('viewerImg'), { src: img.src, alt: img.alt });
-    viewer.showModal();
-  }));
-  // Reveal on scroll
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelector('.cp').classList.add('js');
-    const io = new IntersectionObserver(list => list.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
-    }), { threshold: 0.1 });
-    document.querySelectorAll('.cp .course, .cp .combo, .cp .cert, .cp .head').forEach(el => io.observe(el));
-  }
-</script>
+</section>
 {% endblock %}
